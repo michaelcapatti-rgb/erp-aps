@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=3">
-  <link rel="apple-touch-icon" href="icon.png?v=3">
-  <link rel="manifest" href="manifest.json?v=3">
+  <link rel="icon" type="image/png" href="icon.png?v=4">
+  <link rel="apple-touch-icon" href="icon.png?v=4">
+  <link rel="manifest" href="manifest.json?v=4">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -22,6 +22,8 @@
       --green-bg: #dcfce7;
       --red: #b91c1c;
       --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
       --slate: #334155;
     }
     body {
@@ -29,9 +31,9 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
-    .wrap { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--card);
       border-radius: 12px;
@@ -39,7 +41,7 @@
       margin-bottom: 12px;
       box-shadow: 0 1px 4px rgba(0,0,0,.07);
     }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     h1 { font-size: 1.2rem; margin: 0 0 10px; }
     h2 { font-size: 1rem; margin: 0 0 10px; }
     label { display: block; font-size: .84rem; font-weight: 600; margin-top: 10px; }
@@ -62,6 +64,8 @@
       margin-top: 12px;
     }
     button.secondary { background: var(--slate); }
+    button.danger { background: var(--red); }
+    button.small { width: auto; margin-top: 0; padding: 6px 10px; font-size: .82rem; }
     button.outline {
       background: #fff;
       color: var(--text);
@@ -71,20 +75,11 @@
       font-size: .84rem;
       width: auto;
     }
-    button.outline.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
+    button.outline.active { background: var(--green); color: #fff; border-color: var(--green); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 560px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-    .kpi {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      background: #f8fafc;
-    }
+    .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; }
     .kpi .lbl { font-size: .74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .kpi .val { font-size: 1.08rem; font-weight: 800; margin-top: 4px; }
     .msg { padding: 10px; border-radius: 8px; margin-top: 10px; font-size: .9rem; }
@@ -100,27 +95,39 @@
     .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
     .tag-out { background: var(--red-bg); color: var(--red); }
     .tag-in { background: var(--green-bg); color: var(--green); }
-    .item { border-top: 1px solid var(--border); padding: 9px 0; font-size: .9rem; }
+    .tag-warn { background: var(--amber-bg); color: var(--amber); }
+    .item { border-top: 1px solid var(--border); padding: 10px 0; font-size: .9rem; }
     .item:first-child { border-top: none; }
     .muted { color: var(--muted); font-size: .82rem; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: .72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
     .bottom-nav {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       z-index: 30;
     }
     .nav-btn {
       margin: 0;
       background: transparent;
       color: var(--muted);
-      font-size: .82rem;
-      padding: 8px 4px;
+      font-size: .78rem;
+      padding: 8px 2px;
       border-radius: 8px;
+      line-height: 1.2;
     }
     .nav-btn.active { background: var(--green-bg); color: var(--green); }
     .hidden { display: none; }
@@ -185,12 +192,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Conto</th>
-                  <th class="num">Entrate</th>
-                  <th class="num">Uscite</th>
-                  <th class="num">Saldo</th>
-                </tr>
+                <tr><th>Conto</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Saldo</th></tr>
               </thead>
               <tbody id="tblConti"></tbody>
             </table>
@@ -202,12 +204,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Evento</th>
-                  <th class="num">Entrate</th>
-                  <th class="num">Uscite</th>
-                  <th class="num">Margine</th>
-                </tr>
+                <tr><th>Evento</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Margine</th></tr>
               </thead>
               <tbody id="tblEventi"></tbody>
             </table>
@@ -219,12 +216,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Natura</th>
-                  <th class="num">Entrate</th>
-                  <th class="num">Uscite</th>
-                  <th class="num">Saldo</th>
-                </tr>
+                <tr><th>Natura</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Saldo</th></tr>
               </thead>
               <tbody id="tblNatura"></tbody>
             </table>
@@ -323,6 +315,27 @@
           <div id="listaMovimenti" style="margin-top:10px;"></div>
         </div>
       </section>
+
+      <!-- TAB 4: AREA TESORIERE -->
+      <section id="view-tesoriere" class="view hidden">
+        <div id="tesoriereMsg"></div>
+
+        <div class="card">
+          <div class="top-bar">
+            <h2 style="margin:0;">Coda verifica movimenti</h2>
+            <label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:500;">
+              <input id="chkMostraRifiutati" type="checkbox" style="width:auto;margin:0;" />
+              Includi rifiutati
+            </label>
+          </div>
+          <div id="codaVerifica"></div>
+        </div>
+
+        <div class="card">
+          <h2>Rimborsi soci da liquidare</h2>
+          <div id="listaRimborsi"></div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -330,6 +343,9 @@
     <button type="button" class="nav-btn active" data-view="dashboard">Tesoreria</button>
     <button type="button" class="nav-btn" data-view="inserisci">Inserisci</button>
     <button type="button" class="nav-btn" data-view="movimenti">Movimenti</button>
+    <button type="button" class="nav-btn" data-view="tesoriere">
+      Tesoriere <span class="badge" id="badgeTesoriere">0</span>
+    </button>
   </nav>
 
   <script type="module">
@@ -348,6 +364,7 @@
     const lblVoceRunts = document.getElementById('lblVoceRunts');
     const btnSubmit = document.getElementById('btnSubmit');
     const chkSoloVerificati = document.getElementById('chkSoloVerificati');
+    const chkMostraRifiutati = document.getElementById('chkMostraRifiutati');
     const searchMov = document.getElementById('searchMov');
 
     dataInput.value = new Date().toISOString().slice(0, 10);
@@ -355,6 +372,7 @@
     let vociCache = { uscita: [], entrata: [] };
     let contiMap = new Map();
     let eventiMap = new Map();
+    let sociMap = new Map();
     let movimentiCache = [];
     let filtroTipo = 'tutti';
 
@@ -396,6 +414,7 @@
 
     tipoSelect.addEventListener('change', syncTipoUI);
     chkSoloVerificati.addEventListener('change', renderDashboard);
+    chkMostraRifiutati.addEventListener('change', renderTesoriere);
     searchMov.addEventListener('input', renderMovimenti);
 
     document.querySelectorAll('[data-filter]').forEach(btn => {
@@ -432,6 +451,7 @@
 
       contiMap = new Map((conti.data || []).map(c => [c.id, c.nome]));
       eventiMap = new Map((eventi.data || []).map(e => [e.id, e.nome]));
+      sociMap = new Map((soci.data || []).map(s => [s.id, `${s.cognome} ${s.nome}`]));
       vociCache = { uscita: vociUscita.data || [], entrata: vociEntrata.data || [] };
 
       document.getElementById('conto_id').innerHTML =
@@ -449,7 +469,7 @@
     async function loadAllData() {
       const { data, error } = await supabase
         .from('movimenti')
-        .select('id,tipo,data_pagamento,descrizione,importo,stato,natura_fiscale,conto_id,evento_id,created_at')
+        .select('id,tipo,data_pagamento,descrizione,importo,stato,stato_rimborso,natura_fiscale,conto_id,evento_id,socio_anticipatore_id,allegato_url,created_at')
         .order('data_pagamento', { ascending: false })
         .order('created_at', { ascending: false });
 
@@ -464,6 +484,7 @@
 
       renderDashboard();
       renderMovimenti();
+      renderTesoriere();
     }
 
     function aggregateGroup(rows, keyFn, labelsMap) {
@@ -473,9 +494,7 @@
       }
       for (const r of rows) {
         const key = keyFn(r) || 'non_assegnato';
-        if (!map.has(key)) {
-          map.set(key, { label: labelsMap.get(key) || key, entrate: 0, uscite: 0 });
-        }
+        if (!map.has(key)) map.set(key, { label: labelsMap.get(key) || key, entrate: 0, uscite: 0 });
         const entry = map.get(key);
         const amt = Number(r.importo) || 0;
         if (r.tipo === 'entrata') entry.entrate += amt;
@@ -484,7 +503,7 @@
       return Array.from(map.values());
     }
 
-    function renderRows(tbodyId, rows, saldoLabel = 'Saldo') {
+    function renderRows(tbodyId, rows) {
       const tbody = document.getElementById(tbodyId);
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="4" class="muted">Nessun dato disponibile.</td></tr>`;
@@ -492,12 +511,11 @@
       }
       tbody.innerHTML = rows.map(r => {
         const saldo = r.entrate - r.uscite;
-        const cls = saldo >= 0 ? 'amt-in' : 'amt-out';
         return `<tr>
           <td><strong>${r.label}</strong></td>
           <td class="num amt-in">${fmtEur(r.entrate)}</td>
           <td class="num amt-out">${fmtEur(r.uscite)}</td>
-          <td class="num ${cls}">${fmtEur(saldo)}</td>
+          <td class="num ${saldo >= 0 ? 'amt-in' : 'amt-out'}">${fmtEur(saldo)}</td>
         </tr>`;
       }).join('');
     }
@@ -523,13 +541,11 @@
 
       renderRows('tblConti', aggregateGroup(rows, r => r.conto_id, contiMap));
       renderRows('tblEventi', aggregateGroup(rows, r => r.evento_id, eventiMap));
-
-      const naturaLabels = new Map([
+      renderRows('tblNatura', aggregateGroup(rows, r => r.natura_fiscale, new Map([
         ['istituzionale', 'Istituzionale'],
         ['commerciale', 'Commerciale'],
         ['promiscuo', 'Promiscuo']
-      ]);
-      renderRows('tblNatura', aggregateGroup(rows, r => r.natura_fiscale, naturaLabels));
+      ])));
     }
 
     function renderMovimenti() {
@@ -565,6 +581,114 @@
         </div>`;
       }).join('');
     }
+
+    function renderTesoriere() {
+      const includiRif = chkMostraRifiutati.checked;
+      const coda = movimentiCache.filter(m =>
+        m.stato === 'da_verificare' || (includiRif && m.stato === 'rifiutato')
+      );
+      const rimborsi = movimentiCache.filter(m => m.stato_rimborso === 'da_rimborsare');
+
+      const pendingCount = movimentiCache.filter(m => m.stato === 'da_verificare').length;
+      document.getElementById('badgeTesoriere').textContent = String(pendingCount + rimborsi.length);
+
+      const codaBox = document.getElementById('codaVerifica');
+      if (!coda.length) {
+        codaBox.innerHTML = '<p class="muted">Nessun movimento in attesa di verifica.</p>';
+      } else {
+        codaBox.innerHTML = coda.map(m => {
+          const isIn = m.tipo === 'entrata';
+          const socio = m.socio_anticipatore_id ? (sociMap.get(m.socio_anticipatore_id) || 'Socio') : null;
+          return `<div class="item">
+            <div class="top-bar" style="margin-bottom:4px;">
+              <div>
+                <span class="tag ${isIn ? 'tag-in' : 'tag-warn'}">${m.stato}</span>
+                <strong class="${isIn ? 'amt-in' : 'amt-out'}">${isIn ? '+' : '-'}${fmtEur(m.importo)}</strong>
+                · ${m.data_pagamento}
+              </div>
+              <div class="chips">
+                ${m.allegato_url ? `<button type="button" class="outline" data-doc="${m.allegato_url}">Scontrino</button>` : ''}
+                ${m.stato !== 'verificato' ? `<button type="button" class="small" data-verify="${m.id}">Approva</button>` : ''}
+                ${m.stato !== 'rifiutato' ? `<button type="button" class="small danger" data-reject="${m.id}">Rifiuta</button>` : ''}
+              </div>
+            </div>
+            <strong>${m.descrizione}</strong>
+            <div class="muted">
+              ${contiMap.get(m.conto_id) || 'Conto N/D'} · ${eventiMap.get(m.evento_id) || 'Evento N/D'}
+              ${socio ? ` · Anticipo: <strong>${socio}</strong>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      const rimbBox = document.getElementById('listaRimborsi');
+      if (!rimborsi.length) {
+        rimbBox.innerHTML = '<p class="muted">Nessun rimborso socio in sospeso.</p>';
+        return;
+      }
+
+      const grouped = new Map();
+      for (const r of rimborsi) {
+        const key = r.socio_anticipatore_id || 'non_assegnato';
+        if (!grouped.has(key)) grouped.set(key, { nome: sociMap.get(key) || 'Socio non assegnato', items: [], tot: 0 });
+        const g = grouped.get(key);
+        g.items.push(r);
+        g.tot += Number(r.importo) || 0;
+      }
+
+      rimbBox.innerHTML = Array.from(grouped.values()).map(g => `
+        <div class="item">
+          <div class="top-bar" style="margin-bottom:4px;">
+            <strong>${g.nome}</strong>
+            <strong class="amt-out">${fmtEur(g.tot)}</strong>
+          </div>
+          ${g.items.map(r => `
+            <div class="top-bar" style="margin:4px 0 0;padding-left:8px;">
+              <span class="muted">${r.data_pagamento} · ${r.descrizione} (${fmtEur(r.importo)})</span>
+              <button type="button" class="small" data-refund="${r.id}">Segna rimborsato</button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('view-tesoriere').addEventListener('click', async (e) => {
+      const msgEl = document.getElementById('tesoriereMsg');
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.dataset.doc) {
+        const { data, error } = await supabase.storage
+          .from('scontrini-aps')
+          .createSignedUrl(btn.dataset.doc, 60);
+        if (error || !data?.signedUrl) {
+          return showMsg(msgEl, 'Impossibile aprire lo scontrino (verifica policy SELECT su scontrini-aps): ' + (error?.message || ''), false);
+        }
+        window.open(data.signedUrl, '_blank', 'noopener');
+        return;
+      }
+
+      if (btn.dataset.verify) {
+        const { error } = await supabase.from('movimenti').update({ stato: 'verificato' }).eq('id', btn.dataset.verify);
+        if (error) return showMsg(msgEl, 'Errore approvazione: ' + error.message, false);
+        showMsg(msgEl, 'Movimento approvato.');
+        await loadAllData();
+      }
+
+      if (btn.dataset.reject) {
+        const { error } = await supabase.from('movimenti').update({ stato: 'rifiutato' }).eq('id', btn.dataset.reject);
+        if (error) return showMsg(msgEl, 'Errore rifiuto: ' + error.message, false);
+        showMsg(msgEl, 'Movimento rifiutato.');
+        await loadAllData();
+      }
+
+      if (btn.dataset.refund) {
+        const { error } = await supabase.from('movimenti').update({ stato_rimborso: 'rimborsato' }).eq('id', btn.dataset.refund);
+        if (error) return showMsg(msgEl, 'Errore rimborso: ' + error.message, false);
+        showMsg(msgEl, 'Rimborso segnato come effettuato.');
+        await loadAllData();
+      }
+    });
 
     document.getElementById('btnRefresh').addEventListener('click', loadAllData);
 
