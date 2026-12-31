@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=4">
-  <link rel="apple-touch-icon" href="icon.png?v=4">
-  <link rel="manifest" href="manifest.json?v=4">
+  <link rel="icon" type="image/png" href="icon.png?v=5">
+  <link rel="apple-touch-icon" href="icon.png?v=5">
+  <link rel="manifest" href="manifest.json?v=5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -130,6 +130,26 @@
       line-height: 1.2;
     }
     .nav-btn.active { background: var(--green-bg); color: var(--green); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.22);
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -306,6 +326,7 @@
       <section id="view-movimenti" class="view hidden">
         <div class="card">
           <h2>Registro movimenti</h2>
+          <div id="movimentiMsg"></div>
           <div class="chips" style="margin-bottom:10px;">
             <button type="button" class="outline active" data-filter="tutti">Tutti</button>
             <button type="button" class="outline" data-filter="entrata">Entrate</button>
@@ -339,6 +360,89 @@
     </div>
   </div>
 
+  <!-- MODALE MODIFICA MOVIMENTO -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-card">
+      <div class="top-bar" style="margin-bottom:4px;">
+        <h2 id="editTitle" style="margin:0;">Modifica movimento</h2>
+        <button type="button" class="outline" id="btnCloseEdit">Chiudi</button>
+      </div>
+      <form id="editForm">
+        <input id="edit_id" type="hidden" />
+        <div class="row">
+          <div>
+            <label>Tipo</label>
+            <select id="edit_tipo">
+              <option value="uscita">Uscita</option>
+              <option value="entrata">Entrata</option>
+            </select>
+          </div>
+          <div>
+            <label>Data pagamento</label>
+            <input id="edit_data" type="date" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Importo (€)</label>
+            <input id="edit_importo" type="number" step="0.01" min="0.01" required />
+          </div>
+          <div>
+            <label>Natura fiscale</label>
+            <select id="edit_natura">
+              <option value="istituzionale">Istituzionale</option>
+              <option value="commerciale">Commerciale</option>
+              <option value="promiscuo">Promiscuo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Stato verifica</label>
+            <select id="edit_stato">
+              <option value="da_verificare">da_verificare</option>
+              <option value="verificato">verificato</option>
+              <option value="rifiutato">rifiutato</option>
+            </select>
+          </div>
+          <div>
+            <label>Stato rimborso</label>
+            <select id="edit_stato_rimborso">
+              <option value="non_applicabile">non_applicabile</option>
+              <option value="da_rimborsare">da_rimborsare</option>
+              <option value="rimborsato">rimborsato</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Conto finanziario</label>
+        <select id="edit_conto_id" required></select>
+
+        <label>Voce RUNTS</label>
+        <select id="edit_voce_runts_id" required></select>
+
+        <label>Evento / Centro di costo</label>
+        <select id="edit_evento_id" required></select>
+
+        <label>Socio anticipatore</label>
+        <select id="edit_socio_id">
+          <option value="">Nessuno</option>
+        </select>
+
+        <label>Descrizione</label>
+        <input id="edit_descrizione" type="text" required />
+
+        <div class="chips" style="margin-top:14px;justify-content:flex-end;">
+          <button type="button" class="secondary small" id="btnCancelEdit">Annulla</button>
+          <button type="submit" class="small">Salva modifiche</button>
+        </div>
+      </form>
+      <div id="editMsg"></div>
+    </div>
+  </div>
+
   <nav class="bottom-nav hidden" id="bottomNav" aria-label="Navigazione ERP">
     <button type="button" class="nav-btn active" data-view="dashboard">Tesoreria</button>
     <button type="button" class="nav-btn" data-view="inserisci">Inserisci</button>
@@ -366,10 +470,15 @@
     const chkSoloVerificati = document.getElementById('chkSoloVerificati');
     const chkMostraRifiutati = document.getElementById('chkMostraRifiutati');
     const searchMov = document.getElementById('searchMov');
+    const editModal = document.getElementById('editModal');
+    const editTipo = document.getElementById('edit_tipo');
 
     dataInput.value = new Date().toISOString().slice(0, 10);
 
-    let vociCache = { uscita: [], entrata: [] };
+    let vociCache = { uscita: [], entrata: [], tutte: [] };
+    let contiList = [];
+    let eventiList = [];
+    let sociList = [];
     let contiMap = new Map();
     let eventiMap = new Map();
     let sociMap = new Map();
@@ -377,8 +486,9 @@
     let filtroTipo = 'tutti';
 
     const fmtEur = (n) => `${Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+    const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const showMsg = (el, text, ok = true) => {
-      el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${text}</div>`;
+      el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${escapeHtml(text)}</div>`;
     };
 
     function switchView(viewName) {
@@ -395,7 +505,7 @@
       const lista = vociCache[tipo] || [];
       lblVoceRunts.textContent = tipo === 'entrata' ? 'Voce RUNTS (entrata)' : 'Voce RUNTS (uscita)';
       document.getElementById('voce_runts_id').innerHTML =
-        lista.map(v => `<option value="${v.id}">${v.codice} - ${v.descrizione}</option>`).join('');
+        lista.map(v => `<option value="${v.id}">${escapeHtml(v.codice)} - ${escapeHtml(v.descrizione)}</option>`).join('');
     }
 
     function syncTipoUI() {
@@ -425,6 +535,101 @@
       });
     });
 
+    function populateEditVoci(selectedId = '') {
+      const tipo = editTipo.value;
+      const lista = vociCache[tipo]?.length ? vociCache[tipo] : vociCache.tutte;
+      document.getElementById('edit_voce_runts_id').innerHTML =
+        lista.map(v => `<option value="${v.id}">${escapeHtml(v.codice)} - ${escapeHtml(v.descrizione)}</option>`).join('');
+      if (selectedId) document.getElementById('edit_voce_runts_id').value = selectedId;
+    }
+
+    editTipo.addEventListener('change', () => populateEditVoci());
+
+    function openEditModal(mov) {
+      document.getElementById('editMsg').innerHTML = '';
+      document.getElementById('edit_id').value = mov.id;
+      editTipo.value = mov.tipo || 'uscita';
+      document.getElementById('edit_data').value = mov.data_pagamento || '';
+      document.getElementById('edit_importo').value = mov.importo ?? '';
+      document.getElementById('edit_natura').value = mov.natura_fiscale || 'istituzionale';
+      document.getElementById('edit_stato').value = mov.stato || 'da_verificare';
+      document.getElementById('edit_stato_rimborso').value = mov.stato_rimborso || 'non_applicabile';
+      document.getElementById('edit_descrizione').value = mov.descrizione || '';
+
+      document.getElementById('edit_conto_id').innerHTML =
+        contiList.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
+      if (mov.conto_id) document.getElementById('edit_conto_id').value = mov.conto_id;
+
+      document.getElementById('edit_evento_id').innerHTML =
+        eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
+      if (mov.evento_id) document.getElementById('edit_evento_id').value = mov.evento_id;
+
+      document.getElementById('edit_socio_id').innerHTML = '<option value="">Nessuno</option>' +
+        sociList.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
+      document.getElementById('edit_socio_id').value = mov.socio_anticipatore_id || '';
+
+      populateEditVoci(mov.voce_runts_id || '');
+      editModal.classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+    }
+
+    document.getElementById('btnCloseEdit').addEventListener('click', closeEditModal);
+    document.getElementById('btnCancelEdit').addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('editMsg');
+      const id = document.getElementById('edit_id').value;
+      const socioId = document.getElementById('edit_socio_id').value || null;
+      let statoRimborso = document.getElementById('edit_stato_rimborso').value;
+      if (!socioId) statoRimborso = 'non_applicabile';
+
+      const payload = {
+        tipo: editTipo.value,
+        data_pagamento: document.getElementById('edit_data').value,
+        importo: Number(document.getElementById('edit_importo').value),
+        natura_fiscale: document.getElementById('edit_natura').value,
+        stato: document.getElementById('edit_stato').value,
+        stato_rimborso: statoRimborso,
+        conto_id: document.getElementById('edit_conto_id').value,
+        voce_runts_id: document.getElementById('edit_voce_runts_id').value,
+        evento_id: document.getElementById('edit_evento_id').value,
+        socio_anticipatore_id: socioId,
+        descrizione: document.getElementById('edit_descrizione').value.trim()
+      };
+
+      const { error } = await supabase.from('movimenti').update(payload).eq('id', id);
+      if (error) return showMsg(msgEl, 'Errore salvataggio modifiche: ' + error.message, false);
+
+      closeEditModal();
+      showMsg(document.getElementById('movimentiMsg'), 'Movimento aggiornato.');
+      await loadAllData();
+    });
+
+    async function deleteMovimento(mov, targetMsgEl) {
+      const ok = window.confirm(`Eliminare definitivamente "${mov.descrizione}" (${fmtEur(mov.importo)} del ${mov.data_pagamento})?`);
+      if (!ok) return;
+
+      await supabase.from('dettagli_acquisto_ingredienti').delete().eq('movimento_id', mov.id);
+
+      if (mov.allegato_url) {
+        const { error: rmErr } = await supabase.storage.from('scontrini-aps').remove([mov.allegato_url]);
+        if (rmErr) console.warn('Rimozione allegato:', rmErr.message);
+      }
+
+      const { error } = await supabase.from('movimenti').delete().eq('id', mov.id);
+      if (error) return showMsg(targetMsgEl, 'Errore eliminazione: ' + error.message, false);
+
+      showMsg(targetMsgEl, 'Movimento eliminato.');
+      await loadAllData();
+    }
+
     async function checkSession() {
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
@@ -449,19 +654,27 @@
         supabase.from('soci').select('id,nome,cognome').eq('attivo', true).order('cognome')
       ]);
 
-      contiMap = new Map((conti.data || []).map(c => [c.id, c.nome]));
-      eventiMap = new Map((eventi.data || []).map(e => [e.id, e.nome]));
-      sociMap = new Map((soci.data || []).map(s => [s.id, `${s.cognome} ${s.nome}`]));
-      vociCache = { uscita: vociUscita.data || [], entrata: vociEntrata.data || [] };
+      contiList = conti.data || [];
+      eventiList = eventi.data || [];
+      sociList = soci.data || [];
+
+      contiMap = new Map(contiList.map(c => [c.id, c.nome]));
+      eventiMap = new Map(eventiList.map(e => [e.id, e.nome]));
+      sociMap = new Map(sociList.map(s => [s.id, `${s.cognome} ${s.nome}`]));
+      vociCache = {
+        uscita: vociUscita.data || [],
+        entrata: vociEntrata.data || [],
+        tutte: [...(vociUscita.data || []), ...(vociEntrata.data || [])]
+      };
 
       document.getElementById('conto_id').innerHTML =
-        (conti.data || []).map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+        contiList.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
       document.getElementById('evento_id').innerHTML =
-        (eventi.data || []).map(e => `<option value="${e.id}">${e.nome}</option>`).join('');
+        eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
 
       const selSocio = document.getElementById('socio_anticipatore_id');
       selSocio.innerHTML = '<option value="">No, pagamento diretto</option>' +
-        (soci.data || []).map(s => `<option value="${s.id}">${s.cognome} ${s.nome}</option>`).join('');
+        sociList.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
 
       syncTipoUI();
     }
@@ -469,7 +682,7 @@
     async function loadAllData() {
       const { data, error } = await supabase
         .from('movimenti')
-        .select('id,tipo,data_pagamento,descrizione,importo,stato,stato_rimborso,natura_fiscale,conto_id,evento_id,socio_anticipatore_id,allegato_url,created_at')
+        .select('id,tipo,data_pagamento,descrizione,importo,stato,stato_rimborso,natura_fiscale,conto_id,voce_runts_id,evento_id,socio_anticipatore_id,allegato_url,created_at')
         .order('data_pagamento', { ascending: false })
         .order('created_at', { ascending: false });
 
@@ -512,7 +725,7 @@
       tbody.innerHTML = rows.map(r => {
         const saldo = r.entrate - r.uscite;
         return `<tr>
-          <td><strong>${r.label}</strong></td>
+          <td><strong>${escapeHtml(r.label)}</strong></td>
           <td class="num amt-in">${fmtEur(r.entrate)}</td>
           <td class="num amt-out">${fmtEur(r.uscite)}</td>
           <td class="num ${saldo >= 0 ? 'amt-in' : 'amt-out'}">${fmtEur(saldo)}</td>
@@ -567,20 +780,43 @@
         return;
       }
 
-      box.innerHTML = filtered.slice(0, 50).map(m => {
+      box.innerHTML = filtered.slice(0, 100).map(m => {
         const isIn = m.tipo === 'entrata';
         const sign = isIn ? '+' : '-';
         const evento = eventiMap.get(m.evento_id) || 'Evento N/D';
         const conto = contiMap.get(m.conto_id) || 'Conto N/D';
         return `<div class="item">
-          <span class="tag ${isIn ? 'tag-in' : 'tag-out'}">${isIn ? 'entrata' : 'uscita'}</span>
-          <strong class="${isIn ? 'amt-in' : 'amt-out'}">${sign}${fmtEur(m.importo)}</strong>
-          · ${m.data_pagamento} · <em>${m.stato}</em><br>
-          <strong>${m.descrizione}</strong>
-          <div class="muted">${conto} · ${evento} · ${m.natura_fiscale}</div>
+          <div class="top-bar" style="margin-bottom:4px;">
+            <div>
+              <span class="tag ${isIn ? 'tag-in' : 'tag-out'}">${isIn ? 'entrata' : 'uscita'}</span>
+              <strong class="${isIn ? 'amt-in' : 'amt-out'}">${sign}${fmtEur(m.importo)}</strong>
+              · ${escapeHtml(m.data_pagamento)} · <em>${escapeHtml(m.stato)}</em>
+            </div>
+            <div class="chips">
+              <button type="button" class="outline" data-edit="${m.id}">Modifica</button>
+              <button type="button" class="small danger" data-delete="${m.id}">Elimina</button>
+            </div>
+          </div>
+          <strong>${escapeHtml(m.descrizione)}</strong>
+          <div class="muted">${escapeHtml(conto)} · ${escapeHtml(evento)} · ${escapeHtml(m.natura_fiscale)}</div>
         </div>`;
       }).join('');
     }
+
+    document.getElementById('listaMovimenti').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const msgEl = document.getElementById('movimentiMsg');
+
+      if (btn.dataset.edit) {
+        const mov = movimentiCache.find(m => m.id === btn.dataset.edit);
+        if (mov) openEditModal(mov);
+      }
+      if (btn.dataset.delete) {
+        const mov = movimentiCache.find(m => m.id === btn.dataset.delete);
+        if (mov) await deleteMovimento(mov, msgEl);
+      }
+    });
 
     function renderTesoriere() {
       const includiRif = chkMostraRifiutati.checked;
@@ -602,20 +838,22 @@
           return `<div class="item">
             <div class="top-bar" style="margin-bottom:4px;">
               <div>
-                <span class="tag ${isIn ? 'tag-in' : 'tag-warn'}">${m.stato}</span>
+                <span class="tag ${isIn ? 'tag-in' : 'tag-warn'}">${escapeHtml(m.stato)}</span>
                 <strong class="${isIn ? 'amt-in' : 'amt-out'}">${isIn ? '+' : '-'}${fmtEur(m.importo)}</strong>
-                · ${m.data_pagamento}
+                · ${escapeHtml(m.data_pagamento)}
               </div>
               <div class="chips">
-                ${m.allegato_url ? `<button type="button" class="outline" data-doc="${m.allegato_url}">Scontrino</button>` : ''}
+                ${m.allegato_url ? `<button type="button" class="outline" data-doc="${escapeHtml(m.allegato_url)}">Scontrino</button>` : ''}
                 ${m.stato !== 'verificato' ? `<button type="button" class="small" data-verify="${m.id}">Approva</button>` : ''}
                 ${m.stato !== 'rifiutato' ? `<button type="button" class="small danger" data-reject="${m.id}">Rifiuta</button>` : ''}
+                <button type="button" class="outline" data-edit="${m.id}">Modifica</button>
+                <button type="button" class="small danger" data-delete="${m.id}">Elimina</button>
               </div>
             </div>
-            <strong>${m.descrizione}</strong>
+            <strong>${escapeHtml(m.descrizione)}</strong>
             <div class="muted">
-              ${contiMap.get(m.conto_id) || 'Conto N/D'} · ${eventiMap.get(m.evento_id) || 'Evento N/D'}
-              ${socio ? ` · Anticipo: <strong>${socio}</strong>` : ''}
+              ${escapeHtml(contiMap.get(m.conto_id) || 'Conto N/D')} · ${escapeHtml(eventiMap.get(m.evento_id) || 'Evento N/D')}
+              ${socio ? ` · Anticipo: <strong>${escapeHtml(socio)}</strong>` : ''}
             </div>
           </div>`;
         }).join('');
@@ -639,12 +877,12 @@
       rimbBox.innerHTML = Array.from(grouped.values()).map(g => `
         <div class="item">
           <div class="top-bar" style="margin-bottom:4px;">
-            <strong>${g.nome}</strong>
+            <strong>${escapeHtml(g.nome)}</strong>
             <strong class="amt-out">${fmtEur(g.tot)}</strong>
           </div>
           ${g.items.map(r => `
             <div class="top-bar" style="margin:4px 0 0;padding-left:8px;">
-              <span class="muted">${r.data_pagamento} · ${r.descrizione} (${fmtEur(r.importo)})</span>
+              <span class="muted">${escapeHtml(r.data_pagamento)} · ${escapeHtml(r.descrizione)} (${fmtEur(r.importo)})</span>
               <button type="button" class="small" data-refund="${r.id}">Segna rimborsato</button>
             </div>
           `).join('')}
@@ -680,6 +918,16 @@
         if (error) return showMsg(msgEl, 'Errore rifiuto: ' + error.message, false);
         showMsg(msgEl, 'Movimento rifiutato.');
         await loadAllData();
+      }
+
+      if (btn.dataset.edit) {
+        const mov = movimentiCache.find(m => m.id === btn.dataset.edit);
+        if (mov) openEditModal(mov);
+      }
+
+      if (btn.dataset.delete) {
+        const mov = movimentiCache.find(m => m.id === btn.dataset.delete);
+        if (mov) await deleteMovimento(mov, msgEl);
       }
 
       if (btn.dataset.refund) {
