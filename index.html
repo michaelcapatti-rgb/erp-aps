@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=5">
-  <link rel="apple-touch-icon" href="icon.png?v=5">
-  <link rel="manifest" href="manifest.json?v=5">
+  <link rel="icon" type="image/png" href="icon.png?v=6">
+  <link rel="apple-touch-icon" href="icon.png?v=6">
+  <link rel="manifest" href="manifest.json?v=6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -205,6 +205,46 @@
               <div class="val" id="kpiCount">0</div>
             </div>
           </div>
+        </div>
+
+        <div class="card">
+          <h2>Export CSV / Excel RUNTS</h2>
+          <div class="row">
+            <div>
+              <label>Anno</label>
+              <select id="exp_anno"><option value="">Tutti gli anni</option></select>
+            </div>
+            <div>
+              <label>Stato verifica</label>
+              <select id="exp_stato">
+                <option value="verificato">Solo verificati</option>
+                <option value="">Tutti gli stati</option>
+                <option value="da_verificare">Da verificare</option>
+                <option value="rifiutato">Rifiutati</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Evento / Centro di costo</label>
+              <select id="exp_evento"><option value="">Tutti gli eventi</option></select>
+            </div>
+            <div>
+              <label>Natura fiscale</label>
+              <select id="exp_natura">
+                <option value="">Tutte</option>
+                <option value="istituzionale">Istituzionale</option>
+                <option value="commerciale">Commerciale</option>
+                <option value="promiscuo">Promiscuo</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button id="btnExpMov" type="button">Scarica Registro CSV</button>
+            <button id="btnExpRunts" type="button" class="secondary">Scarica Riepilogo RUNTS</button>
+          </div>
+          <div class="muted" style="margin-top:6px;">Formato CSV italiano (separatore <code>;</code>, UTF-8 BOM) pronto per Excel e commercialista.</div>
+          <div id="exportMsg"></div>
         </div>
 
         <div class="card">
@@ -476,6 +516,7 @@
     dataInput.value = new Date().toISOString().slice(0, 10);
 
     let vociCache = { uscita: [], entrata: [], tutte: [] };
+    let vociMap = new Map();
     let contiList = [];
     let eventiList = [];
     let sociList = [];
@@ -486,10 +527,128 @@
     let filtroTipo = 'tutti';
 
     const fmtEur = (n) => `${Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+    const fmtCsvNum = (n) => Number(n || 0).toFixed(2).replace('.', ',');
     const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
     const showMsg = (el, text, ok = true) => {
       el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${escapeHtml(text)}</div>`;
     };
+
+    function downloadCsv(filename, headers, rows) {
+      const lines = [headers.map(csvCell).join(';')];
+      for (const r of rows) lines.push(r.map(csvCell).join(';'));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function getFilteredExportRows() {
+      const anno = document.getElementById('exp_anno').value;
+      const stato = document.getElementById('exp_stato').value;
+      const eventoId = document.getElementById('exp_evento').value;
+      const natura = document.getElementById('exp_natura').value;
+
+      return movimentiCache.filter(m => {
+        if (anno && !(m.data_pagamento || '').startsWith(anno)) return false;
+        if (stato && m.stato !== stato) return false;
+        if (eventoId && m.evento_id !== eventoId) return false;
+        if (natura && m.natura_fiscale !== natura) return false;
+        return true;
+      });
+    }
+
+    function refreshExportFilters() {
+      const selAnno = document.getElementById('exp_anno');
+      const prevAnno = selAnno.value;
+      const anni = Array.from(new Set(movimentiCache.map(m => (m.data_pagamento || '').slice(0, 4)).filter(Boolean))).sort().reverse();
+      selAnno.innerHTML = '<option value="">Tutti gli anni</option>' + anni.map(a => `<option value="${a}">${a}</option>`).join('');
+      if (anni.includes(prevAnno)) selAnno.value = prevAnno;
+
+      const selEv = document.getElementById('exp_evento');
+      const prevEv = selEv.value;
+      selEv.innerHTML = '<option value="">Tutti gli eventi</option>' + eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
+      if (prevEv) selEv.value = prevEv;
+    }
+
+    document.getElementById('btnExpMov').addEventListener('click', () => {
+      const msgEl = document.getElementById('exportMsg');
+      const rows = getFilteredExportRows();
+      if (!rows.length) return showMsg(msgEl, 'Nessun movimento corrisponde ai filtri selezionati.', false);
+
+      const anno = document.getElementById('exp_anno').value || 'tutti';
+      const headers = [
+        'Data', 'Tipo', 'Codice RUNTS', 'Voce RUNTS', 'Evento', 'Conto',
+        'Natura fiscale', 'Descrizione', 'Importo (€)', 'Importo firmato (€)',
+        'Stato verifica', 'Socio anticipatore', 'Stato rimborso'
+      ];
+      const dataRows = rows.map(m => {
+        const v = vociMap.get(m.voce_runts_id);
+        const signed = m.tipo === 'entrata' ? Number(m.importo) : -Number(m.importo);
+        return [
+          m.data_pagamento || '',
+          m.tipo || '',
+          v ? v.codice : '',
+          v ? v.descrizione : '',
+          eventiMap.get(m.evento_id) || '',
+          contiMap.get(m.conto_id) || '',
+          m.natura_fiscale || '',
+          m.descrizione || '',
+          fmtCsvNum(m.importo),
+          fmtCsvNum(signed),
+          m.stato || '',
+          m.socio_anticipatore_id ? (sociMap.get(m.socio_anticipatore_id) || '') : '',
+          m.stato_rimborso || ''
+        ];
+      });
+      downloadCsv(`riognocco_movimenti_${anno}.csv`, headers, dataRows);
+      showMsg(msgEl, `Esportati ${rows.length} movimenti.`);
+    });
+
+    document.getElementById('btnExpRunts').addEventListener('click', () => {
+      const msgEl = document.getElementById('exportMsg');
+      const rows = getFilteredExportRows();
+      if (!rows.length) return showMsg(msgEl, 'Nessun movimento corrisponde ai filtri selezionati.', false);
+
+      const anno = document.getElementById('exp_anno').value || 'tutti';
+      const map = new Map();
+      for (const m of rows) {
+        const v = vociMap.get(m.voce_runts_id);
+        const key = m.voce_runts_id || 'non_assegnata';
+        if (!map.has(key)) {
+          map.set(key, {
+            codice: v ? v.codice : 'N/D',
+            descrizione: v ? v.descrizione : 'Voce non assegnata',
+            entrate: 0,
+            uscite: 0,
+            movimenti: 0
+          });
+        }
+        const entry = map.get(key);
+        const amt = Number(m.importo) || 0;
+        if (m.tipo === 'entrata') entry.entrate += amt;
+        else entry.uscite += amt;
+        entry.movimenti += 1;
+      }
+
+      const sorted = Array.from(map.values()).sort((a, b) => a.codice.localeCompare(b.codice));
+      const headers = ['Codice RUNTS', 'Voce RUNTS', 'N. Movimenti', 'Entrate (€)', 'Uscite (€)', 'Saldo (€)'];
+      const dataRows = sorted.map(r => [
+        r.codice,
+        r.descrizione,
+        r.movimenti,
+        fmtCsvNum(r.entrate),
+        fmtCsvNum(r.uscite),
+        fmtCsvNum(r.entrate - r.uscite)
+      ]);
+      downloadCsv(`riognocco_riepilogo_runts_${anno}.csv`, headers, dataRows);
+      showMsg(msgEl, `Esportato riepilogo RUNTS (${sorted.length} voci, ${rows.length} movimenti).`);
+    });
 
     function switchView(viewName) {
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== `view-${viewName}`));
@@ -666,6 +825,7 @@
         entrata: vociEntrata.data || [],
         tutte: [...(vociUscita.data || []), ...(vociEntrata.data || [])]
       };
+      vociMap = new Map(vociCache.tutte.map(v => [v.id, v]));
 
       document.getElementById('conto_id').innerHTML =
         contiList.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
@@ -695,6 +855,7 @@
       document.getElementById('syncStatus').textContent =
         `Aggiornato alle ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
 
+      refreshExportFilters();
       renderDashboard();
       renderMovimenti();
       renderTesoriere();
