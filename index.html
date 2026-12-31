@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6">
-  <link rel="apple-touch-icon" href="icon.png?v=6">
-  <link rel="manifest" href="manifest.json?v=6">
+  <link rel="icon" type="image/png" href="icon.png?v=7">
+  <link rel="apple-touch-icon" href="icon.png?v=7">
+  <link rel="manifest" href="manifest.json?v=7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -116,15 +116,15 @@
       background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       z-index: 30;
     }
     .nav-btn {
       margin: 0;
       background: transparent;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .72rem;
       padding: 8px 2px;
       border-radius: 8px;
       line-height: 1.2;
@@ -397,6 +397,61 @@
           <div id="listaRimborsi"></div>
         </div>
       </section>
+
+      <!-- TAB 5: ANAGRAFICHE -->
+      <section id="view-anagrafiche" class="view hidden">
+        <div id="anagMsg"></div>
+
+        <div class="card">
+          <h2>Eventi / Centri di costo</h2>
+          <form id="eventoForm">
+            <label>Nome evento</label>
+            <input id="ev_nome" type="text" placeholder="Es. Sagra d'Autunno 2027" required />
+            <div class="row">
+              <div>
+                <label>Data inizio</label>
+                <input id="ev_inizio" type="date" required />
+              </div>
+              <div>
+                <label>Data fine (opzionale)</label>
+                <input id="ev_fine" type="date" />
+              </div>
+            </div>
+            <label>Budget spesa € (opzionale)</label>
+            <input id="ev_budget" type="number" step="0.01" min="0" placeholder="1500.00" />
+            <button type="submit">Aggiungi evento</button>
+          </form>
+          <div id="listaEventiAna" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Soci</h2>
+          <form id="socioForm">
+            <div class="row">
+              <div>
+                <label>Nome</label>
+                <input id="soc_nome" type="text" required />
+              </div>
+              <div>
+                <label>Cognome</label>
+                <input id="soc_cognome" type="text" required />
+              </div>
+            </div>
+            <button type="submit">Aggiungi socio</button>
+          </form>
+          <div id="listaSociAna" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Conti finanziari</h2>
+          <form id="contoForm">
+            <label>Nome conto</label>
+            <input id="cnt_nome" type="text" placeholder="Es. Cassa Contanti Banco" required />
+            <button type="submit">Aggiungi conto</button>
+          </form>
+          <div id="listaContiAna" style="margin-top:12px;"></div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -490,6 +545,7 @@
     <button type="button" class="nav-btn" data-view="tesoriere">
       Tesoriere <span class="badge" id="badgeTesoriere">0</span>
     </button>
+    <button type="button" class="nav-btn" data-view="anagrafiche">Anagrafiche</button>
   </nav>
 
   <script type="module">
@@ -513,7 +569,9 @@
     const editModal = document.getElementById('editModal');
     const editTipo = document.getElementById('edit_tipo');
 
-    dataInput.value = new Date().toISOString().slice(0, 10);
+    const todayIso = new Date().toISOString().slice(0, 10);
+    dataInput.value = todayIso;
+    document.getElementById('ev_inizio').value = todayIso;
 
     let vociCache = { uscita: [], entrata: [], tutte: [] };
     let vociMap = new Map();
@@ -789,6 +847,131 @@
       await loadAllData();
     }
 
+    function renderAnagrafiche() {
+      document.getElementById('listaEventiAna').innerHTML = eventiList.length
+        ? eventiList.map(ev => `
+            <div class="item top-bar" style="margin:0;">
+              <div>
+                <strong>${escapeHtml(ev.nome)}</strong>
+                <div class="muted">Dal ${escapeHtml(ev.data_inizio || 'N/D')}${ev.data_fine ? ` al ${escapeHtml(ev.data_fine)}` : ''}${ev.budget_spesa != null ? ` · Budget ${fmtEur(ev.budget_spesa)}` : ''}</div>
+              </div>
+              <button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>
+            </div>
+          `).join('')
+        : '<p class="muted">Nessun evento presente.</p>';
+
+      document.getElementById('listaSociAna').innerHTML = sociList.length
+        ? sociList.map(s => `
+            <div class="item top-bar" style="margin:0;">
+              <div>
+                <strong>${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</strong>
+                <span class="tag ${s.attivo ? 'tag-in' : 'tag-warn'}">${s.attivo ? 'attivo' : 'disattivo'}</span>
+              </div>
+              <button type="button" class="outline" data-toggle-socio="${s.id}" data-attivo="${s.attivo ? '1' : '0'}">
+                ${s.attivo ? 'Disattiva' : 'Attiva'}
+              </button>
+            </div>
+          `).join('')
+        : '<p class="muted">Nessun socio presente.</p>';
+
+      document.getElementById('listaContiAna').innerHTML = contiList.length
+        ? contiList.map(c => `
+            <div class="item top-bar" style="margin:0;">
+              <div>
+                <strong>${escapeHtml(c.nome)}</strong>
+                <span class="tag ${c.attivo ? 'tag-in' : 'tag-warn'}">${c.attivo ? 'attivo' : 'disattivo'}</span>
+              </div>
+              <button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">
+                ${c.attivo ? 'Disattiva' : 'Attiva'}
+              </button>
+            </div>
+          `).join('')
+        : '<p class="muted">Nessun conto presente.</p>';
+    }
+
+    document.getElementById('eventoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('anagMsg');
+      const budgetRaw = document.getElementById('ev_budget').value;
+      const payload = {
+        nome: document.getElementById('ev_nome').value.trim(),
+        data_inizio: document.getElementById('ev_inizio').value,
+        data_fine: document.getElementById('ev_fine').value || null,
+        budget_spesa: budgetRaw === '' ? null : Number(budgetRaw)
+      };
+      const { error } = await supabase.from('eventi').insert(payload);
+      if (error) return showMsg(msgEl, 'Errore creazione evento: ' + error.message, false);
+      e.target.reset();
+      document.getElementById('ev_inizio').value = new Date().toISOString().slice(0, 10);
+      showMsg(msgEl, 'Evento aggiunto.');
+      await loadLookups();
+      await loadAllData();
+    });
+
+    document.getElementById('socioForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('anagMsg');
+      const payload = {
+        nome: document.getElementById('soc_nome').value.trim(),
+        cognome: document.getElementById('soc_cognome').value.trim(),
+        attivo: true
+      };
+      const { error } = await supabase.from('soci').insert(payload);
+      if (error) return showMsg(msgEl, 'Errore creazione socio: ' + error.message, false);
+      e.target.reset();
+      showMsg(msgEl, 'Socio aggiunto.');
+      await loadLookups();
+      await loadAllData();
+    });
+
+    document.getElementById('contoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('anagMsg');
+      const payload = {
+        nome: document.getElementById('cnt_nome').value.trim(),
+        attivo: true
+      };
+      const { error } = await supabase.from('conti_finanziari').insert(payload);
+      if (error) return showMsg(msgEl, 'Errore creazione conto: ' + error.message, false);
+      e.target.reset();
+      showMsg(msgEl, 'Conto finanziario aggiunto.');
+      await loadLookups();
+      await loadAllData();
+    });
+
+    document.getElementById('view-anagrafiche').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const msgEl = document.getElementById('anagMsg');
+
+      if (btn.dataset.delEvento) {
+        if (!window.confirm('Eliminare questo evento? Se ci sono movimenti collegati il DB bloccherà l’operazione.')) return;
+        const { error } = await supabase.from('eventi').delete().eq('id', btn.dataset.delEvento);
+        if (error) return showMsg(msgEl, 'Errore eliminazione evento: ' + error.message, false);
+        showMsg(msgEl, 'Evento eliminato.');
+        await loadLookups();
+        await loadAllData();
+      }
+
+      if (btn.dataset.toggleSocio) {
+        const nuovoStato = btn.dataset.attivo !== '1';
+        const { error } = await supabase.from('soci').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleSocio);
+        if (error) return showMsg(msgEl, 'Errore aggiornamento socio: ' + error.message, false);
+        showMsg(msgEl, nuovoStato ? 'Socio attivato.' : 'Socio disattivato.');
+        await loadLookups();
+        await loadAllData();
+      }
+
+      if (btn.dataset.toggleConto) {
+        const nuovoStato = btn.dataset.attivo !== '1';
+        const { error } = await supabase.from('conti_finanziari').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleConto);
+        if (error) return showMsg(msgEl, 'Errore aggiornamento conto: ' + error.message, false);
+        showMsg(msgEl, nuovoStato ? 'Conto attivato.' : 'Conto disattivato.');
+        await loadLookups();
+        await loadAllData();
+      }
+    });
+
     async function checkSession() {
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
@@ -806,16 +989,19 @@
 
     async function loadLookups() {
       const [conti, vociUscita, vociEntrata, eventi, soci] = await Promise.all([
-        supabase.from('conti_finanziari').select('id,nome').eq('attivo', true).order('nome'),
+        supabase.from('conti_finanziari').select('id,nome,attivo').order('nome'),
         supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'uscita').eq('attivo', true).order('codice'),
         supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'entrata').eq('attivo', true).order('codice'),
-        supabase.from('eventi').select('id,nome').order('data_inizio', { ascending: false }),
-        supabase.from('soci').select('id,nome,cognome').eq('attivo', true).order('cognome')
+        supabase.from('eventi').select('id,nome,data_inizio,data_fine,budget_spesa').order('data_inizio', { ascending: false }),
+        supabase.from('soci').select('id,nome,cognome,attivo').order('cognome')
       ]);
 
       contiList = conti.data || [];
       eventiList = eventi.data || [];
       sociList = soci.data || [];
+
+      const contiAttivi = contiList.filter(c => c.attivo !== false);
+      const sociAttivi = sociList.filter(s => s.attivo !== false);
 
       contiMap = new Map(contiList.map(c => [c.id, c.nome]));
       eventiMap = new Map(eventiList.map(e => [e.id, e.nome]));
@@ -828,15 +1014,16 @@
       vociMap = new Map(vociCache.tutte.map(v => [v.id, v]));
 
       document.getElementById('conto_id').innerHTML =
-        contiList.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
+        contiAttivi.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
       document.getElementById('evento_id').innerHTML =
         eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
 
       const selSocio = document.getElementById('socio_anticipatore_id');
       selSocio.innerHTML = '<option value="">No, pagamento diretto</option>' +
-        sociList.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
+        sociAttivi.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
 
       syncTipoUI();
+      renderAnagrafiche();
     }
 
     async function loadAllData() {
