@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ERP APS Gnocco - Movimenti</title>
+  <link rel="icon" type="image/png" href="icon.png?v=2">
+  <link rel="apple-touch-icon" href="icon.png?v=2">
+  <link rel="manifest" href="manifest.json?v=2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
+  <meta name="theme-color" content="#15803d">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1f2937; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    label { display: block; font-size: .85rem; font-weight: 600; margin-top: 10px; }
+    input, select, button { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    button { background: #15803d; color: #fff; border: none; font-weight: 700; cursor: pointer; margin-top: 14px; }
+    button.secondary { background: #334155; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .msg { padding: 10px; border-radius: 8px; margin-top: 10px; font-size: .9rem; }
+    .ok { background: #dcfce7; color: #166534; }
+    .err { background: #fee2e2; color: #991b1b; }
+    .item { border-top: 1px solid #e5e7eb; padding: 8px 0; font-size: .9rem; }
+    .amt-out { color: #b91c1c; }
+    .amt-in { color: #15803d; }
+    .tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
+    .tag-out { background: #fee2e2; color: #991b1b; }
+    .tag-in { background: #dcfce7; color: #166534; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="loginCard">
+      <h1>Accesso ERP APS</h1>
+      <label>Email</label>
+      <input id="email" type="email" autocomplete="username" />
+      <label>Password</label>
+      <input id="password" type="password" autocomplete="current-password" />
+      <button id="btnLogin" type="button">Entra</button>
+      <div id="loginMsg"></div>
+    </div>
+
+    <div id="appBox" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>Nuovo movimento</strong>
+          <button id="btnLogout" class="secondary" type="button" style="width:auto;margin:0;padding:6px 12px;font-size:.85rem;">Esci</button>
+        </div>
+
+        <form id="spesaForm">
+          <div class="row">
+            <div>
+              <label>Tipo movimento</label>
+              <select id="tipo">
+                <option value="uscita">Uscita (spesa)</option>
+                <option value="entrata">Entrata (incasso)</option>
+              </select>
+            </div>
+            <div>
+              <label>Data pagamento</label>
+              <input id="data_pagamento" type="date" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Importo (€)</label>
+              <input id="importo" type="number" step="0.01" min="0.01" required />
+            </div>
+            <div>
+              <label>Natura fiscale</label>
+              <select id="natura_fiscale">
+                <option value="istituzionale">Istituzionale</option>
+                <option value="commerciale">Commerciale</option>
+                <option value="promiscuo">Promiscuo</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Conto finanziario</label>
+          <select id="conto_id" required></select>
+
+          <label id="lblVoceRunts">Voce RUNTS (uscita)</label>
+          <select id="voce_runts_id" required></select>
+
+          <label>Evento / Centro di costo</label>
+          <select id="evento_id" required></select>
+
+          <label>Descrizione</label>
+          <input id="descrizione" type="text" placeholder="Es. Farina 00 o Incasso banco gnocco" required />
+
+          <div id="uscitaOnlyBox">
+            <label>Anticipata da socio? (opzionale)</label>
+            <select id="socio_anticipatore_id">
+              <option value="">No, pagamento diretto</option>
+            </select>
+
+            <label>Foto scontrino / ricevuta</label>
+            <input id="file_scontrino" type="file" accept="image/*,application/pdf" capture="environment" />
+
+            <details id="ingredienteBox" style="margin-top:12px;">
+              <summary style="cursor:pointer;font-weight:600;">Dettaglio ingrediente (opzionale)</summary>
+              <label>Ingrediente</label>
+              <input id="ing_nome" type="text" placeholder="Es. Farina 00" />
+              <div class="row">
+                <div>
+                  <label>Quantità</label>
+                  <input id="ing_qta" type="number" step="0.001" placeholder="25" />
+                </div>
+                <div>
+                  <label>Unità</label>
+                  <input id="ing_um" type="text" placeholder="kg" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <button id="btnSubmit" type="submit">Salva spesa</button>
+        </form>
+        <div id="appMsg"></div>
+      </div>
+
+      <div class="card">
+        <strong>Ultimi movimenti</strong>
+        <div id="listaMovimenti"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://majcixzgderltusxvnsd.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_kecU_A4pvge55QGdLjLaXQ_yJdIyiRu';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginCard = document.getElementById('loginCard');
+    const appBox = document.getElementById('appBox');
+    const dataInput = document.getElementById('data_pagamento');
+    const tipoSelect = document.getElementById('tipo');
+    const uscitaOnlyBox = document.getElementById('uscitaOnlyBox');
+    const lblVoceRunts = document.getElementById('lblVoceRunts');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    dataInput.value = new Date().toISOString().slice(0, 10);
+
+    let vociCache = { uscita: [], entrata: [] };
+
+    const showMsg = (el, text, ok = true) => {
+      el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${text}</div>`;
+    };
+
+    function renderVociRunts() {
+      const tipo = tipoSelect.value;
+      const lista = vociCache[tipo] || [];
+      lblVoceRunts.textContent = tipo === 'entrata' ? 'Voce RUNTS (entrata)' : 'Voce RUNTS (uscita)';
+      document.getElementById('voce_runts_id').innerHTML =
+        lista.map(v => `<option value="${v.id}">${v.codice} - ${v.descrizione}</option>`).join('');
+    }
+
+    function syncTipoUI() {
+      const isEntrata = tipoSelect.value === 'entrata';
+      uscitaOnlyBox.classList.toggle('hidden', isEntrata);
+      btnSubmit.textContent = isEntrata ? 'Salva entrata' : 'Salva spesa';
+      if (isEntrata) {
+        document.getElementById('socio_anticipatore_id').value = '';
+        document.getElementById('file_scontrino').value = '';
+        document.getElementById('ing_nome').value = '';
+        document.getElementById('ing_qta').value = '';
+        document.getElementById('ing_um').value = '';
+      }
+      renderVociRunts();
+    }
+
+    tipoSelect.addEventListener('change', syncTipoUI);
+
+    async function checkSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        loginCard.classList.add('hidden');
+        appBox.classList.remove('hidden');
+        await loadLookups();
+        await loadMovimenti();
+      } else {
+        loginCard.classList.remove('hidden');
+        appBox.classList.add('hidden');
+      }
+    }
+
+    async function loadLookups() {
+      const [conti, vociUscita, vociEntrata, eventi, soci] = await Promise.all([
+        supabase.from('conti_finanziari').select('id,nome').eq('attivo', true).order('nome'),
+        supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'uscita').eq('attivo', true).order('codice'),
+        supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'entrata').eq('attivo', true).order('codice'),
+        supabase.from('eventi').select('id,nome').order('data_inizio', { ascending: false }),
+        supabase.from('soci').select('id,nome,cognome').eq('attivo', true).order('cognome')
+      ]);
+
+      vociCache = {
+        uscita: vociUscita.data || [],
+        entrata: vociEntrata.data || []
+      };
+
+      document.getElementById('conto_id').innerHTML =
+        (conti.data || []).map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+      document.getElementById('evento_id').innerHTML =
+        (eventi.data || []).map(e => `<option value="${e.id}">${e.nome}</option>`).join('');
+
+      const selSocio = document.getElementById('socio_anticipatore_id');
+      selSocio.innerHTML = '<option value="">No, pagamento diretto</option>' +
+        (soci.data || []).map(s => `<option value="${s.id}">${s.cognome} ${s.nome}</option>`).join('');
+
+      syncTipoUI();
+    }
+
+    async function loadMovimenti() {
+      const { data, error } = await supabase
+        .from('movimenti')
+        .select('tipo,data_pagamento,descrizione,importo,stato,natura_fiscale')
+        .order('created_at', { ascending: false })
+        .limit(10);
+
+      const box = document.getElementById('listaMovimenti');
+      if (error) {
+        box.innerHTML = `<div class="msg err">${error.message}</div>`;
+        return;
+      }
+      box.innerHTML = (data || []).map(m => {
+        const isIn = m.tipo === 'entrata';
+        const sign = isIn ? '+' : '-';
+        const amtClass = isIn ? 'amt-in' : 'amt-out';
+        const tagClass = isIn ? 'tag-in' : 'tag-out';
+        return `<div class="item">
+          <span class="tag ${tagClass}">${isIn ? 'entrata' : 'uscita'}</span>
+          <strong class="${amtClass}">${sign}${Number(m.importo).toFixed(2)} €</strong>
+          · ${m.data_pagamento} · <em>${m.stato}</em><br>
+          ${m.descrizione} (${m.natura_fiscale})
+        </div>`;
+      }).join('') || '<p>Nessun movimento ancora.</p>';
+    }
+
+    document.getElementById('btnLogin').addEventListener('click', async () => {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return showMsg(document.getElementById('loginMsg'), error.message, false);
+      await checkSession();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      await checkSession();
+    });
+
+    document.getElementById('spesaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('appMsg');
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const tipo = tipoSelect.value;
+      const isEntrata = tipo === 'entrata';
+      const importo = Number(document.getElementById('importo').value);
+      const socioId = isEntrata ? null : (document.getElementById('socio_anticipatore_id').value || null);
+      const file = isEntrata ? null : document.getElementById('file_scontrino').files[0];
+      let allegatoPath = null;
+
+      if (file) {
+        const ext = file.name.split('.').pop() || 'jpg';
+        allegatoPath = `${user.id}/${Date.now()}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from('scontrini-aps')
+          .upload(allegatoPath, file, { upsert: false });
+        if (upErr) return showMsg(msgEl, 'Errore upload scontrino: ' + upErr.message, false);
+      }
+
+      const { data: mov, error: insErr } = await supabase
+        .from('movimenti')
+        .insert({
+          data_pagamento: dataInput.value,
+          tipo,
+          importo,
+          voce_runts_id: document.getElementById('voce_runts_id').value,
+          evento_id: document.getElementById('evento_id').value,
+          natura_fiscale: document.getElementById('natura_fiscale').value,
+          conto_id: document.getElementById('conto_id').value,
+          socio_anticipatore_id: socioId,
+          stato_rimborso: socioId ? 'da_rimborsare' : 'non_applicabile',
+          descrizione: document.getElementById('descrizione').value.trim(),
+          allegato_url: allegatoPath,
+          stato: 'da_verificare',
+          inserito_da: user.id
+        })
+        .select('id')
+        .single();
+
+      if (insErr) return showMsg(msgEl, 'Errore salvataggio: ' + insErr.message, false);
+
+      if (!isEntrata) {
+        const ingNome = document.getElementById('ing_nome').value.trim();
+        const ingQta = Number(document.getElementById('ing_qta').value);
+        const ingUm = document.getElementById('ing_um').value.trim() || 'kg';
+        if (ingNome && ingQta > 0) {
+          await supabase.from('dettagli_acquisto_ingredienti').insert({
+            movimento_id: mov.id,
+            ingrediente: ingNome,
+            quantita: ingQta,
+            unita_misura: ingUm,
+            costo_totale: importo
+          });
+        }
+      }
+
+      e.target.reset();
+      tipoSelect.value = tipo;
+      dataInput.value = new Date().toISOString().slice(0, 10);
+      syncTipoUI();
+      showMsg(msgEl, isEntrata
+        ? 'Entrata salvata e in attesa di verifica del tesoriere.'
+        : 'Spesa salvata e in attesa di verifica del tesoriere.');
+      await loadMovimenti();
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
