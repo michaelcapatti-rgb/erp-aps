@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=8">
-  <link rel="apple-touch-icon" href="icon.png?v=8">
-  <link rel="manifest" href="manifest.json?v=8">
+  <link rel="icon" type="image/png" href="icon.png?v=9">
+  <link rel="apple-touch-icon" href="icon.png?v=9">
+  <link rel="manifest" href="manifest.json?v=9">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -169,6 +169,7 @@
       <div class="top-bar">
         <div>
           <strong style="font-size:1.05rem;">Rio Gnocco ERP</strong>
+          <span class="tag tag-in" id="roleBadge" style="margin-left:6px;">utente</span>
           <div class="muted" id="syncStatus">Sincronizzato con Supabase</div>
         </div>
         <div class="chips">
@@ -404,7 +405,7 @@
 
         <div class="card">
           <h2>Eventi / Centri di costo</h2>
-          <form id="eventoForm">
+          <form id="eventoForm" class="staff-only">
             <label>Nome evento</label>
             <input id="ev_nome" type="text" placeholder="Es. Sagra d'Autunno 2027" required />
             <div class="row">
@@ -426,7 +427,7 @@
 
         <div class="card">
           <h2>Soci</h2>
-          <form id="socioForm">
+          <form id="socioForm" class="staff-only">
             <div class="row">
               <div>
                 <label>Nome</label>
@@ -444,7 +445,7 @@
 
         <div class="card">
           <h2>Conti finanziari</h2>
-          <form id="contoForm">
+          <form id="contoForm" class="staff-only">
             <label>Nome conto</label>
             <input id="cnt_nome" type="text" placeholder="Es. Cassa Contanti Banco" required />
             <div class="row">
@@ -588,6 +589,8 @@
     dataInput.value = todayIso;
     document.getElementById('ev_inizio').value = todayIso;
 
+    let currentRole = 'utente';
+    let isStaff = false;
     let vociCache = { uscita: [], entrata: [], tutte: [] };
     let vociMap = new Map();
     let contiList = [];
@@ -606,6 +609,24 @@
     const showMsg = (el, text, ok = true) => {
       el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${escapeHtml(text)}</div>`;
     };
+
+    function applyRoleUI() {
+      document.getElementById('roleBadge').textContent = currentRole;
+      document.querySelectorAll('.staff-only').forEach(el => {
+        el.classList.toggle('hidden', !isStaff);
+      });
+    }
+
+    async function loadCurrentRole(userId) {
+      const { data, error } = await supabase
+        .from('profili')
+        .select('ruolo')
+        .eq('id', userId)
+        .maybeSingle();
+      currentRole = (!error && data?.ruolo) ? String(data.ruolo).toLowerCase() : 'utente';
+      isStaff = ['tesoriere', 'admin'].includes(currentRole);
+      applyRoleUI();
+    }
 
     function downloadCsv(filename, headers, rows) {
       const lines = [headers.map(csvCell).join(';')];
@@ -778,6 +799,7 @@
     editTipo.addEventListener('change', () => populateEditVoci());
 
     function openEditModal(mov) {
+      if (!isStaff) return;
       document.getElementById('editMsg').innerHTML = '';
       document.getElementById('edit_id').value = mov.id;
       editTipo.value = mov.tipo || 'uscita';
@@ -816,6 +838,7 @@
 
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!isStaff) return;
       const msgEl = document.getElementById('editMsg');
       const id = document.getElementById('edit_id').value;
       const socioId = document.getElementById('edit_socio_id').value || null;
@@ -845,6 +868,7 @@
     });
 
     async function deleteMovimento(mov, targetMsgEl) {
+      if (!isStaff) return showMsg(targetMsgEl, 'Solo tesoriere o admin possono eliminare movimenti.', false);
       const ok = window.confirm(`Eliminare definitivamente "${mov.descrizione}" (${fmtEur(mov.importo)} del ${mov.data_pagamento})?`);
       if (!ok) return;
 
@@ -870,7 +894,7 @@
                 <strong>${escapeHtml(ev.nome)}</strong>
                 <div class="muted">Dal ${escapeHtml(ev.data_inizio || 'N/D')}${ev.data_fine ? ` al ${escapeHtml(ev.data_fine)}` : ''}${ev.budget_spesa != null ? ` · Budget ${fmtEur(ev.budget_spesa)}` : ''}</div>
               </div>
-              <button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>
+              ${isStaff ? `<button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>` : ''}
             </div>
           `).join('')
         : '<p class="muted">Nessun evento presente.</p>';
@@ -882,9 +906,7 @@
                 <strong>${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</strong>
                 <span class="tag ${s.attivo ? 'tag-in' : 'tag-warn'}">${s.attivo ? 'attivo' : 'disattivo'}</span>
               </div>
-              <button type="button" class="outline" data-toggle-socio="${s.id}" data-attivo="${s.attivo ? '1' : '0'}">
-                ${s.attivo ? 'Disattiva' : 'Attiva'}
-              </button>
+              ${isStaff ? `<button type="button" class="outline" data-toggle-socio="${s.id}" data-attivo="${s.attivo ? '1' : '0'}">${s.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}
             </div>
           `).join('')
         : '<p class="muted">Nessun socio presente.</p>';
@@ -897,9 +919,7 @@
                 <span class="tag ${c.attivo ? 'tag-in' : 'tag-warn'}">${c.attivo ? 'attivo' : 'disattivo'}</span>
                 <div class="muted">Tipo: ${escapeHtml(c.tipo || 'n/d')} · Saldo iniziale: ${fmtEur(c.saldo_iniziale)}</div>
               </div>
-              <button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">
-                ${c.attivo ? 'Disattiva' : 'Attiva'}
-              </button>
+              ${isStaff ? `<button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">${c.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}
             </div>
           `).join('')
         : '<p class="muted">Nessun conto presente.</p>';
@@ -907,6 +927,7 @@
 
     document.getElementById('eventoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!isStaff) return;
       const msgEl = document.getElementById('anagMsg');
       const budgetRaw = document.getElementById('ev_budget').value;
       const payload = {
@@ -926,6 +947,7 @@
 
     document.getElementById('socioForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!isStaff) return;
       const msgEl = document.getElementById('anagMsg');
       const payload = {
         nome: document.getElementById('soc_nome').value.trim(),
@@ -942,6 +964,7 @@
 
     document.getElementById('contoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!isStaff) return;
       const msgEl = document.getElementById('anagMsg');
       const saldoRaw = document.getElementById('cnt_saldo').value;
       const payload = {
@@ -960,6 +983,7 @@
     });
 
     document.getElementById('view-anagrafiche').addEventListener('click', async (e) => {
+      if (!isStaff) return;
       const btn = e.target.closest('button');
       if (!btn) return;
       const msgEl = document.getElementById('anagMsg');
@@ -998,9 +1022,12 @@
         loginCard.classList.add('hidden');
         appBox.classList.remove('hidden');
         bottomNav.classList.remove('hidden');
+        await loadCurrentRole(session.user.id);
         await loadLookups();
         await loadAllData();
       } else {
+        currentRole = 'utente';
+        isStaff = false;
         loginCard.classList.remove('hidden');
         appBox.classList.add('hidden');
         bottomNav.classList.add('hidden');
@@ -1160,10 +1187,10 @@
               <strong class="${isIn ? 'amt-in' : 'amt-out'}">${sign}${fmtEur(m.importo)}</strong>
               · ${escapeHtml(m.data_pagamento)} · <em>${escapeHtml(m.stato)}</em>
             </div>
-            <div class="chips">
+            ${isStaff ? `<div class="chips">
               <button type="button" class="outline" data-edit="${m.id}">Modifica</button>
               <button type="button" class="small danger" data-delete="${m.id}">Elimina</button>
-            </div>
+            </div>` : ''}
           </div>
           <strong>${escapeHtml(m.descrizione)}</strong>
           <div class="muted">${escapeHtml(conto)} · ${escapeHtml(evento)} · ${escapeHtml(m.natura_fiscale)}</div>
@@ -1212,10 +1239,10 @@
               </div>
               <div class="chips">
                 ${m.allegato_url ? `<button type="button" class="outline" data-doc="${escapeHtml(m.allegato_url)}">Scontrino</button>` : ''}
-                ${m.stato !== 'verificato' ? `<button type="button" class="small" data-verify="${m.id}">Approva</button>` : ''}
-                ${m.stato !== 'rifiutato' ? `<button type="button" class="small danger" data-reject="${m.id}">Rifiuta</button>` : ''}
-                <button type="button" class="outline" data-edit="${m.id}">Modifica</button>
-                <button type="button" class="small danger" data-delete="${m.id}">Elimina</button>
+                ${isStaff && m.stato !== 'verificato' ? `<button type="button" class="small" data-verify="${m.id}">Approva</button>` : ''}
+                ${isStaff && m.stato !== 'rifiutato' ? `<button type="button" class="small danger" data-reject="${m.id}">Rifiuta</button>` : ''}
+                ${isStaff ? `<button type="button" class="outline" data-edit="${m.id}">Modifica</button>` : ''}
+                ${isStaff ? `<button type="button" class="small danger" data-delete="${m.id}">Elimina</button>` : ''}
               </div>
             </div>
             <strong>${escapeHtml(m.descrizione)}</strong>
@@ -1251,7 +1278,7 @@
           ${g.items.map(r => `
             <div class="top-bar" style="margin:4px 0 0;padding-left:8px;">
               <span class="muted">${escapeHtml(r.data_pagamento)} · ${escapeHtml(r.descrizione)} (${fmtEur(r.importo)})</span>
-              <button type="button" class="small" data-refund="${r.id}">Segna rimborsato</button>
+              ${isStaff ? `<button type="button" class="small" data-refund="${r.id}">Segna rimborsato</button>` : ''}
             </div>
           `).join('')}
         </div>
@@ -1273,6 +1300,8 @@
         window.open(data.signedUrl, '_blank', 'noopener');
         return;
       }
+
+      if (!isStaff) return showMsg(msgEl, 'Solo tesoriere o admin possono eseguire questa azione.', false);
 
       if (btn.dataset.verify) {
         const { error } = await supabase.from('movimenti').update({ stato: 'verificato' }).eq('id', btn.dataset.verify);
