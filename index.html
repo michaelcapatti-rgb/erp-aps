@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=7">
-  <link rel="apple-touch-icon" href="icon.png?v=7">
-  <link rel="manifest" href="manifest.json?v=7">
+  <link rel="icon" type="image/png" href="icon.png?v=8">
+  <link rel="apple-touch-icon" href="icon.png?v=8">
+  <link rel="manifest" href="manifest.json?v=8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -447,6 +447,21 @@
           <form id="contoForm">
             <label>Nome conto</label>
             <input id="cnt_nome" type="text" placeholder="Es. Cassa Contanti Banco" required />
+            <div class="row">
+              <div>
+                <label>Tipo conto</label>
+                <select id="cnt_tipo" required>
+                  <option value="cassa">Cassa</option>
+                  <option value="banca">Banca</option>
+                  <option value="pos">POS / SumUp</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </div>
+              <div>
+                <label>Saldo iniziale (€)</label>
+                <input id="cnt_saldo" type="number" step="0.01" value="0.00" />
+              </div>
+            </div>
             <button type="submit">Aggiungi conto</button>
           </form>
           <div id="listaContiAna" style="margin-top:12px;"></div>
@@ -880,6 +895,7 @@
               <div>
                 <strong>${escapeHtml(c.nome)}</strong>
                 <span class="tag ${c.attivo ? 'tag-in' : 'tag-warn'}">${c.attivo ? 'attivo' : 'disattivo'}</span>
+                <div class="muted">Tipo: ${escapeHtml(c.tipo || 'n/d')} · Saldo iniziale: ${fmtEur(c.saldo_iniziale)}</div>
               </div>
               <button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">
                 ${c.attivo ? 'Disattiva' : 'Attiva'}
@@ -927,13 +943,17 @@
     document.getElementById('contoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById('anagMsg');
+      const saldoRaw = document.getElementById('cnt_saldo').value;
       const payload = {
         nome: document.getElementById('cnt_nome').value.trim(),
+        tipo: document.getElementById('cnt_tipo').value,
+        saldo_iniziale: saldoRaw === '' ? 0 : Number(saldoRaw),
         attivo: true
       };
       const { error } = await supabase.from('conti_finanziari').insert(payload);
       if (error) return showMsg(msgEl, 'Errore creazione conto: ' + error.message, false);
       e.target.reset();
+      document.getElementById('cnt_saldo').value = '0.00';
       showMsg(msgEl, 'Conto finanziario aggiunto.');
       await loadLookups();
       await loadAllData();
@@ -989,7 +1009,7 @@
 
     async function loadLookups() {
       const [conti, vociUscita, vociEntrata, eventi, soci] = await Promise.all([
-        supabase.from('conti_finanziari').select('id,nome,attivo').order('nome'),
+        supabase.from('conti_finanziari').select('id,nome,tipo,saldo_iniziale,attivo').order('nome'),
         supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'uscita').eq('attivo', true).order('codice'),
         supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'entrata').eq('attivo', true).order('codice'),
         supabase.from('eventi').select('id,nome,data_inizio,data_fine,budget_spesa').order('data_inizio', { ascending: false }),
