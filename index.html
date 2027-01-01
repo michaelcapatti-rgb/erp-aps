@@ -4,56 +4,104 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=10">
-  <link rel="apple-touch-icon" href="icon.png?v=10">
-  <link rel="manifest" href="manifest.json?v=10">
+  <link rel="icon" type="image/png" href="icon.png?v=11">
+  <link rel="apple-touch-icon" href="icon.png?v=11">
+  <link rel="manifest" href="manifest.json?v=11">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
-  <meta name="theme-color" content="#15803d">
+  <meta name="theme-color" content="#14532d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f5f7;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #eef2ee;
+      --bg-grad: radial-gradient(circle at top right, #dcfce7 0%, #eef2ee 48%, #f8fafc 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --muted: #526071;
+      --border: #dce4de;
       --green: #15803d;
+      --green-dark: #14532d;
       --green-bg: #dcfce7;
       --red: #b91c1c;
       --red-bg: #fee2e2;
       --amber: #b45309;
       --amber-bg: #fef3c7;
       --slate: #334155;
+      --shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.22);
+      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: var(--bg-grad);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 104px;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px; }
+
+    .hero-bar {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-title { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .hero-sub { font-size: 0.8rem; color: rgba(255,255,255,0.82); margin-top: 3px; }
+    .role-pill {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+      box-shadow: var(--shadow-sm);
     }
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    h1 { font-size: 1.2rem; margin: 0 0 10px; }
-    h2 { font-size: 1rem; margin: 0 0 10px; }
-    label { display: block; font-size: .84rem; font-weight: 600; margin-top: 10px; }
+    h1 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; }
+    h2 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px; }
+
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-top: 12px; }
     input, select, button {
       width: 100%;
-      box-sizing: border-box;
-      padding: 10px;
-      margin-top: 4px;
-      border-radius: 8px;
+      padding: 11px 12px;
+      margin-top: 5px;
+      border-radius: 11px;
       border: 1px solid #cbd5e1;
-      font-size: .96rem;
+      font-family: inherit;
+      font-size: 0.95rem;
       background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
     }
     button {
       background: var(--green);
@@ -61,116 +109,158 @@
       border: none;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 14px;
+      box-shadow: 0 4px 12px -4px rgba(21, 128, 61, 0.45);
     }
-    button.secondary { background: var(--slate); }
-    button.danger { background: var(--red); }
-    button.small { width: auto; margin-top: 0; padding: 6px 10px; font-size: .82rem; }
+    button:hover { filter: brightness(1.04); }
+    button:active { transform: scale(0.99); }
+    button.secondary { background: var(--slate); box-shadow: none; }
+    button.danger { background: var(--red); box-shadow: none; }
+    button.small { width: auto; margin-top: 0; padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; box-shadow: none; }
     button.outline {
-      background: #fff;
+      background: rgba(255,255,255,0.92);
       color: var(--text);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
       margin-top: 0;
-      padding: 6px 10px;
-      font-size: .84rem;
+      padding: 7px 12px;
+      font-size: 0.82rem;
       width: auto;
+      border-radius: 9px;
+      box-shadow: none;
+    }
+    .hero-bar button.outline {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .hero-bar button.secondary {
+      background: rgba(15,23,42,0.28);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
     }
     button.outline.active { background: var(--green); color: #fff; border-color: var(--green); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .home-grid {
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+    .pulse-strip {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    @media (min-width: 520px) {
-      .home-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 520px) { .pulse-strip { grid-template-columns: 1fr; } }
+    .pulse-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
     }
+    .pulse-box .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .pulse-box .val { font-size: 1.12rem; font-weight: 800; margin-top: 3px; }
+
+    .home-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .home-grid { grid-template-columns: 1fr 1fr; } }
     .hub-btn {
       margin: 0;
       padding: 16px;
       text-align: left;
-      background: var(--card);
+      background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: transform .08s ease, border-color .12s ease;
+      gap: 12px;
+      align-items: flex-start;
     }
-    .hub-btn:hover { border-color: var(--green); }
-    .hub-btn:active { transform: scale(.99); }
-    .hub-btn .hub-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-    .hub-btn .hub-title { font-size: 1rem; font-weight: 800; color: var(--text); }
-    .hub-btn .hub-desc { font-size: .82rem; font-weight: 400; color: var(--muted); }
+    .hub-btn:hover { border-color: #86efac; box-shadow: var(--shadow); transform: translateY(-1px); }
     .hub-btn.primary {
-      background: var(--green-bg);
-      border-color: #bbf7d0;
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #86efac;
+      grid-column: 1 / -1;
     }
-    .hub-btn.primary .hub-title { color: var(--green); }
+    .hub-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--green-bg); color: var(--green-dark);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hub-btn:not(.primary) .hub-icon { background: #f1f5f9; color: var(--slate); }
+    .hub-body { flex: 1; min-width: 0; }
+    .hub-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hub-title { font-size: 0.98rem; font-weight: 800; }
+    .hub-btn.primary .hub-title { color: var(--green-dark); }
+    .hub-desc { font-size: 0.82rem; font-weight: 500; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 560px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-    .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; }
-    .kpi .lbl { font-size: .74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .kpi .val { font-size: 1.08rem; font-weight: 800; margin-top: 4px; }
-    .msg { padding: 10px; border-radius: 8px; margin-top: 10px; font-size: .9rem; }
-    .ok { background: var(--green-bg); color: #166534; }
-    .err { background: var(--red-bg); color: #991b1b; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { font-size: .78rem; color: var(--muted); text-transform: uppercase; }
+    .kpi { border: 1px solid var(--border); border-radius: 13px; padding: 12px; background: #f8fafc; }
+    .kpi .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.12rem; font-weight: 800; margin-top: 4px; }
+
+    .msg { padding: 11px 13px; border-radius: 11px; margin-top: 10px; font-size: 0.9rem; font-weight: 600; }
+    .ok { background: var(--green-bg); color: #14532d; border: 1px solid #86efac; }
+    .err { background: var(--red-bg); color: #991b1b; border: 1px solid #fecaca; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #fff; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #eef2f6; white-space: nowrap; }
+    th { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; background: #f8fafc; letter-spacing: 0.04em; }
+    tbody tr:last-child td { border-bottom: none; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .amt-out { color: var(--red); font-weight: 700; }
     .amt-in { color: var(--green); font-weight: 700; }
-    .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
+    .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
     .tag-out { background: var(--red-bg); color: var(--red); }
     .tag-in { background: var(--green-bg); color: var(--green); }
     .tag-warn { background: var(--amber-bg); color: var(--amber); }
-    .item { border-top: 1px solid var(--border); padding: 10px 0; font-size: .9rem; }
+
+    .item { border-top: 1px solid #eef2f6; padding: 12px 0; font-size: 0.9rem; }
     .item:first-child { border-top: none; }
-    .muted { color: var(--muted); font-size: .82rem; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .badge {
       display: inline-block;
       background: var(--amber-bg);
       color: var(--amber);
-      font-size: .72rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      margin-left: 4px;
     }
+
     .bottom-nav {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
+      left: 12px; right: 12px; bottom: 10px;
+      max-width: 736px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px;
       z-index: 30;
     }
     .nav-btn {
       margin: 0;
       background: transparent;
       color: var(--muted);
-      font-size: .72rem;
-      padding: 8px 2px;
-      border-radius: 8px;
+      font-size: 0.74rem;
+      padding: 9px 4px;
+      border-radius: 12px;
       line-height: 1.2;
+      box-shadow: none;
     }
-    .nav-btn.active { background: var(--green-bg); color: var(--green); }
+    .nav-btn.active { background: var(--green-bg); color: var(--green-dark); }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, .55);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -182,18 +272,26 @@
       max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--card);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(0,0,0,.22);
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
     }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="card" id="loginCard">
-      <h1>Accesso ERP APS</h1>
+    <div class="card" id="loginCard" style="max-width:440px;margin:48px auto;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div class="hub-icon" style="background:var(--green-bg);color:var(--green-dark);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+        </div>
+        <div>
+          <h1 style="margin:0;">Rio Gnocco ERP</h1>
+          <div class="muted">Accesso riservato soci e tesoreria</div>
+        </div>
+      </div>
       <label>Email</label>
       <input id="email" type="email" autocomplete="username" />
       <label>Password</label>
@@ -203,59 +301,98 @@
     </div>
 
     <div id="appBox" class="hidden">
-      <div class="top-bar">
+      <header class="hero-bar">
         <div>
-          <strong style="font-size:1.05rem;">Rio Gnocco ERP</strong>
-          <span class="tag tag-in" id="roleBadge" style="margin-left:6px;">utente</span>
-          <div class="muted" id="syncStatus">Sincronizzato con Supabase</div>
+          <div class="hero-title">
+            <span>Rio Gnocco ERP</span>
+            <span class="role-pill" id="roleBadge">utente</span>
+          </div>
+          <div class="hero-sub" id="syncStatus">Sincronizzato con Supabase</div>
         </div>
         <div class="chips">
           <button id="btnBackHome" class="outline hidden" type="button">← Home</button>
           <button id="btnRefresh" class="outline" type="button">Aggiorna</button>
-          <button id="btnLogout" class="secondary" type="button" style="width:auto;margin:0;padding:6px 12px;font-size:.84rem;">Esci</button>
+          <button id="btnLogout" class="secondary" type="button" style="width:auto;margin:0;padding:7px 12px;font-size:.82rem;border-radius:9px;">Esci</button>
         </div>
-      </div>
+      </header>
 
-      <!-- TAB 0: HOME PAGE (MENU PRINCIPALE) -->
+      <!-- TAB 0: HOME PAGE -->
       <section id="view-home" class="view">
         <div class="card">
-          <h2>Cosa vuoi fare?</h2>
-          <div class="muted" style="margin-bottom:12px;">Seleziona una sezione per entrare nel modulo corrispondente.</div>
+          <div class="top-bar" style="margin-bottom:6px;">
+            <div>
+              <h2 style="margin:0;">Panoramica operativa</h2>
+              <div class="muted">Scegli un modulo per iniziare</div>
+            </div>
+          </div>
+
+          <div class="pulse-strip">
+            <div class="pulse-box">
+              <div class="lbl">Saldo netto</div>
+              <div class="val" id="homeSaldo">0,00 €</div>
+            </div>
+            <div class="pulse-box">
+              <div class="lbl">Movimenti</div>
+              <div class="val" id="homeCount">0</div>
+            </div>
+            <div class="pulse-box">
+              <div class="lbl">Da gestire</div>
+              <div class="val amt-out" id="homePending">0</div>
+            </div>
+          </div>
+
           <div class="home-grid">
             <button type="button" class="hub-btn primary" data-go="inserisci">
-              <div class="hub-top">
-                <span class="hub-title">Nuovo movimento</span>
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
               </div>
-              <span class="hub-desc">Registra una spesa, un incasso, un anticipo socio o uno scontrino.</span>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-title">Nuovo movimento</span></div>
+                <div class="hub-desc">Registra una spesa, un incasso, un anticipo socio, uno scontrino o un ingrediente.</div>
+              </div>
             </button>
 
             <button type="button" class="hub-btn" data-go="dashboard">
-              <div class="hub-top">
-                <span class="hub-title">Tesoreria &amp; KPI</span>
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
               </div>
-              <span class="hub-desc">Saldi per conto, riepilogo eventi, natura fiscale ed export CSV/RUNTS.</span>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-title">Tesoreria &amp; KPI</span></div>
+                <div class="hub-desc">Saldi, eventi, natura fiscale ed export CSV/RUNTS.</div>
+              </div>
             </button>
 
             <button type="button" class="hub-btn" data-go="movimenti">
-              <div class="hub-top">
-                <span class="hub-title">Registro movimenti</span>
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
               </div>
-              <span class="hub-desc">Cerca, filtra, modifica o elimina le registrazioni contabili.</span>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-title">Registro movimenti</span></div>
+                <div class="hub-desc">Cerca, filtra, modifica o elimina registrazioni.</div>
+              </div>
             </button>
 
             <button type="button" class="hub-btn" data-go="tesoriere">
-              <div class="hub-top">
-                <span class="hub-title">Area Tesoriere</span>
-                <span class="badge" id="badgeTesoriereHome">0</span>
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
               </div>
-              <span class="hub-desc">Coda di verifica, approvazione/rifiuto e rimborsi soci.</span>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <span class="hub-title">Area Tesoriere</span>
+                  <span class="badge" id="badgeTesoriereHome">0</span>
+                </div>
+                <div class="hub-desc">Verifica spese, approva/rifiuta e liquida rimborsi.</div>
+              </div>
             </button>
 
             <button type="button" class="hub-btn" data-go="anagrafiche">
-              <div class="hub-top">
-                <span class="hub-title">Anagrafiche</span>
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
-              <span class="hub-desc">Gestisci Eventi / centri di costo, Soci e Conti finanziari.</span>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-title">Anagrafiche</span></div>
+                <div class="hub-desc">Eventi, soci e conti finanziari.</div>
+              </div>
             </button>
           </div>
         </div>
@@ -272,32 +409,17 @@
             </label>
           </div>
           <div class="kpi-grid">
-            <div class="kpi">
-              <div class="lbl">Entrate</div>
-              <div class="val amt-in" id="kpiEntrate">0,00 €</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Uscite</div>
-              <div class="val amt-out" id="kpiUscite">0,00 €</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Saldo Netto</div>
-              <div class="val" id="kpiSaldo">0,00 €</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Movimenti</div>
-              <div class="val" id="kpiCount">0</div>
-            </div>
+            <div class="kpi"><div class="lbl">Entrate</div><div class="val amt-in" id="kpiEntrate">0,00 €</div></div>
+            <div class="kpi"><div class="lbl">Uscite</div><div class="val amt-out" id="kpiUscite">0,00 €</div></div>
+            <div class="kpi"><div class="lbl">Saldo Netto</div><div class="val" id="kpiSaldo">0,00 €</div></div>
+            <div class="kpi"><div class="lbl">Movimenti</div><div class="val" id="kpiCount">0</div></div>
           </div>
         </div>
 
         <div class="card">
           <h2>Export CSV / Excel RUNTS</h2>
           <div class="row">
-            <div>
-              <label>Anno</label>
-              <select id="exp_anno"><option value="">Tutti gli anni</option></select>
-            </div>
+            <div><label>Anno</label><select id="exp_anno"><option value="">Tutti gli anni</option></select></div>
             <div>
               <label>Stato verifica</label>
               <select id="exp_stato">
@@ -309,10 +431,7 @@
             </div>
           </div>
           <div class="row">
-            <div>
-              <label>Evento / Centro di costo</label>
-              <select id="exp_evento"><option value="">Tutti gli eventi</option></select>
-            </div>
+            <div><label>Evento / Centro di costo</label><select id="exp_evento"><option value="">Tutti gli eventi</option></select></div>
             <div>
               <label>Natura fiscale</label>
               <select id="exp_natura">
@@ -327,7 +446,7 @@
             <button id="btnExpMov" type="button">Scarica Registro CSV</button>
             <button id="btnExpRunts" type="button" class="secondary">Scarica Riepilogo RUNTS</button>
           </div>
-          <div class="muted" style="margin-top:6px;">Formato CSV italiano (separatore <code>;</code>, UTF-8 BOM) pronto per Excel e commercialista.</div>
+          <div class="muted" style="margin-top:8px;">Formato CSV italiano (separatore <code>;</code>, UTF-8 BOM) pronto per Excel e commercialista.</div>
           <div id="exportMsg"></div>
         </div>
 
@@ -335,9 +454,7 @@
           <h2>Saldi per Conto finanziario</h2>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Conto</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Saldo</th></tr>
-              </thead>
+              <thead><tr><th>Conto</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Saldo</th></tr></thead>
               <tbody id="tblConti"></tbody>
             </table>
           </div>
@@ -347,9 +464,7 @@
           <h2>Riepilogo per Evento / Centro di costo</h2>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Evento</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Margine</th></tr>
-              </thead>
+              <thead><tr><th>Evento</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Margine</th></tr></thead>
               <tbody id="tblEventi"></tbody>
             </table>
           </div>
@@ -359,9 +474,7 @@
           <h2>Suddivisione per Natura fiscale</h2>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Natura</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Saldo</th></tr>
-              </thead>
+              <thead><tr><th>Natura</th><th class="num">Entrate</th><th class="num">Uscite</th><th class="num">Saldo</th></tr></thead>
               <tbody id="tblNatura"></tbody>
             </table>
           </div>
@@ -381,17 +494,11 @@
                   <option value="entrata">Entrata (incasso)</option>
                 </select>
               </div>
-              <div>
-                <label>Data pagamento</label>
-                <input id="data_pagamento" type="date" required />
-              </div>
+              <div><label>Data pagamento</label><input id="data_pagamento" type="date" required /></div>
             </div>
 
             <div class="row">
-              <div>
-                <label>Importo (€)</label>
-                <input id="importo" type="number" step="0.01" min="0.01" required />
-              </div>
+              <div><label>Importo (€)</label><input id="importo" type="number" step="0.01" min="0.01" required /></div>
               <div>
                 <label>Natura fiscale</label>
                 <select id="natura_fiscale">
@@ -416,26 +523,18 @@
 
             <div id="uscitaOnlyBox">
               <label>Anticipata da socio? (opzionale)</label>
-              <select id="socio_anticipatore_id">
-                <option value="">No, pagamento diretto</option>
-              </select>
+              <select id="socio_anticipatore_id"><option value="">No, pagamento diretto</option></select>
 
               <label>Foto scontrino / ricevuta</label>
               <input id="file_scontrino" type="file" accept="image/*,application/pdf" capture="environment" />
 
-              <details id="ingredienteBox" style="margin-top:12px;">
-                <summary style="cursor:pointer;font-weight:600;">Dettaglio ingrediente (opzionale)</summary>
+              <details id="ingredienteBox" style="margin-top:14px;">
+                <summary style="cursor:pointer;font-weight:700;color:var(--green-dark);">Dettaglio ingrediente (opzionale)</summary>
                 <label>Ingrediente</label>
                 <input id="ing_nome" type="text" placeholder="Es. Farina 00" />
                 <div class="row">
-                  <div>
-                    <label>Quantità</label>
-                    <input id="ing_qta" type="number" step="0.001" placeholder="25" />
-                  </div>
-                  <div>
-                    <label>Unità</label>
-                    <input id="ing_um" type="text" placeholder="kg" />
-                  </div>
+                  <div><label>Quantità</label><input id="ing_qta" type="number" step="0.001" placeholder="25" /></div>
+                  <div><label>Unità</label><input id="ing_um" type="text" placeholder="kg" /></div>
                 </div>
               </details>
             </div>
@@ -457,14 +556,13 @@
             <button type="button" class="outline" data-filter="uscita">Uscite</button>
           </div>
           <input id="searchMov" type="search" placeholder="Cerca per descrizione, evento o stato..." />
-          <div id="listaMovimenti" style="margin-top:10px;"></div>
+          <div id="listaMovimenti" style="margin-top:12px;"></div>
         </div>
       </section>
 
       <!-- TAB 4: AREA TESORIERE -->
       <section id="view-tesoriere" class="view hidden">
         <div id="tesoriereMsg"></div>
-
         <div class="card">
           <div class="top-bar">
             <h2 style="margin:0;">Coda verifica movimenti</h2>
@@ -475,7 +573,6 @@
           </div>
           <div id="codaVerifica"></div>
         </div>
-
         <div class="card">
           <h2>Rimborsi soci da liquidare</h2>
           <div id="listaRimborsi"></div>
@@ -485,21 +582,14 @@
       <!-- TAB 5: ANAGRAFICHE -->
       <section id="view-anagrafiche" class="view hidden">
         <div id="anagMsg"></div>
-
         <div class="card">
           <h2>Eventi / Centri di costo</h2>
           <form id="eventoForm" class="staff-only">
             <label>Nome evento</label>
             <input id="ev_nome" type="text" placeholder="Es. Sagra d'Autunno 2027" required />
             <div class="row">
-              <div>
-                <label>Data inizio</label>
-                <input id="ev_inizio" type="date" required />
-              </div>
-              <div>
-                <label>Data fine (opzionale)</label>
-                <input id="ev_fine" type="date" />
-              </div>
+              <div><label>Data inizio</label><input id="ev_inizio" type="date" required /></div>
+              <div><label>Data fine (opzionale)</label><input id="ev_fine" type="date" /></div>
             </div>
             <label>Budget spesa € (opzionale)</label>
             <input id="ev_budget" type="number" step="0.01" min="0" placeholder="1500.00" />
@@ -512,14 +602,8 @@
           <h2>Soci</h2>
           <form id="socioForm" class="staff-only">
             <div class="row">
-              <div>
-                <label>Nome</label>
-                <input id="soc_nome" type="text" required />
-              </div>
-              <div>
-                <label>Cognome</label>
-                <input id="soc_cognome" type="text" required />
-              </div>
+              <div><label>Nome</label><input id="soc_nome" type="text" required /></div>
+              <div><label>Cognome</label><input id="soc_cognome" type="text" required /></div>
             </div>
             <button type="submit">Aggiungi socio</button>
           </form>
@@ -541,10 +625,7 @@
                   <option value="altro">Altro</option>
                 </select>
               </div>
-              <div>
-                <label>Saldo iniziale (€)</label>
-                <input id="cnt_saldo" type="number" step="0.01" value="0.00" />
-              </div>
+              <div><label>Saldo iniziale (€)</label><input id="cnt_saldo" type="number" step="0.01" value="0.00" /></div>
             </div>
             <button type="submit">Aggiungi conto</button>
           </form>
@@ -564,71 +645,23 @@
       <form id="editForm">
         <input id="edit_id" type="hidden" />
         <div class="row">
-          <div>
-            <label>Tipo</label>
-            <select id="edit_tipo">
-              <option value="uscita">Uscita</option>
-              <option value="entrata">Entrata</option>
-            </select>
-          </div>
-          <div>
-            <label>Data pagamento</label>
-            <input id="edit_data" type="date" required />
-          </div>
+          <div><label>Tipo</label><select id="edit_tipo"><option value="uscita">Uscita</option><option value="entrata">Entrata</option></select></div>
+          <div><label>Data pagamento</label><input id="edit_data" type="date" required /></div>
         </div>
-
         <div class="row">
-          <div>
-            <label>Importo (€)</label>
-            <input id="edit_importo" type="number" step="0.01" min="0.01" required />
-          </div>
-          <div>
-            <label>Natura fiscale</label>
-            <select id="edit_natura">
-              <option value="istituzionale">Istituzionale</option>
-              <option value="commerciale">Commerciale</option>
-              <option value="promiscuo">Promiscuo</option>
-            </select>
-          </div>
+          <div><label>Importo (€)</label><input id="edit_importo" type="number" step="0.01" min="0.01" required /></div>
+          <div><label>Natura fiscale</label><select id="edit_natura"><option value="istituzionale">Istituzionale</option><option value="commerciale">Commerciale</option><option value="promiscuo">Promiscuo</option></select></div>
         </div>
-
         <div class="row">
-          <div>
-            <label>Stato verifica</label>
-            <select id="edit_stato">
-              <option value="da_verificare">da_verificare</option>
-              <option value="verificato">verificato</option>
-              <option value="rifiutato">rifiutato</option>
-            </select>
-          </div>
-          <div>
-            <label>Stato rimborso</label>
-            <select id="edit_stato_rimborso">
-              <option value="non_applicabile">non_applicabile</option>
-              <option value="da_rimborsare">da_rimborsare</option>
-              <option value="rimborsato">rimborsato</option>
-            </select>
-          </div>
+          <div><label>Stato verifica</label><select id="edit_stato"><option value="da_verificare">da_verificare</option><option value="verificato">verificato</option><option value="rifiutato">rifiutato</option></select></div>
+          <div><label>Stato rimborso</label><select id="edit_stato_rimborso"><option value="non_applicabile">non_applicabile</option><option value="da_rimborsare">da_rimborsare</option><option value="rimborsato">rimborsato</option></select></div>
         </div>
-
-        <label>Conto finanziario</label>
-        <select id="edit_conto_id" required></select>
-
-        <label>Voce RUNTS</label>
-        <select id="edit_voce_runts_id" required></select>
-
-        <label>Evento / Centro di costo</label>
-        <select id="edit_evento_id" required></select>
-
-        <label>Socio anticipatore</label>
-        <select id="edit_socio_id">
-          <option value="">Nessuno</option>
-        </select>
-
-        <label>Descrizione</label>
-        <input id="edit_descrizione" type="text" required />
-
-        <div class="chips" style="margin-top:14px;justify-content:flex-end;">
+        <label>Conto finanziario</label><select id="edit_conto_id" required></select>
+        <label>Voce RUNTS</label><select id="edit_voce_runts_id" required></select>
+        <label>Evento / Centro di costo</label><select id="edit_evento_id" required></select>
+        <label>Socio anticipatore</label><select id="edit_socio_id"><option value="">Nessuno</option></select>
+        <label>Descrizione</label><input id="edit_descrizione" type="text" required />
+        <div class="chips" style="margin-top:16px;justify-content:flex-end;">
           <button type="button" class="secondary small" id="btnCancelEdit">Annulla</button>
           <button type="submit" class="small">Salva modifiche</button>
         </div>
@@ -642,9 +675,7 @@
     <button type="button" class="nav-btn" data-view="inserisci">Inserisci</button>
     <button type="button" class="nav-btn" data-view="dashboard">Tesoreria</button>
     <button type="button" class="nav-btn" data-view="movimenti">Movimenti</button>
-    <button type="button" class="nav-btn" data-view="tesoriere">
-      Tesoriere <span class="badge" id="badgeTesoriere">0</span>
-    </button>
+    <button type="button" class="nav-btn" data-view="tesoriere">Tesoriere <span class="badge" id="badgeTesoriere">0</span></button>
   </nav>
 
   <script type="module">
@@ -690,23 +721,15 @@
     const fmtCsvNum = (n) => Number(n || 0).toFixed(2).replace('.', ',');
     const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-    const showMsg = (el, text, ok = true) => {
-      el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${escapeHtml(text)}</div>`;
-    };
+    const showMsg = (el, text, ok = true) => { el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${escapeHtml(text)}</div>`; };
 
     function applyRoleUI() {
       document.getElementById('roleBadge').textContent = currentRole;
-      document.querySelectorAll('.staff-only').forEach(el => {
-        el.classList.toggle('hidden', !isStaff);
-      });
+      document.querySelectorAll('.staff-only').forEach(el => el.classList.toggle('hidden', !isStaff));
     }
 
     async function loadCurrentRole(userId) {
-      const { data, error } = await supabase
-        .from('profili')
-        .select('ruolo')
-        .eq('id', userId)
-        .maybeSingle();
+      const { data, error } = await supabase.from('profili').select('ruolo').eq('id', userId).maybeSingle();
       currentRole = (!error && data?.ruolo) ? String(data.ruolo).toLowerCase() : 'utente';
       isStaff = ['tesoriere', 'admin'].includes(currentRole);
       applyRoleUI();
@@ -718,11 +741,8 @@
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
     }
 
@@ -731,7 +751,6 @@
       const stato = document.getElementById('exp_stato').value;
       const eventoId = document.getElementById('exp_evento').value;
       const natura = document.getElementById('exp_natura').value;
-
       return movimentiCache.filter(m => {
         if (anno && !(m.data_pagamento || '').startsWith(anno)) return false;
         if (stato && m.stato !== stato) return false;
@@ -747,7 +766,6 @@
       const anni = Array.from(new Set(movimentiCache.map(m => (m.data_pagamento || '').slice(0, 4)).filter(Boolean))).sort().reverse();
       selAnno.innerHTML = '<option value="">Tutti gli anni</option>' + anni.map(a => `<option value="${a}">${a}</option>`).join('');
       if (anni.includes(prevAnno)) selAnno.value = prevAnno;
-
       const selEv = document.getElementById('exp_evento');
       const prevEv = selEv.value;
       selEv.innerHTML = '<option value="">Tutti gli eventi</option>' + eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
@@ -758,31 +776,12 @@
       const msgEl = document.getElementById('exportMsg');
       const rows = getFilteredExportRows();
       if (!rows.length) return showMsg(msgEl, 'Nessun movimento corrisponde ai filtri selezionati.', false);
-
       const anno = document.getElementById('exp_anno').value || 'tutti';
-      const headers = [
-        'Data', 'Tipo', 'Codice RUNTS', 'Voce RUNTS', 'Evento', 'Conto',
-        'Natura fiscale', 'Descrizione', 'Importo (€)', 'Importo firmato (€)',
-        'Stato verifica', 'Socio anticipatore', 'Stato rimborso'
-      ];
+      const headers = ['Data','Tipo','Codice RUNTS','Voce RUNTS','Evento','Conto','Natura fiscale','Descrizione','Importo (€)','Importo firmato (€)','Stato verifica','Socio anticipatore','Stato rimborso'];
       const dataRows = rows.map(m => {
         const v = vociMap.get(m.voce_runts_id);
         const signed = m.tipo === 'entrata' ? Number(m.importo) : -Number(m.importo);
-        return [
-          m.data_pagamento || '',
-          m.tipo || '',
-          v ? v.codice : '',
-          v ? v.descrizione : '',
-          eventiMap.get(m.evento_id) || '',
-          contiMap.get(m.conto_id) || '',
-          m.natura_fiscale || '',
-          m.descrizione || '',
-          fmtCsvNum(m.importo),
-          fmtCsvNum(signed),
-          m.stato || '',
-          m.socio_anticipatore_id ? (sociMap.get(m.socio_anticipatore_id) || '') : '',
-          m.stato_rimborso || ''
-        ];
+        return [m.data_pagamento || '', m.tipo || '', v ? v.codice : '', v ? v.descrizione : '', eventiMap.get(m.evento_id) || '', contiMap.get(m.conto_id) || '', m.natura_fiscale || '', m.descrizione || '', fmtCsvNum(m.importo), fmtCsvNum(signed), m.stato || '', m.socio_anticipatore_id ? (sociMap.get(m.socio_anticipatore_id) || '') : '', m.stato_rimborso || ''];
       });
       downloadCsv(`riognocco_movimenti_${anno}.csv`, headers, dataRows);
       showMsg(msgEl, `Esportati ${rows.length} movimenti.`);
@@ -792,38 +791,20 @@
       const msgEl = document.getElementById('exportMsg');
       const rows = getFilteredExportRows();
       if (!rows.length) return showMsg(msgEl, 'Nessun movimento corrisponde ai filtri selezionati.', false);
-
       const anno = document.getElementById('exp_anno').value || 'tutti';
       const map = new Map();
       for (const m of rows) {
         const v = vociMap.get(m.voce_runts_id);
         const key = m.voce_runts_id || 'non_assegnata';
-        if (!map.has(key)) {
-          map.set(key, {
-            codice: v ? v.codice : 'N/D',
-            descrizione: v ? v.descrizione : 'Voce non assegnata',
-            entrate: 0,
-            uscite: 0,
-            movimenti: 0
-          });
-        }
+        if (!map.has(key)) map.set(key, { codice: v ? v.codice : 'N/D', descrizione: v ? v.descrizione : 'Voce non assegnata', entrate: 0, uscite: 0, movimenti: 0 });
         const entry = map.get(key);
         const amt = Number(m.importo) || 0;
-        if (m.tipo === 'entrata') entry.entrate += amt;
-        else entry.uscite += amt;
+        if (m.tipo === 'entrata') entry.entrate += amt; else entry.uscite += amt;
         entry.movimenti += 1;
       }
-
       const sorted = Array.from(map.values()).sort((a, b) => a.codice.localeCompare(b.codice));
-      const headers = ['Codice RUNTS', 'Voce RUNTS', 'N. Movimenti', 'Entrate (€)', 'Uscite (€)', 'Saldo (€)'];
-      const dataRows = sorted.map(r => [
-        r.codice,
-        r.descrizione,
-        r.movimenti,
-        fmtCsvNum(r.entrate),
-        fmtCsvNum(r.uscite),
-        fmtCsvNum(r.entrate - r.uscite)
-      ]);
+      const headers = ['Codice RUNTS','Voce RUNTS','N. Movimenti','Entrate (€)','Uscite (€)','Saldo (€)'];
+      const dataRows = sorted.map(r => [r.codice, r.descrizione, r.movimenti, fmtCsvNum(r.entrate), fmtCsvNum(r.uscite), fmtCsvNum(r.entrate - r.uscite)]);
       downloadCsv(`riognocco_riepilogo_runts_${anno}.csv`, headers, dataRows);
       showMsg(msgEl, `Esportato riepilogo RUNTS (${sorted.length} voci, ${rows.length} movimenti).`);
     });
@@ -834,60 +815,40 @@
       btnBackHome.classList.toggle('hidden', viewName === 'home');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
-    });
-
-    document.querySelectorAll('[data-go]').forEach(btn => {
-      btn.addEventListener('click', () => switchView(btn.dataset.go));
-    });
-
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+    document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.go)));
     btnBackHome.addEventListener('click', () => switchView('home'));
 
     function renderVociRunts() {
       const tipo = tipoSelect.value;
       const lista = vociCache[tipo] || [];
       lblVoceRunts.textContent = tipo === 'entrata' ? 'Voce RUNTS (entrata)' : 'Voce RUNTS (uscita)';
-      document.getElementById('voce_runts_id').innerHTML =
-        lista.map(v => `<option value="${v.id}">${escapeHtml(v.codice)} - ${escapeHtml(v.descrizione)}</option>`).join('');
+      document.getElementById('voce_runts_id').innerHTML = lista.map(v => `<option value="${v.id}">${escapeHtml(v.codice)} - ${escapeHtml(v.descrizione)}</option>`).join('');
     }
-
     function syncTipoUI() {
       const isEntrata = tipoSelect.value === 'entrata';
       uscitaOnlyBox.classList.toggle('hidden', isEntrata);
       btnSubmit.textContent = isEntrata ? 'Salva entrata' : 'Salva spesa';
       if (isEntrata) {
-        document.getElementById('socio_anticipatore_id').value = '';
-        document.getElementById('file_scontrino').value = '';
-        document.getElementById('ing_nome').value = '';
-        document.getElementById('ing_qta').value = '';
-        document.getElementById('ing_um').value = '';
+        ['socio_anticipatore_id','file_scontrino','ing_nome','ing_qta','ing_um'].forEach(id => document.getElementById(id).value = '');
       }
       renderVociRunts();
     }
-
     tipoSelect.addEventListener('change', syncTipoUI);
     chkSoloVerificati.addEventListener('change', renderDashboard);
     chkMostraRifiutati.addEventListener('change', renderTesoriere);
     searchMov.addEventListener('input', renderMovimenti);
-
-    document.querySelectorAll('[data-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        filtroTipo = btn.dataset.filter;
-        document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
-        renderMovimenti();
-      });
-    });
+    document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+      filtroTipo = btn.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderMovimenti();
+    }));
 
     function populateEditVoci(selectedId = '') {
-      const tipo = editTipo.value;
-      const lista = vociCache[tipo]?.length ? vociCache[tipo] : vociCache.tutte;
-      document.getElementById('edit_voce_runts_id').innerHTML =
-        lista.map(v => `<option value="${v.id}">${escapeHtml(v.codice)} - ${escapeHtml(v.descrizione)}</option>`).join('');
+      const lista = vociCache[editTipo.value]?.length ? vociCache[editTipo.value] : vociCache.tutte;
+      document.getElementById('edit_voce_runts_id').innerHTML = lista.map(v => `<option value="${v.id}">${escapeHtml(v.codice)} - ${escapeHtml(v.descrizione)}</option>`).join('');
       if (selectedId) document.getElementById('edit_voce_runts_id').value = selectedId;
     }
-
     editTipo.addEventListener('change', () => populateEditVoci());
 
     function openEditModal(mov) {
@@ -901,59 +862,39 @@
       document.getElementById('edit_stato').value = mov.stato || 'da_verificare';
       document.getElementById('edit_stato_rimborso').value = mov.stato_rimborso || 'non_applicabile';
       document.getElementById('edit_descrizione').value = mov.descrizione || '';
-
-      document.getElementById('edit_conto_id').innerHTML =
-        contiList.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
+      document.getElementById('edit_conto_id').innerHTML = contiList.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
       if (mov.conto_id) document.getElementById('edit_conto_id').value = mov.conto_id;
-
-      document.getElementById('edit_evento_id').innerHTML =
-        eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
+      document.getElementById('edit_evento_id').innerHTML = eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
       if (mov.evento_id) document.getElementById('edit_evento_id').value = mov.evento_id;
-
-      document.getElementById('edit_socio_id').innerHTML = '<option value="">Nessuno</option>' +
-        sociList.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
+      document.getElementById('edit_socio_id').innerHTML = '<option value="">Nessuno</option>' + sociList.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
       document.getElementById('edit_socio_id').value = mov.socio_anticipatore_id || '';
-
       populateEditVoci(mov.voce_runts_id || '');
       editModal.classList.remove('hidden');
     }
-
-    function closeEditModal() {
-      editModal.classList.add('hidden');
-    }
-
+    const closeEditModal = () => editModal.classList.add('hidden');
     document.getElementById('btnCloseEdit').addEventListener('click', closeEditModal);
     document.getElementById('btnCancelEdit').addEventListener('click', closeEditModal);
-    editModal.addEventListener('click', (e) => {
-      if (e.target === editModal) closeEditModal();
-    });
+    editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
 
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
-      const msgEl = document.getElementById('editMsg');
-      const id = document.getElementById('edit_id').value;
       const socioId = document.getElementById('edit_socio_id').value || null;
-      let statoRimborso = document.getElementById('edit_stato_rimborso').value;
-      if (!socioId) statoRimborso = 'non_applicabile';
-
       const payload = {
         tipo: editTipo.value,
         data_pagamento: document.getElementById('edit_data').value,
         importo: Number(document.getElementById('edit_importo').value),
         natura_fiscale: document.getElementById('edit_natura').value,
         stato: document.getElementById('edit_stato').value,
-        stato_rimborso: statoRimborso,
+        stato_rimborso: socioId ? document.getElementById('edit_stato_rimborso').value : 'non_applicabile',
         conto_id: document.getElementById('edit_conto_id').value,
         voce_runts_id: document.getElementById('edit_voce_runts_id').value,
         evento_id: document.getElementById('edit_evento_id').value,
         socio_anticipatore_id: socioId,
         descrizione: document.getElementById('edit_descrizione').value.trim()
       };
-
-      const { error } = await supabase.from('movimenti').update(payload).eq('id', id);
-      if (error) return showMsg(msgEl, 'Errore salvataggio modifiche: ' + error.message, false);
-
+      const { error } = await supabase.from('movimenti').update(payload).eq('id', document.getElementById('edit_id').value);
+      if (error) return showMsg(document.getElementById('editMsg'), 'Errore salvataggio modifiche: ' + error.message, false);
       closeEditModal();
       showMsg(document.getElementById('movimentiMsg'), 'Movimento aggiornato.');
       await loadAllData();
@@ -961,169 +902,90 @@
 
     async function deleteMovimento(mov, targetMsgEl) {
       if (!isStaff) return showMsg(targetMsgEl, 'Solo tesoriere o admin possono eliminare movimenti.', false);
-      const ok = window.confirm(`Eliminare definitivamente "${mov.descrizione}" (${fmtEur(mov.importo)} del ${mov.data_pagamento})?`);
-      if (!ok) return;
-
+      if (!window.confirm(`Eliminare definitivamente "${mov.descrizione}" (${fmtEur(mov.importo)} del ${mov.data_pagamento})?`)) return;
       await supabase.from('dettagli_acquisto_ingredienti').delete().eq('movimento_id', mov.id);
-
       if (mov.allegato_url) {
         const { error: rmErr } = await supabase.storage.from('scontrini-aps').remove([mov.allegato_url]);
         if (rmErr) console.warn('Rimozione allegato:', rmErr.message);
       }
-
       const { error } = await supabase.from('movimenti').delete().eq('id', mov.id);
       if (error) return showMsg(targetMsgEl, 'Errore eliminazione: ' + error.message, false);
-
       showMsg(targetMsgEl, 'Movimento eliminato.');
       await loadAllData();
     }
 
     function renderAnagrafiche() {
       document.getElementById('listaEventiAna').innerHTML = eventiList.length
-        ? eventiList.map(ev => `
-            <div class="item top-bar" style="margin:0;">
-              <div>
-                <strong>${escapeHtml(ev.nome)}</strong>
-                <div class="muted">Dal ${escapeHtml(ev.data_inizio || 'N/D')}${ev.data_fine ? ` al ${escapeHtml(ev.data_fine)}` : ''}${ev.budget_spesa != null ? ` · Budget ${fmtEur(ev.budget_spesa)}` : ''}</div>
-              </div>
-              ${isStaff ? `<button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>` : ''}
-            </div>
-          `).join('')
+        ? eventiList.map(ev => `<div class="item top-bar" style="margin:0;"><div><strong>${escapeHtml(ev.nome)}</strong><div class="muted">Dal ${escapeHtml(ev.data_inizio || 'N/D')}${ev.data_fine ? ` al ${escapeHtml(ev.data_fine)}` : ''}${ev.budget_spesa != null ? ` · Budget ${fmtEur(ev.budget_spesa)}` : ''}</div></div>${isStaff ? `<button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>` : ''}</div>`).join('')
         : '<p class="muted">Nessun evento presente.</p>';
-
       document.getElementById('listaSociAna').innerHTML = sociList.length
-        ? sociList.map(s => `
-            <div class="item top-bar" style="margin:0;">
-              <div>
-                <strong>${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</strong>
-                <span class="tag ${s.attivo ? 'tag-in' : 'tag-warn'}">${s.attivo ? 'attivo' : 'disattivo'}</span>
-              </div>
-              ${isStaff ? `<button type="button" class="outline" data-toggle-socio="${s.id}" data-attivo="${s.attivo ? '1' : '0'}">${s.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}
-            </div>
-          `).join('')
+        ? sociList.map(s => `<div class="item top-bar" style="margin:0;"><div><strong>${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</strong> <span class="tag ${s.attivo ? 'tag-in' : 'tag-warn'}">${s.attivo ? 'attivo' : 'disattivo'}</span></div>${isStaff ? `<button type="button" class="outline" data-toggle-socio="${s.id}" data-attivo="${s.attivo ? '1' : '0'}">${s.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}</div>`).join('')
         : '<p class="muted">Nessun socio presente.</p>';
-
       document.getElementById('listaContiAna').innerHTML = contiList.length
-        ? contiList.map(c => `
-            <div class="item top-bar" style="margin:0;">
-              <div>
-                <strong>${escapeHtml(c.nome)}</strong>
-                <span class="tag ${c.attivo ? 'tag-in' : 'tag-warn'}">${c.attivo ? 'attivo' : 'disattivo'}</span>
-                <div class="muted">Tipo: ${escapeHtml(c.tipo || 'n/d')} · Saldo iniziale: ${fmtEur(c.saldo_iniziale)}</div>
-              </div>
-              ${isStaff ? `<button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">${c.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}
-            </div>
-          `).join('')
+        ? contiList.map(c => `<div class="item top-bar" style="margin:0;"><div><strong>${escapeHtml(c.nome)}</strong> <span class="tag ${c.attivo ? 'tag-in' : 'tag-warn'}">${c.attivo ? 'attivo' : 'disattivo'}</span><div class="muted">Tipo: ${escapeHtml(c.tipo || 'n/d')} · Saldo iniziale: ${fmtEur(c.saldo_iniziale)}</div></div>${isStaff ? `<button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">${c.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}</div>`).join('')
         : '<p class="muted">Nessun conto presente.</p>';
     }
 
     document.getElementById('eventoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
-      const msgEl = document.getElementById('anagMsg');
       const budgetRaw = document.getElementById('ev_budget').value;
-      const payload = {
-        nome: document.getElementById('ev_nome').value.trim(),
-        data_inizio: document.getElementById('ev_inizio').value,
-        data_fine: document.getElementById('ev_fine').value || null,
-        budget_spesa: budgetRaw === '' ? null : Number(budgetRaw)
-      };
-      const { error } = await supabase.from('eventi').insert(payload);
-      if (error) return showMsg(msgEl, 'Errore creazione evento: ' + error.message, false);
-      e.target.reset();
-      document.getElementById('ev_inizio').value = new Date().toISOString().slice(0, 10);
-      showMsg(msgEl, 'Evento aggiunto.');
-      await loadLookups();
-      await loadAllData();
+      const { error } = await supabase.from('eventi').insert({ nome: document.getElementById('ev_nome').value.trim(), data_inizio: document.getElementById('ev_inizio').value, data_fine: document.getElementById('ev_fine').value || null, budget_spesa: budgetRaw === '' ? null : Number(budgetRaw) });
+      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione evento: ' + error.message, false);
+      e.target.reset(); document.getElementById('ev_inizio').value = new Date().toISOString().slice(0, 10);
+      showMsg(document.getElementById('anagMsg'), 'Evento aggiunto.');
+      await loadLookups(); await loadAllData();
     });
-
     document.getElementById('socioForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
-      const msgEl = document.getElementById('anagMsg');
-      const payload = {
-        nome: document.getElementById('soc_nome').value.trim(),
-        cognome: document.getElementById('soc_cognome').value.trim(),
-        attivo: true
-      };
-      const { error } = await supabase.from('soci').insert(payload);
-      if (error) return showMsg(msgEl, 'Errore creazione socio: ' + error.message, false);
-      e.target.reset();
-      showMsg(msgEl, 'Socio aggiunto.');
-      await loadLookups();
-      await loadAllData();
+      const { error } = await supabase.from('soci').insert({ nome: document.getElementById('soc_nome').value.trim(), cognome: document.getElementById('soc_cognome').value.trim(), attivo: true });
+      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione socio: ' + error.message, false);
+      e.target.reset(); showMsg(document.getElementById('anagMsg'), 'Socio aggiunto.');
+      await loadLookups(); await loadAllData();
     });
-
     document.getElementById('contoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
-      const msgEl = document.getElementById('anagMsg');
       const saldoRaw = document.getElementById('cnt_saldo').value;
-      const payload = {
-        nome: document.getElementById('cnt_nome').value.trim(),
-        tipo: document.getElementById('cnt_tipo').value,
-        saldo_iniziale: saldoRaw === '' ? 0 : Number(saldoRaw),
-        attivo: true
-      };
-      const { error } = await supabase.from('conti_finanziari').insert(payload);
-      if (error) return showMsg(msgEl, 'Errore creazione conto: ' + error.message, false);
-      e.target.reset();
-      document.getElementById('cnt_saldo').value = '0.00';
-      showMsg(msgEl, 'Conto finanziario aggiunto.');
-      await loadLookups();
-      await loadAllData();
+      const { error } = await supabase.from('conti_finanziari').insert({ nome: document.getElementById('cnt_nome').value.trim(), tipo: document.getElementById('cnt_tipo').value, saldo_iniziale: saldoRaw === '' ? 0 : Number(saldoRaw), attivo: true });
+      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione conto: ' + error.message, false);
+      e.target.reset(); document.getElementById('cnt_saldo').value = '0.00';
+      showMsg(document.getElementById('anagMsg'), 'Conto finanziario aggiunto.');
+      await loadLookups(); await loadAllData();
     });
-
     document.getElementById('view-anagrafiche').addEventListener('click', async (e) => {
       if (!isStaff) return;
-      const btn = e.target.closest('button');
-      if (!btn) return;
+      const btn = e.target.closest('button'); if (!btn) return;
       const msgEl = document.getElementById('anagMsg');
-
       if (btn.dataset.delEvento) {
-        if (!window.confirm('Eliminare questo evento? Se ci sono movimenti collegati il DB bloccherà l’operazione.')) return;
+        if (!window.confirm('Eliminare questo evento?')) return;
         const { error } = await supabase.from('eventi').delete().eq('id', btn.dataset.delEvento);
         if (error) return showMsg(msgEl, 'Errore eliminazione evento: ' + error.message, false);
-        showMsg(msgEl, 'Evento eliminato.');
-        await loadLookups();
-        await loadAllData();
+        showMsg(msgEl, 'Evento eliminato.'); await loadLookups(); await loadAllData();
       }
-
       if (btn.dataset.toggleSocio) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('soci').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleSocio);
         if (error) return showMsg(msgEl, 'Errore aggiornamento socio: ' + error.message, false);
-        showMsg(msgEl, nuovoStato ? 'Socio attivato.' : 'Socio disattivato.');
-        await loadLookups();
-        await loadAllData();
+        showMsg(msgEl, nuovoStato ? 'Socio attivato.' : 'Socio disattivato.'); await loadLookups(); await loadAllData();
       }
-
       if (btn.dataset.toggleConto) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('conti_finanziari').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleConto);
         if (error) return showMsg(msgEl, 'Errore aggiornamento conto: ' + error.message, false);
-        showMsg(msgEl, nuovoStato ? 'Conto attivato.' : 'Conto disattivato.');
-        await loadLookups();
-        await loadAllData();
+        showMsg(msgEl, nuovoStato ? 'Conto attivato.' : 'Conto disattivato.'); await loadLookups(); await loadAllData();
       }
     });
 
     async function checkSession() {
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
-        loginCard.classList.add('hidden');
-        appBox.classList.remove('hidden');
-        bottomNav.classList.remove('hidden');
-        await loadCurrentRole(session.user.id);
-        await loadLookups();
-        await loadAllData();
-        switchView('home');
+        loginCard.classList.add('hidden'); appBox.classList.remove('hidden'); bottomNav.classList.remove('hidden');
+        await loadCurrentRole(session.user.id); await loadLookups(); await loadAllData(); switchView('home');
       } else {
-        currentRole = 'utente';
-        isStaff = false;
-        loginCard.classList.remove('hidden');
-        appBox.classList.add('hidden');
-        bottomNav.classList.add('hidden');
+        currentRole = 'utente'; isStaff = false;
+        loginCard.classList.remove('hidden'); appBox.classList.add('hidden'); bottomNav.classList.add('hidden');
       }
     }
 
@@ -1135,118 +997,63 @@
         supabase.from('eventi').select('id,nome,data_inizio,data_fine,budget_spesa').order('data_inizio', { ascending: false }),
         supabase.from('soci').select('id,nome,cognome,attivo').order('cognome')
       ]);
-
-      contiList = conti.data || [];
-      eventiList = eventi.data || [];
-      sociList = soci.data || [];
-
-      const contiAttivi = contiList.filter(c => c.attivo !== false);
-      const sociAttivi = sociList.filter(s => s.attivo !== false);
-
+      contiList = conti.data || []; eventiList = eventi.data || []; sociList = soci.data || [];
       contiMap = new Map(contiList.map(c => [c.id, c.nome]));
       eventiMap = new Map(eventiList.map(e => [e.id, e.nome]));
       sociMap = new Map(sociList.map(s => [s.id, `${s.cognome} ${s.nome}`]));
-      vociCache = {
-        uscita: vociUscita.data || [],
-        entrata: vociEntrata.data || [],
-        tutte: [...(vociUscita.data || []), ...(vociEntrata.data || [])]
-      };
+      vociCache = { uscita: vociUscita.data || [], entrata: vociEntrata.data || [], tutte: [...(vociUscita.data || []), ...(vociEntrata.data || [])] };
       vociMap = new Map(vociCache.tutte.map(v => [v.id, v]));
-
-      document.getElementById('conto_id').innerHTML =
-        contiAttivi.map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
-      document.getElementById('evento_id').innerHTML =
-        eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
-
-      const selSocio = document.getElementById('socio_anticipatore_id');
-      selSocio.innerHTML = '<option value="">No, pagamento diretto</option>' +
-        sociAttivi.map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
-
-      syncTipoUI();
-      renderAnagrafiche();
+      document.getElementById('conto_id').innerHTML = contiList.filter(c => c.attivo !== false).map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
+      document.getElementById('evento_id').innerHTML = eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
+      document.getElementById('socio_anticipatore_id').innerHTML = '<option value="">No, pagamento diretto</option>' + sociList.filter(s => s.attivo !== false).map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
+      syncTipoUI(); renderAnagrafiche();
     }
 
     async function loadAllData() {
-      const { data, error } = await supabase
-        .from('movimenti')
-        .select('id,tipo,data_pagamento,descrizione,importo,stato,stato_rimborso,natura_fiscale,conto_id,voce_runts_id,evento_id,socio_anticipatore_id,allegato_url,created_at')
-        .order('data_pagamento', { ascending: false })
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        document.getElementById('syncStatus').textContent = 'Errore: ' + error.message;
-        return;
-      }
-
+      const { data, error } = await supabase.from('movimenti').select('id,tipo,data_pagamento,descrizione,importo,stato,stato_rimborso,natura_fiscale,conto_id,voce_runts_id,evento_id,socio_anticipatore_id,allegato_url,created_at').order('data_pagamento', { ascending: false }).order('created_at', { ascending: false });
+      if (error) { document.getElementById('syncStatus').textContent = 'Errore: ' + error.message; return; }
       movimentiCache = data || [];
-      document.getElementById('syncStatus').textContent =
-        `Aggiornato alle ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
-
-      refreshExportFilters();
-      renderDashboard();
-      renderMovimenti();
-      renderTesoriere();
+      document.getElementById('syncStatus').textContent = `Aggiornato alle ${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
+      refreshExportFilters(); renderDashboard(); renderMovimenti(); renderTesoriere();
     }
 
     function aggregateGroup(rows, keyFn, labelsMap) {
       const map = new Map();
-      for (const [id, nome] of labelsMap.entries()) {
-        map.set(id, { label: nome, entrate: 0, uscite: 0 });
-      }
+      for (const [id, nome] of labelsMap.entries()) map.set(id, { label: nome, entrate: 0, uscite: 0 });
       for (const r of rows) {
         const key = keyFn(r) || 'non_assegnato';
         if (!map.has(key)) map.set(key, { label: labelsMap.get(key) || key, entrate: 0, uscite: 0 });
-        const entry = map.get(key);
-        const amt = Number(r.importo) || 0;
-        if (r.tipo === 'entrata') entry.entrate += amt;
-        else entry.uscite += amt;
+        const entry = map.get(key); const amt = Number(r.importo) || 0;
+        if (r.tipo === 'entrata') entry.entrate += amt; else entry.uscite += amt;
       }
       return Array.from(map.values());
     }
-
     function renderRows(tbodyId, rows) {
       const tbody = document.getElementById(tbodyId);
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="muted">Nessun dato disponibile.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = rows.map(r => {
-        const saldo = r.entrate - r.uscite;
-        return `<tr>
-          <td><strong>${escapeHtml(r.label)}</strong></td>
-          <td class="num amt-in">${fmtEur(r.entrate)}</td>
-          <td class="num amt-out">${fmtEur(r.uscite)}</td>
-          <td class="num ${saldo >= 0 ? 'amt-in' : 'amt-out'}">${fmtEur(saldo)}</td>
-        </tr>`;
-      }).join('');
+      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="4" class="muted">Nessun dato disponibile.</td></tr>`; return; }
+      tbody.innerHTML = rows.map(r => { const saldo = r.entrate - r.uscite; return `<tr><td><strong>${escapeHtml(r.label)}</strong></td><td class="num amt-in">${fmtEur(r.entrate)}</td><td class="num amt-out">${fmtEur(r.uscite)}</td><td class="num ${saldo >= 0 ? 'amt-in' : 'amt-out'}">${fmtEur(saldo)}</td></tr>`; }).join('');
     }
 
     function renderDashboard() {
-      const soloVer = chkSoloVerificati.checked;
-      const rows = soloVer ? movimentiCache.filter(m => m.stato === 'verificato') : movimentiCache;
-
+      const rows = chkSoloVerificati.checked ? movimentiCache.filter(m => m.stato === 'verificato') : movimentiCache;
       let entrate = 0, uscite = 0;
-      for (const r of rows) {
-        const amt = Number(r.importo) || 0;
-        if (r.tipo === 'entrata') entrate += amt;
-        else uscite += amt;
-      }
+      for (const r of rows) { const amt = Number(r.importo) || 0; if (r.tipo === 'entrata') entrate += amt; else uscite += amt; }
       const saldo = entrate - uscite;
-
       document.getElementById('kpiEntrate').textContent = fmtEur(entrate);
       document.getElementById('kpiUscite').textContent = fmtEur(uscite);
-      const elSaldo = document.getElementById('kpiSaldo');
-      elSaldo.textContent = fmtEur(saldo);
-      elSaldo.className = `val ${saldo >= 0 ? 'amt-in' : 'amt-out'}`;
+      const elSaldo = document.getElementById('kpiSaldo'); elSaldo.textContent = fmtEur(saldo); elSaldo.className = `val ${saldo >= 0 ? 'amt-in' : 'amt-out'}`;
       document.getElementById('kpiCount').textContent = String(rows.length);
+
+      let totEnt = 0, totUsc = 0;
+      for (const r of movimentiCache) { const amt = Number(r.importo) || 0; if (r.tipo === 'entrata') totEnt += amt; else totUsc += amt; }
+      const homeSaldo = document.getElementById('homeSaldo');
+      homeSaldo.textContent = fmtEur(totEnt - totUsc);
+      homeSaldo.className = `val ${(totEnt - totUsc) >= 0 ? 'amt-in' : 'amt-out'}`;
+      document.getElementById('homeCount').textContent = String(movimentiCache.length);
 
       renderRows('tblConti', aggregateGroup(rows, r => r.conto_id, contiMap));
       renderRows('tblEventi', aggregateGroup(rows, r => r.evento_id, eventiMap));
-      renderRows('tblNatura', aggregateGroup(rows, r => r.natura_fiscale, new Map([
-        ['istituzionale', 'Istituzionale'],
-        ['commerciale', 'Commerciale'],
-        ['promiscuo', 'Promiscuo']
-      ])));
+      renderRows('tblNatura', aggregateGroup(rows, r => r.natura_fiscale, new Map([['istituzionale','Istituzionale'],['commerciale','Commerciale'],['promiscuo','Promiscuo']])));
     }
 
     function renderMovimenti() {
@@ -1254,270 +1061,100 @@
       const filtered = movimentiCache.filter(m => {
         if (filtroTipo !== 'tutti' && m.tipo !== filtroTipo) return false;
         if (!q) return true;
-        const evento = (eventiMap.get(m.evento_id) || '').toLowerCase();
-        const conto = (contiMap.get(m.conto_id) || '').toLowerCase();
-        return (m.descrizione || '').toLowerCase().includes(q)
-          || (m.stato || '').toLowerCase().includes(q)
-          || evento.includes(q)
-          || conto.includes(q);
+        return (m.descrizione || '').toLowerCase().includes(q) || (m.stato || '').toLowerCase().includes(q) || (eventiMap.get(m.evento_id) || '').toLowerCase().includes(q) || (contiMap.get(m.conto_id) || '').toLowerCase().includes(q);
       });
-
       const box = document.getElementById('listaMovimenti');
-      if (!filtered.length) {
-        box.innerHTML = '<p class="muted">Nessun movimento corrisponde ai filtri.</p>';
-        return;
-      }
-
+      if (!filtered.length) { box.innerHTML = '<p class="muted">Nessun movimento corrisponde ai filtri.</p>'; return; }
       box.innerHTML = filtered.slice(0, 100).map(m => {
         const isIn = m.tipo === 'entrata';
-        const sign = isIn ? '+' : '-';
-        const evento = eventiMap.get(m.evento_id) || 'Evento N/D';
-        const conto = contiMap.get(m.conto_id) || 'Conto N/D';
-        return `<div class="item">
-          <div class="top-bar" style="margin-bottom:4px;">
-            <div>
-              <span class="tag ${isIn ? 'tag-in' : 'tag-out'}">${isIn ? 'entrata' : 'uscita'}</span>
-              <strong class="${isIn ? 'amt-in' : 'amt-out'}">${sign}${fmtEur(m.importo)}</strong>
-              · ${escapeHtml(m.data_pagamento)} · <em>${escapeHtml(m.stato)}</em>
-            </div>
-            ${isStaff ? `<div class="chips">
-              <button type="button" class="outline" data-edit="${m.id}">Modifica</button>
-              <button type="button" class="small danger" data-delete="${m.id}">Elimina</button>
-            </div>` : ''}
-          </div>
-          <strong>${escapeHtml(m.descrizione)}</strong>
-          <div class="muted">${escapeHtml(conto)} · ${escapeHtml(evento)} · ${escapeHtml(m.natura_fiscale)}</div>
-        </div>`;
+        return `<div class="item"><div class="top-bar" style="margin-bottom:4px;"><div><span class="tag ${isIn ? 'tag-in' : 'tag-out'}">${isIn ? 'entrata' : 'uscita'}</span> <strong class="${isIn ? 'amt-in' : 'amt-out'}">${isIn ? '+' : '-'}${fmtEur(m.importo)}</strong> · ${escapeHtml(m.data_pagamento)} · <em>${escapeHtml(m.stato)}</em></div>${isStaff ? `<div class="chips"><button type="button" class="outline" data-edit="${m.id}">Modifica</button><button type="button" class="small danger" data-delete="${m.id}">Elimina</button></div>` : ''}</div><strong>${escapeHtml(m.descrizione)}</strong><div class="muted">${escapeHtml(contiMap.get(m.conto_id) || 'Conto N/D')} · ${escapeHtml(eventiMap.get(m.evento_id) || 'Evento N/D')} · ${escapeHtml(m.natura_fiscale)}</div></div>`;
       }).join('');
     }
-
     document.getElementById('listaMovimenti').addEventListener('click', async (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      const msgEl = document.getElementById('movimentiMsg');
-
-      if (btn.dataset.edit) {
-        const mov = movimentiCache.find(m => m.id === btn.dataset.edit);
-        if (mov) openEditModal(mov);
-      }
-      if (btn.dataset.delete) {
-        const mov = movimentiCache.find(m => m.id === btn.dataset.delete);
-        if (mov) await deleteMovimento(mov, msgEl);
-      }
+      const btn = e.target.closest('button'); if (!btn) return;
+      const mov = movimentiCache.find(m => m.id === (btn.dataset.edit || btn.dataset.delete)); if (!mov) return;
+      if (btn.dataset.edit) openEditModal(mov);
+      if (btn.dataset.delete) await deleteMovimento(mov, document.getElementById('movimentiMsg'));
     });
 
     function renderTesoriere() {
       const includiRif = chkMostraRifiutati.checked;
-      const coda = movimentiCache.filter(m =>
-        m.stato === 'da_verificare' || (includiRif && m.stato === 'rifiutato')
-      );
+      const coda = movimentiCache.filter(m => m.stato === 'da_verificare' || (includiRif && m.stato === 'rifiutato'));
       const rimborsi = movimentiCache.filter(m => m.stato_rimborso === 'da_rimborsare');
-
-      const pendingCount = movimentiCache.filter(m => m.stato === 'da_verificare').length;
-      const totalBadge = String(pendingCount + rimborsi.length);
+      const totalBadge = String(movimentiCache.filter(m => m.stato === 'da_verificare').length + rimborsi.length);
       document.getElementById('badgeTesoriere').textContent = totalBadge;
       document.getElementById('badgeTesoriereHome').textContent = totalBadge;
+      document.getElementById('homePending').textContent = totalBadge;
 
       const codaBox = document.getElementById('codaVerifica');
-      if (!coda.length) {
-        codaBox.innerHTML = '<p class="muted">Nessun movimento in attesa di verifica.</p>';
-      } else {
-        codaBox.innerHTML = coda.map(m => {
-          const isIn = m.tipo === 'entrata';
-          const socio = m.socio_anticipatore_id ? (sociMap.get(m.socio_anticipatore_id) || 'Socio') : null;
-          return `<div class="item">
-            <div class="top-bar" style="margin-bottom:4px;">
-              <div>
-                <span class="tag ${isIn ? 'tag-in' : 'tag-warn'}">${escapeHtml(m.stato)}</span>
-                <strong class="${isIn ? 'amt-in' : 'amt-out'}">${isIn ? '+' : '-'}${fmtEur(m.importo)}</strong>
-                · ${escapeHtml(m.data_pagamento)}
-              </div>
-              <div class="chips">
-                ${m.allegato_url ? `<button type="button" class="outline" data-doc="${escapeHtml(m.allegato_url)}">Scontrino</button>` : ''}
-                ${isStaff && m.stato !== 'verificato' ? `<button type="button" class="small" data-verify="${m.id}">Approva</button>` : ''}
-                ${isStaff && m.stato !== 'rifiutato' ? `<button type="button" class="small danger" data-reject="${m.id}">Rifiuta</button>` : ''}
-                ${isStaff ? `<button type="button" class="outline" data-edit="${m.id}">Modifica</button>` : ''}
-                ${isStaff ? `<button type="button" class="small danger" data-delete="${m.id}">Elimina</button>` : ''}
-              </div>
-            </div>
-            <strong>${escapeHtml(m.descrizione)}</strong>
-            <div class="muted">
-              ${escapeHtml(contiMap.get(m.conto_id) || 'Conto N/D')} · ${escapeHtml(eventiMap.get(m.evento_id) || 'Evento N/D')}
-              ${socio ? ` · Anticipo: <strong>${escapeHtml(socio)}</strong>` : ''}
-            </div>
-          </div>`;
-        }).join('');
-      }
+      codaBox.innerHTML = coda.length ? coda.map(m => {
+        const isIn = m.tipo === 'entrata';
+        const socio = m.socio_anticipatore_id ? (sociMap.get(m.socio_anticipatore_id) || 'Socio') : null;
+        return `<div class="item"><div class="top-bar" style="margin-bottom:4px;"><div><span class="tag ${isIn ? 'tag-in' : 'tag-warn'}">${escapeHtml(m.stato)}</span> <strong class="${isIn ? 'amt-in' : 'amt-out'}">${isIn ? '+' : '-'}${fmtEur(m.importo)}</strong> · ${escapeHtml(m.data_pagamento)}</div><div class="chips">${m.allegato_url ? `<button type="button" class="outline" data-doc="${escapeHtml(m.allegato_url)}">Scontrino</button>` : ''}${isStaff && m.stato !== 'verificato' ? `<button type="button" class="small" data-verify="${m.id}">Approva</button>` : ''}${isStaff && m.stato !== 'rifiutato' ? `<button type="button" class="small danger" data-reject="${m.id}">Rifiuta</button>` : ''}${isStaff ? `<button type="button" class="outline" data-edit="${m.id}">Modifica</button><button type="button" class="small danger" data-delete="${m.id}">Elimina</button>` : ''}</div></div><strong>${escapeHtml(m.descrizione)}</strong><div class="muted">${escapeHtml(contiMap.get(m.conto_id) || 'Conto N/D')} · ${escapeHtml(eventiMap.get(m.evento_id) || 'Evento N/D')}${socio ? ` · Anticipo: <strong>${escapeHtml(socio)}</strong>` : ''}</div></div>`;
+      }).join('') : '<p class="muted">Nessun movimento in attesa di verifica.</p>';
 
       const rimbBox = document.getElementById('listaRimborsi');
-      if (!rimborsi.length) {
-        rimbBox.innerHTML = '<p class="muted">Nessun rimborso socio in sospeso.</p>';
-        return;
-      }
-
+      if (!rimborsi.length) { rimbBox.innerHTML = '<p class="muted">Nessun rimborso socio in sospeso.</p>'; return; }
       const grouped = new Map();
       for (const r of rimborsi) {
         const key = r.socio_anticipatore_id || 'non_assegnato';
         if (!grouped.has(key)) grouped.set(key, { nome: sociMap.get(key) || 'Socio non assegnato', items: [], tot: 0 });
-        const g = grouped.get(key);
-        g.items.push(r);
-        g.tot += Number(r.importo) || 0;
+        const g = grouped.get(key); g.items.push(r); g.tot += Number(r.importo) || 0;
       }
-
-      rimbBox.innerHTML = Array.from(grouped.values()).map(g => `
-        <div class="item">
-          <div class="top-bar" style="margin-bottom:4px;">
-            <strong>${escapeHtml(g.nome)}</strong>
-            <strong class="amt-out">${fmtEur(g.tot)}</strong>
-          </div>
-          ${g.items.map(r => `
-            <div class="top-bar" style="margin:4px 0 0;padding-left:8px;">
-              <span class="muted">${escapeHtml(r.data_pagamento)} · ${escapeHtml(r.descrizione)} (${fmtEur(r.importo)})</span>
-              ${isStaff ? `<button type="button" class="small" data-refund="${r.id}">Segna rimborsato</button>` : ''}
-            </div>
-          `).join('')}
-        </div>
-      `).join('');
+      rimbBox.innerHTML = Array.from(grouped.values()).map(g => `<div class="item"><div class="top-bar" style="margin-bottom:4px;"><strong>${escapeHtml(g.nome)}</strong><strong class="amt-out">${fmtEur(g.tot)}</strong></div>${g.items.map(r => `<div class="top-bar" style="margin:4px 0 0;padding-left:8px;"><span class="muted">${escapeHtml(r.data_pagamento)} · ${escapeHtml(r.descrizione)} (${fmtEur(r.importo)})</span>${isStaff ? `<button type="button" class="small" data-refund="${r.id}">Segna rimborsato</button>` : ''}</div>`).join('')}</div>`).join('');
     }
 
     document.getElementById('view-tesoriere').addEventListener('click', async (e) => {
       const msgEl = document.getElementById('tesoriereMsg');
-      const btn = e.target.closest('button');
-      if (!btn) return;
-
+      const btn = e.target.closest('button'); if (!btn) return;
       if (btn.dataset.doc) {
-        const { data, error } = await supabase.storage
-          .from('scontrini-aps')
-          .createSignedUrl(btn.dataset.doc, 60);
-        if (error || !data?.signedUrl) {
-          return showMsg(msgEl, 'Impossibile aprire lo scontrino (verifica policy SELECT su scontrini-aps): ' + (error?.message || ''), false);
-        }
-        window.open(data.signedUrl, '_blank', 'noopener');
-        return;
+        const { data, error } = await supabase.storage.from('scontrini-aps').createSignedUrl(btn.dataset.doc, 60);
+        if (error || !data?.signedUrl) return showMsg(msgEl, 'Impossibile aprire lo scontrino: ' + (error?.message || ''), false);
+        window.open(data.signedUrl, '_blank', 'noopener'); return;
       }
-
       if (!isStaff) return showMsg(msgEl, 'Solo tesoriere o admin possono eseguire questa azione.', false);
-
-      if (btn.dataset.verify) {
-        const { error } = await supabase.from('movimenti').update({ stato: 'verificato' }).eq('id', btn.dataset.verify);
-        if (error) return showMsg(msgEl, 'Errore approvazione: ' + error.message, false);
-        showMsg(msgEl, 'Movimento approvato.');
-        await loadAllData();
-      }
-
-      if (btn.dataset.reject) {
-        const { error } = await supabase.from('movimenti').update({ stato: 'rifiutato' }).eq('id', btn.dataset.reject);
-        if (error) return showMsg(msgEl, 'Errore rifiuto: ' + error.message, false);
-        showMsg(msgEl, 'Movimento rifiutato.');
-        await loadAllData();
-      }
-
-      if (btn.dataset.edit) {
-        const mov = movimentiCache.find(m => m.id === btn.dataset.edit);
-        if (mov) openEditModal(mov);
-      }
-
-      if (btn.dataset.delete) {
-        const mov = movimentiCache.find(m => m.id === btn.dataset.delete);
-        if (mov) await deleteMovimento(mov, msgEl);
-      }
-
-      if (btn.dataset.refund) {
-        const { error } = await supabase.from('movimenti').update({ stato_rimborso: 'rimborsato' }).eq('id', btn.dataset.refund);
-        if (error) return showMsg(msgEl, 'Errore rimborso: ' + error.message, false);
-        showMsg(msgEl, 'Rimborso segnato come effettuato.');
-        await loadAllData();
-      }
+      if (btn.dataset.verify) { const { error } = await supabase.from('movimenti').update({ stato: 'verificato' }).eq('id', btn.dataset.verify); if (error) return showMsg(msgEl, error.message, false); showMsg(msgEl, 'Movimento approvato.'); await loadAllData(); }
+      if (btn.dataset.reject) { const { error } = await supabase.from('movimenti').update({ stato: 'rifiutato' }).eq('id', btn.dataset.reject); if (error) return showMsg(msgEl, error.message, false); showMsg(msgEl, 'Movimento rifiutato.'); await loadAllData(); }
+      if (btn.dataset.edit) { const mov = movimentiCache.find(m => m.id === btn.dataset.edit); if (mov) openEditModal(mov); }
+      if (btn.dataset.delete) { const mov = movimentiCache.find(m => m.id === btn.dataset.delete); if (mov) await deleteMovimento(mov, msgEl); }
+      if (btn.dataset.refund) { const { error } = await supabase.from('movimenti').update({ stato_rimborso: 'rimborsato' }).eq('id', btn.dataset.refund); if (error) return showMsg(msgEl, error.message, false); showMsg(msgEl, 'Rimborso segnato come effettuato.'); await loadAllData(); }
     });
 
     document.getElementById('btnRefresh').addEventListener('click', loadAllData);
-
     document.getElementById('btnLogin').addEventListener('click', async () => {
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabase.auth.signInWithPassword({ email: document.getElementById('email').value.trim(), password: document.getElementById('password').value });
       if (error) return showMsg(document.getElementById('loginMsg'), error.message, false);
       await checkSession();
     });
-
-    document.getElementById('btnLogout').addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      await checkSession();
-    });
+    document.getElementById('btnLogout').addEventListener('click', async () => { await supabase.auth.signOut(); await checkSession(); });
 
     document.getElementById('spesaForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById('appMsg');
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-
-      const tipo = tipoSelect.value;
-      const isEntrata = tipo === 'entrata';
+      const { data: { user } } = await supabase.auth.getUser(); if (!user) return;
+      const tipo = tipoSelect.value; const isEntrata = tipo === 'entrata';
       const importo = Number(document.getElementById('importo').value);
       const socioId = isEntrata ? null : (document.getElementById('socio_anticipatore_id').value || null);
       const file = isEntrata ? null : document.getElementById('file_scontrino').files[0];
       let allegatoPath = null;
-
       if (file) {
         const ext = file.name.split('.').pop() || 'jpg';
         allegatoPath = `${user.id}/${Date.now()}.${ext}`;
-        const { error: upErr } = await supabase.storage
-          .from('scontrini-aps')
-          .upload(allegatoPath, file, { upsert: false });
+        const { error: upErr } = await supabase.storage.from('scontrini-aps').upload(allegatoPath, file, { upsert: false });
         if (upErr) return showMsg(msgEl, 'Errore upload scontrino: ' + upErr.message, false);
       }
-
-      const { data: mov, error: insErr } = await supabase
-        .from('movimenti')
-        .insert({
-          data_pagamento: dataInput.value,
-          tipo,
-          importo,
-          voce_runts_id: document.getElementById('voce_runts_id').value,
-          evento_id: document.getElementById('evento_id').value,
-          natura_fiscale: document.getElementById('natura_fiscale').value,
-          conto_id: document.getElementById('conto_id').value,
-          socio_anticipatore_id: socioId,
-          stato_rimborso: socioId ? 'da_rimborsare' : 'non_applicabile',
-          descrizione: document.getElementById('descrizione').value.trim(),
-          allegato_url: allegatoPath,
-          stato: 'da_verificare',
-          inserito_da: user.id
-        })
-        .select('id')
-        .single();
-
+      const { data: mov, error: insErr } = await supabase.from('movimenti').insert({ data_pagamento: dataInput.value, tipo, importo, voce_runts_id: document.getElementById('voce_runts_id').value, evento_id: document.getElementById('evento_id').value, natura_fiscale: document.getElementById('natura_fiscale').value, conto_id: document.getElementById('conto_id').value, socio_anticipatore_id: socioId, stato_rimborso: socioId ? 'da_rimborsare' : 'non_applicabile', descrizione: document.getElementById('descrizione').value.trim(), allegato_url: allegatoPath, stato: 'da_verificare', inserito_da: user.id }).select('id').single();
       if (insErr) return showMsg(msgEl, 'Errore salvataggio: ' + insErr.message, false);
-
       if (!isEntrata) {
-        const ingNome = document.getElementById('ing_nome').value.trim();
-        const ingQta = Number(document.getElementById('ing_qta').value);
-        const ingUm = document.getElementById('ing_um').value.trim() || 'kg';
-        if (ingNome && ingQta > 0) {
-          await supabase.from('dettagli_acquisto_ingredienti').insert({
-            movimento_id: mov.id,
-            ingrediente: ingNome,
-            quantita: ingQta,
-            unita_misura: ingUm,
-            costo_totale: importo
-          });
-        }
+        const ingNome = document.getElementById('ing_nome').value.trim(); const ingQta = Number(document.getElementById('ing_qta').value);
+        if (ingNome && ingQta > 0) await supabase.from('dettagli_acquisto_ingredienti').insert({ movimento_id: mov.id, ingrediente: ingNome, quantita: ingQta, unita_misura: document.getElementById('ing_um').value.trim() || 'kg', costo_totale: importo });
       }
-
-      e.target.reset();
-      tipoSelect.value = tipo;
-      dataInput.value = new Date().toISOString().slice(0, 10);
-      syncTipoUI();
-      showMsg(msgEl, isEntrata
-        ? 'Entrata salvata e in attesa di verifica del tesoriere.'
-        : 'Spesa salvata e in attesa di verifica del tesoriere.');
+      e.target.reset(); tipoSelect.value = tipo; dataInput.value = new Date().toISOString().slice(0, 10); syncTipoUI();
+      showMsg(msgEl, isEntrata ? 'Entrata salvata e in attesa di verifica del tesoriere.' : 'Spesa salvata e in attesa di verifica del tesoriere.');
       await loadAllData();
     });
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     checkSession();
   </script>
 </body>
