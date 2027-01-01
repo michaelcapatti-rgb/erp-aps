@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=17">
-  <link rel="apple-touch-icon" href="icon.png?v=17">
-  <link rel="manifest" href="manifest.json?v=17">
+  <link rel="icon" type="image/png" href="icon.png?v=18">
+  <link rel="apple-touch-icon" href="icon.png?v=18">
+  <link rel="manifest" href="manifest.json?v=18">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -152,6 +152,49 @@
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
     h2 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px; }
+
+    /* Selettore modalità inserimento */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      margin: 0;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: none;
+      line-height: 1.25;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #bbf7d0;
+    }
+    .articolo-panel {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      margin-bottom: 10px;
+    }
+    .articolo-panel label { color: var(--green-dark); }
+    .auto-hint {
+      font-size: 0.78rem;
+      color: #166534;
+      margin-top: 8px;
+      font-weight: 600;
+    }
 
     label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-top: 12px; }
     input, select, button {
@@ -344,7 +387,7 @@
   <div class="wrap">
     <div class="login-shell" id="loginCard">
       <aside class="login-aside">
-        <img src="icon.png?v=17" alt="Logo Rio Gnocco" class="login-logo" />
+        <img src="icon.png?v=18" alt="Logo Rio Gnocco" class="login-logo" />
         <div class="login-brand-name">Rio Gnocco ERP</div>
       </aside>
       <div class="login-form-pane">
@@ -368,7 +411,7 @@
     <div id="appBox" class="hidden">
       <header class="hero-bar">
         <div class="hero-brand">
-          <img src="icon.png?v=17" alt="Logo Rio Gnocco" class="hero-logo" />
+          <img src="icon.png?v=18" alt="Logo Rio Gnocco" class="hero-logo" />
           <div>
             <div class="hero-title">
               <span>Rio Gnocco ERP</span>
@@ -416,7 +459,7 @@
               </div>
               <div class="hub-body">
                 <div class="hub-top"><span class="hub-title">Nuovo movimento</span></div>
-                <div class="hub-desc">Registra spesa o incasso, carica articoli codificati in magazzino e allega scontrini.</div>
+                <div class="hub-desc">Inserimento manuale rapido o acquisto da Articolo codificato con listino e carico magazzino.</div>
               </div>
             </button>
 
@@ -788,24 +831,65 @@
         </div>
       </section>
 
-      <!-- INSERISCI MOVIMENTO -->
+      <!-- INSERISCI MOVIMENTO (2 MODALITÀ) -->
       <section id="view-inserisci" class="view hidden">
         <div class="card">
           <h2>Nuovo movimento</h2>
+
+          <div class="mode-switch" role="tablist" aria-label="Modalità inserimento">
+            <button type="button" class="mode-btn active" id="btnModeManuale" data-mode="manuale">
+              Spesa / Incasso manuale
+            </button>
+            <button type="button" class="mode-btn" id="btnModeArticolo" data-mode="articolo">
+              Da Articolo (Listino)
+            </button>
+          </div>
+
           <form id="spesaForm">
+            <!-- PANNELLO VISIBILE SOLO IN MODALITÀ "DA ARTICOLO" -->
+            <div id="articoloModeBox" class="articolo-panel hidden">
+              <label style="margin-top:0;">Articolo codificato</label>
+              <select id="ing_articolo_id">
+                <option value="">— Seleziona un articolo —</option>
+              </select>
+              <div class="row-3">
+                <div>
+                  <label>Quantità</label>
+                  <input id="ing_qta" type="number" step="0.001" min="0.001" value="1" />
+                </div>
+                <div>
+                  <label>Unità</label>
+                  <input id="ing_um" type="text" placeholder="kg" readonly />
+                </div>
+                <div>
+                  <label>Prezzo listino (€)</label>
+                  <input id="ing_prezzo_unit" type="number" step="0.01" min="0" placeholder="0.00" />
+                </div>
+              </div>
+              <div class="auto-hint" id="autoListinoHint">
+                Seleziona un articolo per pescare il prezzo a listino e calcolare l'importo.
+              </div>
+            </div>
+
             <div class="row">
-              <div>
+              <div id="tipoWrap">
                 <label>Tipo movimento</label>
                 <select id="tipo">
                   <option value="uscita">Uscita (spesa)</option>
                   <option value="entrata">Entrata (incasso)</option>
                 </select>
               </div>
-              <div><label>Data pagamento</label><input id="data_pagamento" type="date" required /></div>
+              <div>
+                <label>Data pagamento</label>
+                <input id="data_pagamento" type="date" required />
+              </div>
             </div>
 
             <div class="row">
-              <div><label>Importo (€)</label><input id="importo" type="number" step="0.01" min="0.01" required /></div>
+              <div>
+                <label id="lblImporto">Importo (€)</label>
+                <input id="importo" type="number" step="0.01" min="0.01" required />
+              </div>
               <div>
                 <label>Natura fiscale</label>
                 <select id="natura_fiscale">
@@ -834,21 +918,6 @@
 
               <label>Foto scontrino / ricevuta</label>
               <input id="file_scontrino" type="file" accept="image/*,application/pdf" capture="environment" />
-
-              <details id="ingredienteBox" style="margin-top:14px;" open>
-                <summary style="cursor:pointer;font-weight:700;color:var(--green-dark);">Carico articolo / ingrediente in magazzino (opzionale)</summary>
-                <label>Articolo codificato</label>
-                <select id="ing_articolo_id">
-                  <option value="">— Nessun articolo codificato (solo testo libero) —</option>
-                </select>
-                <label>Descrizione / Ingrediente</label>
-                <input id="ing_nome" type="text" placeholder="Es. Farina 00" />
-                <div class="row">
-                  <div><label>Quantità</label><input id="ing_qta" type="number" step="0.001" placeholder="25" /></div>
-                  <div><label>Unità</label><input id="ing_um" type="text" placeholder="kg" /></div>
-                </div>
-                <div class="muted" style="margin-top:4px;">Se selezioni un articolo codificato e una quantità maggiore di 0, il salvataggio carica automaticamente anche il magazzino.</div>
-              </details>
             </div>
 
             <button id="btnSubmit" type="submit">Salva spesa</button>
@@ -1005,6 +1074,7 @@
     const btnBack = document.getElementById('btnBack');
     const dataInput = document.getElementById('data_pagamento');
     const tipoSelect = document.getElementById('tipo');
+    const tipoWrap = document.getElementById('tipoWrap');
     const uscitaOnlyBox = document.getElementById('uscitaOnlyBox');
     const lblVoceRunts = document.getElementById('lblVoceRunts');
     const btnSubmit = document.getElementById('btnSubmit');
@@ -1018,6 +1088,13 @@
     const editTipo = document.getElementById('edit_tipo');
     const editArtModal = document.getElementById('editArtModal');
     const ingArtSelect = document.getElementById('ing_articolo_id');
+    const ingQtaInput = document.getElementById('ing_qta');
+    const ingUmInput = document.getElementById('ing_um');
+    const ingPrezzoUnitInput = document.getElementById('ing_prezzo_unit');
+    const articoloModeBox = document.getElementById('articoloModeBox');
+    const autoListinoHint = document.getElementById('autoListinoHint');
+    const btnModeManuale = document.getElementById('btnModeManuale');
+    const btnModeArticolo = document.getElementById('btnModeArticolo');
 
     const todayIso = new Date().toISOString().slice(0, 10);
     dataInput.value = todayIso;
@@ -1031,6 +1108,7 @@
     });
 
     let currentView = 'home';
+    let insertMode = 'manuale'; // 'manuale' | 'articolo'
     let currentRole = 'utente';
     let isStaff = false;
     let vociCache = { uscita: [], entrata: [], tutte: [] };
@@ -1053,6 +1131,59 @@
     const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
     const showMsg = (el, text, ok = true) => { el.innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${escapeHtml(text)}</div>`; };
+
+    function setInsertMode(mode) {
+      insertMode = mode;
+      const isArt = mode === 'articolo';
+      btnModeManuale.classList.toggle('active', !isArt);
+      btnModeArticolo.classList.toggle('active', isArt);
+      articoloModeBox.classList.toggle('hidden', !isArt);
+      tipoWrap.classList.toggle('hidden', isArt);
+      ingArtSelect.required = isArt;
+      ingQtaInput.required = isArt;
+      if (isArt) {
+        tipoSelect.value = 'uscita';
+        syncTipoUI();
+        btnSubmit.textContent = 'Salva spesa e carica magazzino';
+        recalcFromListino(false);
+      } else {
+        ingArtSelect.value = '';
+        ingUmInput.value = '';
+        ingPrezzoUnitInput.value = '';
+        autoListinoHint.textContent = "Seleziona un articolo per pescare il prezzo a listino e calcolare l'importo.";
+        syncTipoUI();
+      }
+    }
+
+    function recalcFromListino(updatePrezzoFromArt = false) {
+      if (insertMode !== 'articolo') return;
+      const art = articoliMap.get(ingArtSelect.value);
+      if (!art) {
+        autoListinoHint.textContent = "Seleziona un articolo per pescare il prezzo a listino e calcolare l'importo.";
+        return;
+      }
+      ingUmInput.value = art.unita_misura || 'kg';
+      if (updatePrezzoFromArt) {
+        ingPrezzoUnitInput.value = Number(art.prezzo_riferimento || 0).toFixed(2);
+      }
+      const qta = Number(ingQtaInput.value || 0);
+      const prezzoUnit = Number(ingPrezzoUnitInput.value || 0);
+      const tot = qta * prezzoUnit;
+      if (tot > 0) {
+        document.getElementById('importo').value = tot.toFixed(2);
+      }
+      const labelArt = art.codice ? `${art.codice} - ${art.nome}` : art.nome;
+      document.getElementById('descrizione').value = qta > 0
+        ? `${labelArt} (${fmtQta(qta)} ${art.unita_misura})`
+        : labelArt;
+      autoListinoHint.textContent = `Listino: ${fmtEur(art.prezzo_riferimento)} / ${art.unita_misura} · IVA ${Number(art.iva_percentuale || 0)}% · Totale calcolato: ${fmtEur(tot)}`;
+    }
+
+    btnModeManuale.addEventListener('click', () => setInsertMode('manuale'));
+    btnModeArticolo.addEventListener('click', () => setInsertMode('articolo'));
+    ingArtSelect.addEventListener('change', () => recalcFromListino(true));
+    ingQtaInput.addEventListener('input', () => recalcFromListino(false));
+    ingPrezzoUnitInput.addEventListener('input', () => recalcFromListino(false));
 
     function applyRoleUI() {
       document.getElementById('roleBadge').textContent = currentRole;
@@ -1165,27 +1296,16 @@
     function syncTipoUI() {
       const isEntrata = tipoSelect.value === 'entrata';
       uscitaOnlyBox.classList.toggle('hidden', isEntrata);
-      btnSubmit.textContent = isEntrata ? 'Salva entrata' : 'Salva spesa';
+      btnSubmit.textContent = insertMode === 'articolo'
+        ? 'Salva spesa e carica magazzino'
+        : (isEntrata ? 'Salva entrata' : 'Salva spesa');
       if (isEntrata) {
-        ['socio_anticipatore_id','file_scontrino','ing_articolo_id','ing_nome','ing_qta','ing_um'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('socio_anticipatore_id').value = '';
+        document.getElementById('file_scontrino').value = '';
       }
       renderVociRunts();
     }
     tipoSelect.addEventListener('change', syncTipoUI);
-
-    ingArtSelect.addEventListener('change', () => {
-      const art = articoliMap.get(ingArtSelect.value);
-      if (!art) return;
-      document.getElementById('ing_nome').value = art.nome;
-      document.getElementById('ing_um').value = art.unita_misura || 'kg';
-      const descEl = document.getElementById('descrizione');
-      if (!descEl.value.trim()) descEl.value = art.codice ? `${art.codice} - ${art.nome}` : art.nome;
-      const impEl = document.getElementById('importo');
-      const qta = Number(document.getElementById('ing_qta').value || 0);
-      if (!impEl.value && qta > 0 && Number(art.prezzo_riferimento) > 0) {
-        impEl.value = (qta * Number(art.prezzo_riferimento)).toFixed(2);
-      }
-    });
 
     document.getElementById('stk_tipo').addEventListener('change', (e) => {
       document.getElementById('lblStkQta').textContent = e.target.value === 'rettifica' ? 'Giacenza reale rilevata' : 'Quantità';
@@ -1630,8 +1750,8 @@
       document.getElementById('socio_anticipatore_id').innerHTML = '<option value="">No, pagamento diretto</option>' + sociList.filter(s => s.attivo !== false).map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
 
       const artAttivi = articoliList.filter(a => a.attivo !== false);
-      const artOptions = artAttivi.map(a => `<option value="${a.id}">${escapeHtml(a.codice ? `${a.codice} - ${a.nome}` : a.nome)} (${escapeHtml(a.unita_misura)})</option>`).join('');
-      ingArtSelect.innerHTML = '<option value="">— Nessun articolo codificato (solo testo libero) —</option>' + artOptions;
+      const artOptions = artAttivi.map(a => `<option value="${a.id}">${escapeHtml(a.codice ? `${a.codice} - ${a.nome}` : a.nome)} (${escapeHtml(a.unita_misura)} · ${fmtEur(a.prezzo_riferimento)})</option>`).join('');
+      ingArtSelect.innerHTML = '<option value="">— Seleziona un articolo —</option>' + artOptions;
       document.getElementById('stk_articolo_id').innerHTML = artOptions;
       document.getElementById('stk_evento_id').innerHTML = '<option value="">Nessun evento</option>' + eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
 
@@ -1783,11 +1903,19 @@
       e.preventDefault();
       const msgEl = document.getElementById('appMsg');
       const { data: { user } } = await supabase.auth.getUser(); if (!user) return;
-      const tipo = tipoSelect.value; const isEntrata = tipo === 'entrata';
+
+      const isArtMode = insertMode === 'articolo';
+      const tipo = isArtMode ? 'uscita' : tipoSelect.value;
+      const isEntrata = tipo === 'entrata';
       const importo = Number(document.getElementById('importo').value);
       const eventoId = document.getElementById('evento_id').value;
       const socioId = isEntrata ? null : (document.getElementById('socio_anticipatore_id').value || null);
       const file = isEntrata ? null : document.getElementById('file_scontrino').files[0];
+
+      if (isArtMode && !ingArtSelect.value) {
+        return showMsg(msgEl, 'Seleziona un articolo codificato.', false);
+      }
+
       let allegatoPath = null;
       if (file) {
         const ext = file.name.split('.').pop() || 'jpg';
@@ -1795,6 +1923,7 @@
         const { error: upErr } = await supabase.storage.from('scontrini-aps').upload(allegatoPath, file, { upsert: false });
         if (upErr) return showMsg(msgEl, 'Errore upload scontrino: ' + upErr.message, false);
       }
+
       const { data: mov, error: insErr } = await supabase.from('movimenti').insert({
         data_pagamento: dataInput.value,
         tipo,
@@ -1813,45 +1942,45 @@
       if (insErr) return showMsg(msgEl, 'Errore salvataggio: ' + insErr.message, false);
 
       let stockLoaded = false;
-      if (!isEntrata) {
-        const artId = ingArtSelect.value || null;
-        const art = artId ? articoliMap.get(artId) : null;
-        const ingNome = (document.getElementById('ing_nome').value.trim() || (art ? art.nome : ''));
-        const ingQta = Number(document.getElementById('ing_qta').value);
-        const ingUm = document.getElementById('ing_um').value.trim() || (art ? art.unita_misura : 'kg');
-        if (ingNome && ingQta > 0) {
+      if (isArtMode) {
+        const artId = ingArtSelect.value;
+        const art = articoliMap.get(artId);
+        const ingQta = Number(ingQtaInput.value || 0);
+        const ingUm = ingUmInput.value.trim() || (art ? art.unita_misura : 'kg');
+        if (art && ingQta > 0) {
           await supabase.from('dettagli_acquisto_ingredienti').insert({
             movimento_id: mov.id,
             articolo_id: artId,
-            ingrediente: ingNome,
+            ingrediente: art.nome,
             quantita: ingQta,
             unita_misura: ingUm,
             costo_totale: importo
           });
-          if (artId) {
-            const { error: stkErr } = await supabase.from('movimenti_magazzino').insert({
-              articolo_id: artId,
-              movimento_id: mov.id,
-              evento_id: eventoId,
-              data_movimento: dataInput.value,
-              tipo: 'carico',
-              quantita: ingQta,
-              unita_misura: ingUm,
-              costo_unitario: importo / ingQta,
-              costo_totale: importo,
-              note: `Carico da spesa: ${document.getElementById('descrizione').value.trim()}`,
-              inserito_da: user.id
-            });
-            if (!stkErr) stockLoaded = true;
-          }
+          const { error: stkErr } = await supabase.from('movimenti_magazzino').insert({
+            articolo_id: artId,
+            movimento_id: mov.id,
+            evento_id: eventoId,
+            data_movimento: dataInput.value,
+            tipo: 'carico',
+            quantita: ingQta,
+            unita_misura: ingUm,
+            costo_unitario: importo / ingQta,
+            costo_totale: importo,
+            note: `Carico da listino: ${document.getElementById('descrizione').value.trim()}`,
+            inserito_da: user.id
+          });
+          if (!stkErr) stockLoaded = true;
         }
       }
 
-      e.target.reset(); tipoSelect.value = tipo; dataInput.value = new Date().toISOString().slice(0, 10); syncTipoUI();
+      e.target.reset();
+      dataInput.value = new Date().toISOString().slice(0, 10);
+      ingQtaInput.value = '1';
+      setInsertMode(insertMode);
       showMsg(msgEl, isEntrata
         ? 'Entrata salvata e in attesa di verifica del tesoriere.'
         : (stockLoaded
-          ? 'Spesa salvata e articolo caricato automaticamente in magazzino.'
+          ? 'Spesa da articolo salvata e caricata automaticamente in magazzino.'
           : 'Spesa salvata e in attesa di verifica del tesoriere.'));
       await Promise.all([loadAllData(), loadStockData()]);
     });
