@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=14">
-  <link rel="apple-touch-icon" href="icon.png?v=14">
-  <link rel="manifest" href="manifest.json?v=14">
+  <link rel="icon" type="image/png" href="icon.png?v=15">
+  <link rel="apple-touch-icon" href="icon.png?v=15">
+  <link rel="manifest" href="manifest.json?v=15">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -46,7 +46,6 @@
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px; }
 
-    /* Login curato */
     .login-shell {
       max-width: 760px;
       margin: 40px auto 16px;
@@ -211,7 +210,8 @@
     button.outline.active { background: var(--green); color: #fff; border-color: var(--green); }
 
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .row, .row-3 { grid-template-columns: 1fr; } }
 
     .pulse-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     @media (max-width: 520px) { .pulse-strip { grid-template-columns: 1fr; } }
@@ -344,7 +344,7 @@
   <div class="wrap">
     <div class="login-shell" id="loginCard">
       <aside class="login-aside">
-        <img src="icon.png?v=14" alt="Logo Rio Gnocco" class="login-logo" />
+        <img src="icon.png?v=15" alt="Logo Rio Gnocco" class="login-logo" />
         <div class="login-brand-name">Rio Gnocco ERP</div>
       </aside>
       <div class="login-form-pane">
@@ -368,7 +368,7 @@
     <div id="appBox" class="hidden">
       <header class="hero-bar">
         <div class="hero-brand">
-          <img src="icon.png?v=14" alt="Logo Rio Gnocco" class="hero-logo" />
+          <img src="icon.png?v=15" alt="Logo Rio Gnocco" class="hero-logo" />
           <div>
             <div class="hero-title">
               <span>Rio Gnocco ERP</span>
@@ -458,8 +458,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
               <div class="hub-body">
-                <div class="hub-top"><span class="hub-title">Anagrafiche</span></div>
-                <div class="hub-desc">Eventi, soci e conti finanziari.</div>
+                <div class="hub-top"><span class="hub-title">Anagrafiche &amp; Articoli</span></div>
+                <div class="hub-desc">Articoli, eventi, soci e conti finanziari.</div>
               </div>
             </button>
           </div>
@@ -647,9 +647,56 @@
         </div>
       </section>
 
-      <!-- TAB 5: ANAGRAFICHE -->
+      <!-- TAB 5: ANAGRAFICHE & ARTICOLI -->
       <section id="view-anagrafiche" class="view hidden">
         <div id="anagMsg"></div>
+
+        <div class="card">
+          <div class="top-bar">
+            <h2 style="margin:0;">Anagrafica articoli</h2>
+            <span class="muted" id="countArticoli">0 articoli</span>
+          </div>
+          <form id="articoloForm" class="staff-only">
+            <div class="row">
+              <div><label>Codice (opzionale)</label><input id="art_codice" type="text" placeholder="Es. FAR-001" /></div>
+              <div><label>Nome articolo</label><input id="art_nome" type="text" placeholder="Es. Farina 00 Tipo 0" required /></div>
+            </div>
+            <div class="row-3">
+              <div>
+                <label>Categoria</label>
+                <select id="art_categoria">
+                  <option value="ingrediente">Ingrediente</option>
+                  <option value="bevanda">Bevanda</option>
+                  <option value="materiale">Materiale consumo</option>
+                  <option value="attrezzatura">Attrezzatura</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </div>
+              <div>
+                <label>Unità misura</label>
+                <select id="art_um">
+                  <option value="kg">kg</option>
+                  <option value="g">g</option>
+                  <option value="l">l</option>
+                  <option value="ml">ml</option>
+                  <option value="pz">pz</option>
+                  <option value="conf">conf</option>
+                </select>
+              </div>
+              <div><label>IVA (%)</label><input id="art_iva" type="number" step="0.01" min="0" max="100" value="10.00" /></div>
+            </div>
+            <div class="row">
+              <div><label>Prezzo rif. (€)</label><input id="art_prezzo" type="number" step="0.01" min="0" value="0.00" /></div>
+              <div><label>Scorta minima</label><input id="art_scorta" type="number" step="0.001" min="0" value="0" /></div>
+            </div>
+            <label>Note (opzionale)</label>
+            <input id="art_note" type="text" placeholder="Es. Sacchi da 25 kg per banco gnocco" />
+            <button type="submit">Aggiungi articolo</button>
+          </form>
+          <input id="searchArt" type="search" placeholder="Cerca articolo per codice, nome o categoria..." style="margin-top:12px;" />
+          <div id="listaArticoliAna" style="margin-top:12px;"></div>
+        </div>
+
         <div class="card">
           <h2>Eventi / Centri di costo</h2>
           <form id="eventoForm" class="staff-only">
@@ -700,6 +747,58 @@
           <div id="listaContiAna" style="margin-top:12px;"></div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- MODALE MODIFICA ARTICOLO -->
+  <div id="editArtModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editArtTitle">
+    <div class="modal-card">
+      <div class="top-bar" style="margin-bottom:4px;">
+        <h2 id="editArtTitle" style="margin:0;">Modifica articolo</h2>
+        <button type="button" class="outline" id="btnCloseEditArt">Chiudi</button>
+      </div>
+      <form id="editArtForm">
+        <input id="edit_art_id" type="hidden" />
+        <div class="row">
+          <div><label>Codice</label><input id="edit_art_codice" type="text" /></div>
+          <div><label>Nome articolo</label><input id="edit_art_nome" type="text" required /></div>
+        </div>
+        <div class="row-3">
+          <div>
+            <label>Categoria</label>
+            <select id="edit_art_categoria">
+              <option value="ingrediente">Ingrediente</option>
+              <option value="bevanda">Bevanda</option>
+              <option value="materiale">Materiale consumo</option>
+              <option value="attrezzatura">Attrezzatura</option>
+              <option value="altro">Altro</option>
+            </select>
+          </div>
+          <div>
+            <label>Unità misura</label>
+            <select id="edit_art_um">
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="l">l</option>
+              <option value="ml">ml</option>
+              <option value="pz">pz</option>
+              <option value="conf">conf</option>
+            </select>
+          </div>
+          <div><label>IVA (%)</label><input id="edit_art_iva" type="number" step="0.01" min="0" max="100" required /></div>
+        </div>
+        <div class="row">
+          <div><label>Prezzo rif. (€)</label><input id="edit_art_prezzo" type="number" step="0.01" min="0" required /></div>
+          <div><label>Scorta minima</label><input id="edit_art_scorta" type="number" step="0.001" min="0" required /></div>
+        </div>
+        <label>Note</label>
+        <input id="edit_art_note" type="text" />
+        <div class="chips" style="margin-top:16px;justify-content:flex-end;">
+          <button type="button" class="secondary small" id="btnCancelEditArt">Annulla</button>
+          <button type="submit" class="small">Salva articolo</button>
+        </div>
+      </form>
+      <div id="editArtMsg"></div>
     </div>
   </div>
 
@@ -769,8 +868,10 @@
     const chkSoloVerificati = document.getElementById('chkSoloVerificati');
     const chkMostraRifiutati = document.getElementById('chkMostraRifiutati');
     const searchMov = document.getElementById('searchMov');
+    const searchArt = document.getElementById('searchArt');
     const editModal = document.getElementById('editModal');
     const editTipo = document.getElementById('edit_tipo');
+    const editArtModal = document.getElementById('editArtModal');
 
     const todayIso = new Date().toISOString().slice(0, 10);
     dataInput.value = todayIso;
@@ -786,6 +887,7 @@
     let isStaff = false;
     let vociCache = { uscita: [], entrata: [], tutte: [] };
     let vociMap = new Map();
+    let articoliList = [];
     let contiList = [];
     let eventiList = [];
     let sociList = [];
@@ -916,11 +1018,52 @@
     chkSoloVerificati.addEventListener('change', renderDashboard);
     chkMostraRifiutati.addEventListener('change', renderTesoriere);
     searchMov.addEventListener('input', renderMovimenti);
+    searchArt.addEventListener('input', renderArticoli);
     document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
       filtroTipo = btn.dataset.filter;
       document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
       renderMovimenti();
     }));
+
+    function openEditArtModal(art) {
+      if (!isStaff) return;
+      document.getElementById('editArtMsg').innerHTML = '';
+      document.getElementById('edit_art_id').value = art.id;
+      document.getElementById('edit_art_codice').value = art.codice || '';
+      document.getElementById('edit_art_nome').value = art.nome || '';
+      document.getElementById('edit_art_categoria').value = art.categoria || 'ingrediente';
+      document.getElementById('edit_art_um').value = art.unita_misura || 'kg';
+      document.getElementById('edit_art_iva').value = art.iva_percentuale ?? 10;
+      document.getElementById('edit_art_prezzo').value = art.prezzo_riferimento ?? 0;
+      document.getElementById('edit_art_scorta').value = art.scorta_minima ?? 0;
+      document.getElementById('edit_art_note').value = art.note || '';
+      editArtModal.classList.remove('hidden');
+    }
+    const closeEditArtModal = () => editArtModal.classList.add('hidden');
+    document.getElementById('btnCloseEditArt').addEventListener('click', closeEditArtModal);
+    document.getElementById('btnCancelEditArt').addEventListener('click', closeEditArtModal);
+    editArtModal.addEventListener('click', (e) => { if (e.target === editArtModal) closeEditArtModal(); });
+
+    document.getElementById('editArtForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isStaff) return;
+      const codiceRaw = document.getElementById('edit_art_codice').value.trim();
+      const payload = {
+        codice: codiceRaw || null,
+        nome: document.getElementById('edit_art_nome').value.trim(),
+        categoria: document.getElementById('edit_art_categoria').value,
+        unita_misura: document.getElementById('edit_art_um').value,
+        iva_percentuale: Number(document.getElementById('edit_art_iva').value || 0),
+        prezzo_riferimento: Number(document.getElementById('edit_art_prezzo').value || 0),
+        scorta_minima: Number(document.getElementById('edit_art_scorta').value || 0),
+        note: document.getElementById('edit_art_note').value.trim() || null
+      };
+      const { error } = await supabase.from('articoli').update(payload).eq('id', document.getElementById('edit_art_id').value);
+      if (error) return showMsg(document.getElementById('editArtMsg'), 'Errore salvataggio articolo: ' + error.message, false);
+      closeEditArtModal();
+      showMsg(document.getElementById('anagMsg'), 'Articolo aggiornato.');
+      await loadLookups();
+    });
 
     function populateEditVoci(selectedId = '') {
       const lista = vociCache[editTipo.value]?.length ? vociCache[editTipo.value] : vociCache.tutte;
@@ -992,7 +1135,37 @@
       await loadAllData();
     }
 
+    function renderArticoli() {
+      document.getElementById('countArticoli').textContent = `${articoliList.length} ${articoliList.length === 1 ? 'articolo' : 'articoli'}`;
+      const q = searchArt.value.trim().toLowerCase();
+      const filtered = articoliList.filter(a => {
+        if (!q) return true;
+        return (a.codice || '').toLowerCase().includes(q)
+          || (a.nome || '').toLowerCase().includes(q)
+          || (a.categoria || '').toLowerCase().includes(q);
+      });
+      const box = document.getElementById('listaArticoliAna');
+      box.innerHTML = filtered.length
+        ? filtered.map(a => `
+            <div class="item top-bar" style="margin:0;">
+              <div>
+                ${a.codice ? `<span class="tag tag-in" style="margin-right:4px;">${escapeHtml(a.codice)}</span>` : ''}
+                <strong>${escapeHtml(a.nome)}</strong>
+                <span class="tag ${a.attivo ? 'tag-in' : 'tag-warn'}">${a.attivo ? 'attivo' : 'disattivo'}</span>
+                <div class="muted">${escapeHtml(a.categoria)} · UM: ${escapeHtml(a.unita_misura)} · IVA ${Number(a.iva_percentuale || 0)}% · Rif. ${fmtEur(a.prezzo_riferimento)} · Scorta min. ${Number(a.scorta_minima || 0)}</div>
+                ${a.note ? `<div class="muted">${escapeHtml(a.note)}</div>` : ''}
+              </div>
+              ${isStaff ? `<div class="chips">
+                <button type="button" class="outline" data-edit-art="${a.id}">Modifica</button>
+                <button type="button" class="outline" data-toggle-art="${a.id}" data-attivo="${a.attivo ? '1' : '0'}">${a.attivo ? 'Disattiva' : 'Attiva'}</button>
+              </div>` : ''}
+            </div>
+          `).join('')
+        : '<p class="muted">Nessun articolo presente.</p>';
+    }
+
     function renderAnagrafiche() {
+      renderArticoli();
       document.getElementById('listaEventiAna').innerHTML = eventiList.length
         ? eventiList.map(ev => `<div class="item top-bar" style="margin:0;"><div><strong>${escapeHtml(ev.nome)}</strong><div class="muted">Dal ${escapeHtml(ev.data_inizio || 'N/D')}${ev.data_fine ? ` al ${escapeHtml(ev.data_fine)}` : ''}${ev.budget_spesa != null ? ` · Budget ${fmtEur(ev.budget_spesa)}` : ''}</div></div>${isStaff ? `<button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>` : ''}</div>`).join('')
         : '<p class="muted">Nessun evento presente.</p>';
@@ -1003,6 +1176,31 @@
         ? contiList.map(c => `<div class="item top-bar" style="margin:0;"><div><strong>${escapeHtml(c.nome)}</strong> <span class="tag ${c.attivo ? 'tag-in' : 'tag-warn'}">${c.attivo ? 'attivo' : 'disattivo'}</span><div class="muted">Tipo: ${escapeHtml(c.tipo || 'n/d')} · Saldo iniziale: ${fmtEur(c.saldo_iniziale)}</div></div>${isStaff ? `<button type="button" class="outline" data-toggle-conto="${c.id}" data-attivo="${c.attivo ? '1' : '0'}">${c.attivo ? 'Disattiva' : 'Attiva'}</button>` : ''}</div>`).join('')
         : '<p class="muted">Nessun conto presente.</p>';
     }
+
+    document.getElementById('articoloForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isStaff) return;
+      const codiceRaw = document.getElementById('art_codice').value.trim();
+      const payload = {
+        codice: codiceRaw || null,
+        nome: document.getElementById('art_nome').value.trim(),
+        categoria: document.getElementById('art_categoria').value,
+        unita_misura: document.getElementById('art_um').value,
+        iva_percentuale: Number(document.getElementById('art_iva').value || 0),
+        prezzo_riferimento: Number(document.getElementById('art_prezzo').value || 0),
+        scorta_minima: Number(document.getElementById('art_scorta').value || 0),
+        note: document.getElementById('art_note').value.trim() || null,
+        attivo: true
+      };
+      const { error } = await supabase.from('articoli').insert(payload);
+      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione articolo: ' + error.message, false);
+      e.target.reset();
+      document.getElementById('art_iva').value = '10.00';
+      document.getElementById('art_prezzo').value = '0.00';
+      document.getElementById('art_scorta').value = '0';
+      showMsg(document.getElementById('anagMsg'), 'Articolo aggiunto.');
+      await loadLookups();
+    });
 
     document.getElementById('eventoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1036,6 +1234,16 @@
       if (!isStaff) return;
       const btn = e.target.closest('button'); if (!btn) return;
       const msgEl = document.getElementById('anagMsg');
+      if (btn.dataset.editArt) {
+        const art = articoliList.find(a => a.id === btn.dataset.editArt);
+        if (art) openEditArtModal(art);
+      }
+      if (btn.dataset.toggleArt) {
+        const nuovoStato = btn.dataset.attivo !== '1';
+        const { error } = await supabase.from('articoli').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleArt);
+        if (error) return showMsg(msgEl, 'Errore aggiornamento articolo: ' + error.message, false);
+        showMsg(msgEl, nuovoStato ? 'Articolo attivato.' : 'Articolo disattivato.'); await loadLookups();
+      }
       if (btn.dataset.delEvento) {
         if (!window.confirm('Eliminare questo evento?')) return;
         const { error } = await supabase.from('eventi').delete().eq('id', btn.dataset.delEvento);
@@ -1068,14 +1276,15 @@
     }
 
     async function loadLookups() {
-      const [conti, vociUscita, vociEntrata, eventi, soci] = await Promise.all([
+      const [conti, vociUscita, vociEntrata, eventi, soci, articoli] = await Promise.all([
         supabase.from('conti_finanziari').select('id,nome,tipo,saldo_iniziale,attivo').order('nome'),
         supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'uscita').eq('attivo', true).order('codice'),
         supabase.from('voci_runts').select('id,codice,descrizione').eq('tipo', 'entrata').eq('attivo', true).order('codice'),
         supabase.from('eventi').select('id,nome,data_inizio,data_fine,budget_spesa').order('data_inizio', { ascending: false }),
-        supabase.from('soci').select('id,nome,cognome,attivo').order('cognome')
+        supabase.from('soci').select('id,nome,cognome,attivo').order('cognome'),
+        supabase.from('articoli').select('id,codice,nome,categoria,unita_misura,iva_percentuale,prezzo_riferimento,scorta_minima,note,attivo').order('nome')
       ]);
-      contiList = conti.data || []; eventiList = eventi.data || []; sociList = soci.data || [];
+      contiList = conti.data || []; eventiList = eventi.data || []; sociList = soci.data || []; articoliList = articoli.data || [];
       contiMap = new Map(contiList.map(c => [c.id, c.nome]));
       eventiMap = new Map(eventiList.map(e => [e.id, e.nome]));
       sociMap = new Map(sociList.map(s => [s.id, `${s.cognome} ${s.nome}`]));
