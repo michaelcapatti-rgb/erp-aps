@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=16">
-  <link rel="apple-touch-icon" href="icon.png?v=16">
-  <link rel="manifest" href="manifest.json?v=16">
+  <link rel="icon" type="image/png" href="icon.png?v=17">
+  <link rel="apple-touch-icon" href="icon.png?v=17">
+  <link rel="manifest" href="manifest.json?v=17">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -44,7 +44,7 @@
       padding-bottom: 104px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px; }
 
     .login-shell {
       max-width: 760px;
@@ -263,9 +263,9 @@
     .err { background: var(--red-bg); color: #991b1b; border: 1px solid #fecaca; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; }
     th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #eef2f6; white-space: nowrap; }
-    th { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; background: #f8fafc; letter-spacing: 0.04em; }
+    th { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; background: #f8fafc; letter-spacing: 0.04em; }
     tbody tr:last-child td { border-bottom: none; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .amt-out { color: var(--red); font-weight: 700; }
@@ -292,7 +292,7 @@
     .bottom-nav {
       position: fixed;
       left: 12px; right: 12px; bottom: 10px;
-      max-width: 736px;
+      max-width: 756px;
       margin: 0 auto;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
@@ -344,7 +344,7 @@
   <div class="wrap">
     <div class="login-shell" id="loginCard">
       <aside class="login-aside">
-        <img src="icon.png?v=16" alt="Logo Rio Gnocco" class="login-logo" />
+        <img src="icon.png?v=17" alt="Logo Rio Gnocco" class="login-logo" />
         <div class="login-brand-name">Rio Gnocco ERP</div>
       </aside>
       <div class="login-form-pane">
@@ -368,7 +368,7 @@
     <div id="appBox" class="hidden">
       <header class="hero-bar">
         <div class="hero-brand">
-          <img src="icon.png?v=16" alt="Logo Rio Gnocco" class="hero-logo" />
+          <img src="icon.png?v=17" alt="Logo Rio Gnocco" class="hero-logo" />
           <div>
             <div class="hero-title">
               <span>Rio Gnocco ERP</span>
@@ -400,8 +400,8 @@
               <div class="val" id="homeSaldo">0,00 €</div>
             </div>
             <div class="pulse-box">
-              <div class="lbl">Movimenti</div>
-              <div class="val" id="homeCount">0</div>
+              <div class="lbl">Valore scorte</div>
+              <div class="val amt-in" id="homeStockValue">0,00 €</div>
             </div>
             <div class="pulse-box">
               <div class="lbl">Da gestire</div>
@@ -416,7 +416,20 @@
               </div>
               <div class="hub-body">
                 <div class="hub-top"><span class="hub-title">Nuovo movimento</span></div>
-                <div class="hub-desc">Registra una spesa, un incasso, un anticipo socio, uno scontrino o un ingrediente.</div>
+                <div class="hub-desc">Registra spesa o incasso, carica articoli codificati in magazzino e allega scontrini.</div>
+              </div>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="magazzino">
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <span class="hub-title">Magazzino &amp; Scorte</span>
+                  <span class="badge" id="badgeSottoScorta">0</span>
+                </div>
+                <div class="hub-desc">Giacenze, valore scorte, scarichi e rettifiche.</div>
               </div>
             </button>
 
@@ -453,7 +466,7 @@
               </div>
             </button>
 
-            <button type="button" class="hub-btn" data-go="anagrafiche">
+            <button type="button" class="hub-btn" data-go="anagrafiche" style="grid-column: 1 / -1;">
               <div class="hub-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
@@ -466,7 +479,75 @@
         </div>
       </section>
 
-      <!-- HUB ANAGRAFICHE (SELEZIONE SOTTO-PAGINA) -->
+      <!-- MAGAZZINO -->
+      <section id="view-magazzino" class="view hidden">
+        <div class="card">
+          <div class="top-bar">
+            <h2 style="margin:0;">Giacenze e valore scorte</h2>
+            <label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:500;">
+              <input id="chkSoloSottoScorta" type="checkbox" style="width:auto;margin:0;" />
+              Solo sotto scorta
+            </label>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="kpi"><div class="lbl">Valore scorte</div><div class="val amt-in" id="stockTotValore">0,00 €</div></div>
+            <div class="kpi"><div class="lbl">Articoli a catalogo</div><div class="val" id="stockTotArticoli">0</div></div>
+            <div class="kpi"><div class="lbl">Sotto scorta</div><div class="val amt-out" id="stockSottoScorta">0</div></div>
+          </div>
+          <input id="searchStock" type="search" placeholder="Filtra giacenze per codice, nome o categoria..." style="margin-top:12px;" />
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Articolo</th>
+                  <th>Cat.</th>
+                  <th class="num">Giacenza</th>
+                  <th class="num">Costo unit.</th>
+                  <th class="num">Valore</th>
+                  <th>Stato</th>
+                </tr>
+              </thead>
+              <tbody id="tblGiacenze"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card staff-only">
+          <h2>Scarico o rettifica manuale magazzino</h2>
+          <div id="stockMsg"></div>
+          <form id="stockMovForm">
+            <div class="row">
+              <div>
+                <label>Operazione</label>
+                <select id="stk_tipo">
+                  <option value="scarico">Scarico (consumo/evento)</option>
+                  <option value="rettifica">Rettifica inventario (giacenza reale)</option>
+                  <option value="carico">Carico manuale</option>
+                </select>
+              </div>
+              <div><label>Data</label><input id="stk_data" type="date" required /></div>
+            </div>
+            <div class="row">
+              <div><label>Articolo codificato</label><select id="stk_articolo_id" required></select></div>
+              <div><label>Evento (opzionale)</label><select id="stk_evento_id"><option value="">Nessun evento</option></select></div>
+            </div>
+            <div class="row">
+              <div><label id="lblStkQta">Quantità</label><input id="stk_qta" type="number" step="0.001" min="0.001" required /></div>
+              <div><label>Costo unitario € (opz. per carico)</label><input id="stk_costo" type="number" step="0.0001" min="0" placeholder="auto" /></div>
+            </div>
+            <label>Note</label>
+            <input id="stk_note" type="text" placeholder="Es. Consumo banco gnocco o inventario fine sagra" />
+            <button type="submit">Registra movimento magazzino</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Ultimi movimenti di magazzino</h2>
+          <div id="listaStockMov"></div>
+        </div>
+      </section>
+
+      <!-- HUB ANAGRAFICHE -->
       <section id="view-anagrafiche" class="view hidden">
         <div class="card">
           <h2>Anagrafiche</h2>
@@ -477,49 +558,34 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
               </div>
               <div class="hub-body">
-                <div class="hub-top">
-                  <span class="hub-title">Articoli</span>
-                  <span class="badge" id="hubCountArt">0</span>
-                </div>
+                <div class="hub-top"><span class="hub-title">Articoli</span><span class="badge" id="hubCountArt">0</span></div>
                 <div class="hub-desc">Ingredienti, bevande, materiali, IVA e scorte minime.</div>
               </div>
             </button>
-
             <button type="button" class="hub-btn" data-go="ana-eventi">
               <div class="hub-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
               </div>
               <div class="hub-body">
-                <div class="hub-top">
-                  <span class="hub-title">Eventi</span>
-                  <span class="badge" id="hubCountEv">0</span>
-                </div>
+                <div class="hub-top"><span class="hub-title">Eventi</span><span class="badge" id="hubCountEv">0</span></div>
                 <div class="hub-desc">Centri di costo, date e budget di spesa.</div>
               </div>
             </button>
-
             <button type="button" class="hub-btn" data-go="ana-soci">
               <div class="hub-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
               <div class="hub-body">
-                <div class="hub-top">
-                  <span class="hub-title">Soci</span>
-                  <span class="badge" id="hubCountSoci">0</span>
-                </div>
+                <div class="hub-top"><span class="hub-title">Soci</span><span class="badge" id="hubCountSoci">0</span></div>
                 <div class="hub-desc">Elenco soci attivi e disattivi per anticipi e rimborsi.</div>
               </div>
             </button>
-
             <button type="button" class="hub-btn" data-go="ana-conti">
               <div class="hub-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
               </div>
               <div class="hub-body">
-                <div class="hub-top">
-                  <span class="hub-title">Conti finanziari</span>
-                  <span class="badge" id="hubCountConti">0</span>
-                </div>
+                <div class="hub-top"><span class="hub-title">Conti finanziari</span><span class="badge" id="hubCountConti">0</span></div>
                 <div class="hub-desc">Cassa, banca, POS e saldo iniziale.</div>
               </div>
             </button>
@@ -639,7 +705,7 @@
         </div>
       </section>
 
-      <!-- TAB 1: DASHBOARD TESORERIA -->
+      <!-- DASHBOARD TESORERIA -->
       <section id="view-dashboard" class="view hidden">
         <div class="card">
           <div class="top-bar" style="margin-bottom:8px;">
@@ -722,7 +788,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: INSERISCI MOVIMENTO -->
+      <!-- INSERISCI MOVIMENTO -->
       <section id="view-inserisci" class="view hidden">
         <div class="card">
           <h2>Nuovo movimento</h2>
@@ -769,14 +835,19 @@
               <label>Foto scontrino / ricevuta</label>
               <input id="file_scontrino" type="file" accept="image/*,application/pdf" capture="environment" />
 
-              <details id="ingredienteBox" style="margin-top:14px;">
-                <summary style="cursor:pointer;font-weight:700;color:var(--green-dark);">Dettaglio ingrediente (opzionale)</summary>
-                <label>Ingrediente</label>
+              <details id="ingredienteBox" style="margin-top:14px;" open>
+                <summary style="cursor:pointer;font-weight:700;color:var(--green-dark);">Carico articolo / ingrediente in magazzino (opzionale)</summary>
+                <label>Articolo codificato</label>
+                <select id="ing_articolo_id">
+                  <option value="">— Nessun articolo codificato (solo testo libero) —</option>
+                </select>
+                <label>Descrizione / Ingrediente</label>
                 <input id="ing_nome" type="text" placeholder="Es. Farina 00" />
                 <div class="row">
                   <div><label>Quantità</label><input id="ing_qta" type="number" step="0.001" placeholder="25" /></div>
                   <div><label>Unità</label><input id="ing_um" type="text" placeholder="kg" /></div>
                 </div>
+                <div class="muted" style="margin-top:4px;">Se selezioni un articolo codificato e una quantità maggiore di 0, il salvataggio carica automaticamente anche il magazzino.</div>
               </details>
             </div>
 
@@ -786,7 +857,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: MOVIMENTI -->
+      <!-- MOVIMENTI -->
       <section id="view-movimenti" class="view hidden">
         <div class="card">
           <h2>Registro movimenti</h2>
@@ -801,7 +872,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: AREA TESORIERE -->
+      <!-- AREA TESORIERE -->
       <section id="view-tesoriere" class="view hidden">
         <div id="tesoriereMsg"></div>
         <div class="card">
@@ -912,8 +983,8 @@
   <nav class="bottom-nav hidden" id="bottomNav" aria-label="Navigazione ERP">
     <button type="button" class="nav-btn active" data-view="home">Home</button>
     <button type="button" class="nav-btn" data-view="inserisci">Inserisci</button>
+    <button type="button" class="nav-btn" data-view="magazzino">Magazzino</button>
     <button type="button" class="nav-btn" data-view="dashboard">Tesoreria</button>
-    <button type="button" class="nav-btn" data-view="movimenti">Movimenti</button>
     <button type="button" class="nav-btn" data-view="tesoriere">Tesoriere <span class="badge" id="badgeTesoriere">0</span></button>
   </nav>
 
@@ -939,15 +1010,19 @@
     const btnSubmit = document.getElementById('btnSubmit');
     const chkSoloVerificati = document.getElementById('chkSoloVerificati');
     const chkMostraRifiutati = document.getElementById('chkMostraRifiutati');
+    const chkSoloSottoScorta = document.getElementById('chkSoloSottoScorta');
     const searchMov = document.getElementById('searchMov');
     const searchArt = document.getElementById('searchArt');
+    const searchStock = document.getElementById('searchStock');
     const editModal = document.getElementById('editModal');
     const editTipo = document.getElementById('edit_tipo');
     const editArtModal = document.getElementById('editArtModal');
+    const ingArtSelect = document.getElementById('ing_articolo_id');
 
     const todayIso = new Date().toISOString().slice(0, 10);
     dataInput.value = todayIso;
     document.getElementById('ev_inizio').value = todayIso;
+    document.getElementById('stk_data').value = todayIso;
 
     btnTogglePw.addEventListener('click', () => {
       const hidden = pwInput.type === 'password';
@@ -961,6 +1036,8 @@
     let vociCache = { uscita: [], entrata: [], tutte: [] };
     let vociMap = new Map();
     let articoliList = [];
+    let articoliMap = new Map();
+    let stockMovList = [];
     let contiList = [];
     let eventiList = [];
     let sociList = [];
@@ -971,6 +1048,7 @@
     let filtroTipo = 'tutti';
 
     const fmtEur = (n) => `${Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+    const fmtQta = (n) => Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
     const fmtCsvNum = (n) => Number(n || 0).toFixed(2).replace('.', ',');
     const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
@@ -1089,20 +1167,177 @@
       uscitaOnlyBox.classList.toggle('hidden', isEntrata);
       btnSubmit.textContent = isEntrata ? 'Salva entrata' : 'Salva spesa';
       if (isEntrata) {
-        ['socio_anticipatore_id','file_scontrino','ing_nome','ing_qta','ing_um'].forEach(id => document.getElementById(id).value = '');
+        ['socio_anticipatore_id','file_scontrino','ing_articolo_id','ing_nome','ing_qta','ing_um'].forEach(id => document.getElementById(id).value = '');
       }
       renderVociRunts();
     }
     tipoSelect.addEventListener('change', syncTipoUI);
+
+    ingArtSelect.addEventListener('change', () => {
+      const art = articoliMap.get(ingArtSelect.value);
+      if (!art) return;
+      document.getElementById('ing_nome').value = art.nome;
+      document.getElementById('ing_um').value = art.unita_misura || 'kg';
+      const descEl = document.getElementById('descrizione');
+      if (!descEl.value.trim()) descEl.value = art.codice ? `${art.codice} - ${art.nome}` : art.nome;
+      const impEl = document.getElementById('importo');
+      const qta = Number(document.getElementById('ing_qta').value || 0);
+      if (!impEl.value && qta > 0 && Number(art.prezzo_riferimento) > 0) {
+        impEl.value = (qta * Number(art.prezzo_riferimento)).toFixed(2);
+      }
+    });
+
+    document.getElementById('stk_tipo').addEventListener('change', (e) => {
+      document.getElementById('lblStkQta').textContent = e.target.value === 'rettifica' ? 'Giacenza reale rilevata' : 'Quantità';
+    });
+
     chkSoloVerificati.addEventListener('change', renderDashboard);
     chkMostraRifiutati.addEventListener('change', renderTesoriere);
+    chkSoloSottoScorta.addEventListener('change', renderMagazzino);
     searchMov.addEventListener('input', renderMovimenti);
     searchArt.addEventListener('input', renderArticoli);
+    searchStock.addEventListener('input', renderMagazzino);
     document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
       filtroTipo = btn.dataset.filter;
       document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
       renderMovimenti();
     }));
+
+    function computeStockSummary() {
+      const byArt = new Map();
+      for (const a of articoliList) {
+        byArt.set(a.id, {
+          articolo: a,
+          giacenza: 0,
+          costoTotCaricato: 0,
+          qtaCaricata: 0,
+          ultimoCosto: Number(a.prezzo_riferimento || 0)
+        });
+      }
+      const ordered = [...stockMovList].sort((a, b) =>
+        String(a.data_movimento || '').localeCompare(String(b.data_movimento || ''))
+        || String(a.created_at || '').localeCompare(String(b.created_at || ''))
+      );
+      for (const m of ordered) {
+        const entry = byArt.get(m.articolo_id);
+        if (!entry) continue;
+        const q = Number(m.quantita || 0);
+        const cu = Number(m.costo_unitario || 0);
+        if (m.tipo === 'carico') {
+          entry.giacenza += q;
+          entry.qtaCaricata += q;
+          entry.costoTotCaricato += (Number(m.costo_totale) || q * cu);
+          if (cu > 0) entry.ultimoCosto = cu;
+        } else if (m.tipo === 'scarico') {
+          entry.giacenza -= q;
+        } else if (m.tipo === 'rettifica') {
+          entry.giacenza = q;
+        }
+      }
+
+      let valoreTotale = 0;
+      let sottoScorta = 0;
+      const rows = Array.from(byArt.values()).map(e => {
+        const costoMedio = e.qtaCaricata > 0 ? (e.costoTotCaricato / e.qtaCaricata) : e.ultimoCosto;
+        const costoUnit = costoMedio > 0 ? costoMedio : Number(e.articolo.prezzo_riferimento || 0);
+        const giacenzaPositiva = Math.max(0, e.giacenza);
+        const valore = giacenzaPositiva * costoUnit;
+        const isLow = e.giacenza <= Number(e.articolo.scorta_minima || 0);
+        if (e.articolo.attivo !== false && isLow) sottoScorta += 1;
+        valoreTotale += valore;
+        return { ...e, costoUnit, valore, isLow };
+      });
+      return { rows, valoreTotale, sottoScorta };
+    }
+
+    function renderMagazzino() {
+      const { rows, valoreTotale, sottoScorta } = computeStockSummary();
+      document.getElementById('stockTotValore').textContent = fmtEur(valoreTotale);
+      document.getElementById('stockTotArticoli').textContent = String(articoliList.length);
+      document.getElementById('stockSottoScorta').textContent = String(sottoScorta);
+      document.getElementById('homeStockValue').textContent = fmtEur(valoreTotale);
+      document.getElementById('badgeSottoScorta').textContent = String(sottoScorta);
+
+      const q = searchStock.value.trim().toLowerCase();
+      const soloLow = chkSoloSottoScorta.checked;
+      const filtered = rows.filter(r => {
+        if (soloLow && !r.isLow) return false;
+        if (!q) return true;
+        return (r.articolo.codice || '').toLowerCase().includes(q)
+          || (r.articolo.nome || '').toLowerCase().includes(q)
+          || (r.articolo.categoria || '').toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('tblGiacenze');
+      tbody.innerHTML = filtered.length
+        ? filtered.map(r => `
+            <tr>
+              <td>
+                ${r.articolo.codice ? `<span class="tag tag-in" style="margin-right:4px;">${escapeHtml(r.articolo.codice)}</span>` : ''}
+                <strong>${escapeHtml(r.articolo.nome)}</strong>
+              </td>
+              <td class="muted">${escapeHtml(r.articolo.categoria)}</td>
+              <td class="num"><strong>${fmtQta(r.giacenza)}</strong> ${escapeHtml(r.articolo.unita_misura)}</td>
+              <td class="num">${fmtEur(r.costoUnit)}</td>
+              <td class="num amt-in">${fmtEur(r.valore)}</td>
+              <td><span class="tag ${r.isLow ? 'tag-warn' : 'tag-in'}">${r.isLow ? 'sotto scorta' : 'ok'}</span></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="6" class="muted">Nessun articolo corrispondente.</td></tr>';
+
+      const movBox = document.getElementById('listaStockMov');
+      movBox.innerHTML = stockMovList.length
+        ? stockMovList.slice(0, 40).map(m => {
+            const art = articoliMap.get(m.articolo_id);
+            const sign = m.tipo === 'carico' ? '+' : (m.tipo === 'scarico' ? '-' : '=');
+            const cls = m.tipo === 'carico' ? 'tag-in' : (m.tipo === 'scarico' ? 'tag-out' : 'tag-warn');
+            return `<div class="item">
+              <div class="top-bar" style="margin-bottom:2px;">
+                <div>
+                  <span class="tag ${cls}">${escapeHtml(m.tipo)}</span>
+                  <strong>${escapeHtml(art ? (art.codice ? `${art.codice} - ${art.nome}` : art.nome) : 'Articolo')}</strong>
+                  · ${sign}${fmtQta(m.quantita)} ${escapeHtml(m.unita_misura || '')}
+                </div>
+                <span class="muted">${escapeHtml(m.data_movimento || '')} · ${fmtEur(m.costo_totale)}</span>
+              </div>
+              ${m.note ? `<div class="muted">${escapeHtml(m.note)}</div>` : ''}
+            </div>`;
+          }).join('')
+        : '<p class="muted">Nessun movimento di magazzino registrato.</p>';
+    }
+
+    document.getElementById('stockMovForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isStaff) return;
+      const msgEl = document.getElementById('stockMsg');
+      const { data: { user } } = await supabase.auth.getUser(); if (!user) return;
+      const artId = document.getElementById('stk_articolo_id').value;
+      const art = articoliMap.get(artId);
+      if (!art) return;
+      const tipo = document.getElementById('stk_tipo').value;
+      const qta = Number(document.getElementById('stk_qta').value);
+      const costoInput = document.getElementById('stk_costo').value;
+      const costoUnit = costoInput !== '' ? Number(costoInput) : Number(art.prezzo_riferimento || 0);
+      const costoTot = tipo === 'carico' ? qta * costoUnit : 0;
+
+      const { error } = await supabase.from('movimenti_magazzino').insert({
+        articolo_id: artId,
+        evento_id: document.getElementById('stk_evento_id').value || null,
+        data_movimento: document.getElementById('stk_data').value,
+        tipo,
+        quantita: qta,
+        unita_misura: art.unita_misura || 'kg',
+        costo_unitario: costoUnit,
+        costo_totale: costoTot,
+        note: document.getElementById('stk_note').value.trim() || null,
+        inserito_da: user.id
+      });
+      if (error) return showMsg(msgEl, 'Errore magazzino: ' + error.message, false);
+      e.target.reset();
+      document.getElementById('stk_data').value = new Date().toISOString().slice(0, 10);
+      showMsg(msgEl, 'Movimento di magazzino registrato.');
+      await loadStockData();
+    });
 
     function openEditArtModal(art) {
       if (!isStaff) return;
@@ -1142,6 +1377,7 @@
       closeEditArtModal();
       showMsg(document.getElementById('artMsg'), 'Articolo aggiornato.');
       await loadLookups();
+      renderMagazzino();
     });
 
     function populateEditVoci(selectedId = '') {
@@ -1203,6 +1439,7 @@
     async function deleteMovimento(mov, targetMsgEl) {
       if (!isStaff) return showMsg(targetMsgEl, 'Solo tesoriere o admin possono eliminare movimenti.', false);
       if (!window.confirm(`Eliminare definitivamente "${mov.descrizione}" (${fmtEur(mov.importo)} del ${mov.data_pagamento})?`)) return;
+      await supabase.from('movimenti_magazzino').delete().eq('movimento_id', mov.id);
       await supabase.from('dettagli_acquisto_ingredienti').delete().eq('movimento_id', mov.id);
       if (mov.allegato_url) {
         const { error: rmErr } = await supabase.storage.from('scontrini-aps').remove([mov.allegato_url]);
@@ -1211,7 +1448,7 @@
       const { error } = await supabase.from('movimenti').delete().eq('id', mov.id);
       if (error) return showMsg(targetMsgEl, 'Errore eliminazione: ' + error.message, false);
       showMsg(targetMsgEl, 'Movimento eliminato.');
-      await loadAllData();
+      await Promise.all([loadAllData(), loadStockData()]);
     }
 
     function renderArticoli() {
@@ -1231,7 +1468,7 @@
                 ${a.codice ? `<span class="tag tag-in" style="margin-right:4px;">${escapeHtml(a.codice)}</span>` : ''}
                 <strong>${escapeHtml(a.nome)}</strong>
                 <span class="tag ${a.attivo ? 'tag-in' : 'tag-warn'}">${a.attivo ? 'attivo' : 'disattivo'}</span>
-                <div class="muted">${escapeHtml(a.categoria)} · UM: ${escapeHtml(a.unita_misura)} · IVA ${Number(a.iva_percentuale || 0)}% · Rif. ${fmtEur(a.prezzo_riferimento)} · Scorta min. ${Number(a.scorta_minima || 0)}</div>
+                <div class="muted">${escapeHtml(a.categoria)} · UM: ${escapeHtml(a.unita_misura)} · IVA ${Number(a.iva_percentuale || 0)}% · Rif. ${fmtEur(a.prezzo_riferimento)} · Scorta min. ${fmtQta(a.scorta_minima)}</div>
                 ${a.note ? `<div class="muted">${escapeHtml(a.note)}</div>` : ''}
               </div>
               ${isStaff ? `<div class="chips">
@@ -1265,7 +1502,7 @@
       e.preventDefault();
       if (!isStaff) return;
       const codiceRaw = document.getElementById('art_codice').value.trim();
-      const payload = {
+      const { error } = await supabase.from('articoli').insert({
         codice: codiceRaw || null,
         nome: document.getElementById('art_nome').value.trim(),
         categoria: document.getElementById('art_categoria').value,
@@ -1275,8 +1512,7 @@
         scorta_minima: Number(document.getElementById('art_scorta').value || 0),
         note: document.getElementById('art_note').value.trim() || null,
         attivo: true
-      };
-      const { error } = await supabase.from('articoli').insert(payload);
+      });
       if (error) return showMsg(document.getElementById('artMsg'), 'Errore creazione articolo: ' + error.message, false);
       e.target.reset();
       document.getElementById('art_iva').value = '10.00';
@@ -1284,6 +1520,7 @@
       document.getElementById('art_scorta').value = '0';
       showMsg(document.getElementById('artMsg'), 'Articolo aggiunto.');
       await loadLookups();
+      renderMagazzino();
     });
 
     document.getElementById('eventoForm').addEventListener('submit', async (e) => {
@@ -1296,7 +1533,6 @@
       showMsg(document.getElementById('evMsg'), 'Evento aggiunto.');
       await loadLookups(); await loadAllData();
     });
-
     document.getElementById('socioForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
@@ -1305,7 +1541,6 @@
       e.target.reset(); showMsg(document.getElementById('socMsg'), 'Socio aggiunto.');
       await loadLookups(); await loadAllData();
     });
-
     document.getElementById('contoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
@@ -1321,51 +1556,41 @@
       if (!isStaff) return;
       const btn = e.target.closest('button'); if (!btn) return;
       const msgEl = document.getElementById('artMsg');
-      if (btn.dataset.editArt) {
-        const art = articoliList.find(a => a.id === btn.dataset.editArt);
-        if (art) openEditArtModal(art);
-      }
+      if (btn.dataset.editArt) { const art = articoliList.find(a => a.id === btn.dataset.editArt); if (art) openEditArtModal(art); }
       if (btn.dataset.toggleArt) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('articoli').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleArt);
         if (error) return showMsg(msgEl, 'Errore aggiornamento articolo: ' + error.message, false);
-        showMsg(msgEl, nuovoStato ? 'Articolo attivato.' : 'Articolo disattivato.'); await loadLookups();
+        showMsg(msgEl, nuovoStato ? 'Articolo attivato.' : 'Articolo disattivato.'); await loadLookups(); renderMagazzino();
       }
     });
-
     document.getElementById('view-ana-eventi').addEventListener('click', async (e) => {
       if (!isStaff) return;
       const btn = e.target.closest('button'); if (!btn) return;
-      const msgEl = document.getElementById('evMsg');
-      if (btn.dataset.delEvento) {
-        if (!window.confirm('Eliminare questo evento?')) return;
+      if (btn.dataset.delEvento && window.confirm('Eliminare questo evento?')) {
         const { error } = await supabase.from('eventi').delete().eq('id', btn.dataset.delEvento);
-        if (error) return showMsg(msgEl, 'Errore eliminazione evento: ' + error.message, false);
-        showMsg(msgEl, 'Evento eliminato.'); await loadLookups(); await loadAllData();
+        if (error) return showMsg(document.getElementById('evMsg'), 'Errore eliminazione evento: ' + error.message, false);
+        showMsg(document.getElementById('evMsg'), 'Evento eliminato.'); await loadLookups(); await loadAllData();
       }
     });
-
     document.getElementById('view-ana-soci').addEventListener('click', async (e) => {
       if (!isStaff) return;
       const btn = e.target.closest('button'); if (!btn) return;
-      const msgEl = document.getElementById('socMsg');
       if (btn.dataset.toggleSocio) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('soci').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleSocio);
-        if (error) return showMsg(msgEl, 'Errore aggiornamento socio: ' + error.message, false);
-        showMsg(msgEl, nuovoStato ? 'Socio attivato.' : 'Socio disattivato.'); await loadLookups(); await loadAllData();
+        if (error) return showMsg(document.getElementById('socMsg'), 'Errore aggiornamento socio: ' + error.message, false);
+        showMsg(document.getElementById('socMsg'), nuovoStato ? 'Socio attivato.' : 'Socio disattivato.'); await loadLookups(); await loadAllData();
       }
     });
-
     document.getElementById('view-ana-conti').addEventListener('click', async (e) => {
       if (!isStaff) return;
       const btn = e.target.closest('button'); if (!btn) return;
-      const msgEl = document.getElementById('cntMsg');
       if (btn.dataset.toggleConto) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('conti_finanziari').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleConto);
-        if (error) return showMsg(msgEl, 'Errore aggiornamento conto: ' + error.message, false);
-        showMsg(msgEl, nuovoStato ? 'Conto attivato.' : 'Conto disattivato.'); await loadLookups(); await loadAllData();
+        if (error) return showMsg(document.getElementById('cntMsg'), 'Errore aggiornamento conto: ' + error.message, false);
+        showMsg(document.getElementById('cntMsg'), nuovoStato ? 'Conto attivato.' : 'Conto disattivato.'); await loadLookups(); await loadAllData();
       }
     });
 
@@ -1373,7 +1598,10 @@
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
         loginCard.classList.add('hidden'); appBox.classList.remove('hidden'); bottomNav.classList.remove('hidden');
-        await loadCurrentRole(session.user.id); await loadLookups(); await loadAllData(); switchView('home');
+        await loadCurrentRole(session.user.id);
+        await loadLookups();
+        await Promise.all([loadAllData(), loadStockData()]);
+        switchView('home');
       } else {
         currentRole = 'utente'; isStaff = false;
         loginCard.classList.remove('hidden'); appBox.classList.add('hidden'); bottomNav.classList.add('hidden');
@@ -1390,15 +1618,38 @@
         supabase.from('articoli').select('id,codice,nome,categoria,unita_misura,iva_percentuale,prezzo_riferimento,scorta_minima,note,attivo').order('nome')
       ]);
       contiList = conti.data || []; eventiList = eventi.data || []; sociList = soci.data || []; articoliList = articoli.data || [];
+      articoliMap = new Map(articoliList.map(a => [a.id, a]));
       contiMap = new Map(contiList.map(c => [c.id, c.nome]));
       eventiMap = new Map(eventiList.map(e => [e.id, e.nome]));
       sociMap = new Map(sociList.map(s => [s.id, `${s.cognome} ${s.nome}`]));
       vociCache = { uscita: vociUscita.data || [], entrata: vociEntrata.data || [], tutte: [...(vociUscita.data || []), ...(vociEntrata.data || [])] };
       vociMap = new Map(vociCache.tutte.map(v => [v.id, v]));
+
       document.getElementById('conto_id').innerHTML = contiList.filter(c => c.attivo !== false).map(c => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
       document.getElementById('evento_id').innerHTML = eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
       document.getElementById('socio_anticipatore_id').innerHTML = '<option value="">No, pagamento diretto</option>' + sociList.filter(s => s.attivo !== false).map(s => `<option value="${s.id}">${escapeHtml(s.cognome)} ${escapeHtml(s.nome)}</option>`).join('');
+
+      const artAttivi = articoliList.filter(a => a.attivo !== false);
+      const artOptions = artAttivi.map(a => `<option value="${a.id}">${escapeHtml(a.codice ? `${a.codice} - ${a.nome}` : a.nome)} (${escapeHtml(a.unita_misura)})</option>`).join('');
+      ingArtSelect.innerHTML = '<option value="">— Nessun articolo codificato (solo testo libero) —</option>' + artOptions;
+      document.getElementById('stk_articolo_id').innerHTML = artOptions;
+      document.getElementById('stk_evento_id').innerHTML = '<option value="">Nessun evento</option>' + eventiList.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
+
       syncTipoUI(); renderAnagrafiche();
+    }
+
+    async function loadStockData() {
+      const { data, error } = await supabase
+        .from('movimenti_magazzino')
+        .select('id,articolo_id,movimento_id,evento_id,data_movimento,tipo,quantita,unita_misura,costo_unitario,costo_totale,note,created_at')
+        .order('data_movimento', { ascending: false })
+        .order('created_at', { ascending: false });
+      if (error) {
+        console.warn('Magazzino:', error.message);
+        return;
+      }
+      stockMovList = data || [];
+      renderMagazzino();
     }
 
     async function loadAllData() {
@@ -1441,7 +1692,6 @@
       const homeSaldo = document.getElementById('homeSaldo');
       homeSaldo.textContent = fmtEur(totEnt - totUsc);
       homeSaldo.className = `val ${(totEnt - totUsc) >= 0 ? 'amt-in' : 'amt-out'}`;
-      document.getElementById('homeCount').textContent = String(movimentiCache.length);
 
       renderRows('tblConti', aggregateGroup(rows, r => r.conto_id, contiMap));
       renderRows('tblEventi', aggregateGroup(rows, r => r.evento_id, eventiMap));
@@ -1512,7 +1762,7 @@
       if (btn.dataset.refund) { const { error } = await supabase.from('movimenti').update({ stato_rimborso: 'rimborsato' }).eq('id', btn.dataset.refund); if (error) return showMsg(msgEl, error.message, false); showMsg(msgEl, 'Rimborso segnato come effettuato.'); await loadAllData(); }
     });
 
-    document.getElementById('btnRefresh').addEventListener('click', loadAllData);
+    document.getElementById('btnRefresh').addEventListener('click', () => Promise.all([loadAllData(), loadStockData()]));
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       document.getElementById('loginMsg').innerHTML = '';
@@ -1535,6 +1785,7 @@
       const { data: { user } } = await supabase.auth.getUser(); if (!user) return;
       const tipo = tipoSelect.value; const isEntrata = tipo === 'entrata';
       const importo = Number(document.getElementById('importo').value);
+      const eventoId = document.getElementById('evento_id').value;
       const socioId = isEntrata ? null : (document.getElementById('socio_anticipatore_id').value || null);
       const file = isEntrata ? null : document.getElementById('file_scontrino').files[0];
       let allegatoPath = null;
@@ -1544,15 +1795,65 @@
         const { error: upErr } = await supabase.storage.from('scontrini-aps').upload(allegatoPath, file, { upsert: false });
         if (upErr) return showMsg(msgEl, 'Errore upload scontrino: ' + upErr.message, false);
       }
-      const { data: mov, error: insErr } = await supabase.from('movimenti').insert({ data_pagamento: dataInput.value, tipo, importo, voce_runts_id: document.getElementById('voce_runts_id').value, evento_id: document.getElementById('evento_id').value, natura_fiscale: document.getElementById('natura_fiscale').value, conto_id: document.getElementById('conto_id').value, socio_anticipatore_id: socioId, stato_rimborso: socioId ? 'da_rimborsare' : 'non_applicabile', descrizione: document.getElementById('descrizione').value.trim(), allegato_url: allegatoPath, stato: 'da_verificare', inserito_da: user.id }).select('id').single();
+      const { data: mov, error: insErr } = await supabase.from('movimenti').insert({
+        data_pagamento: dataInput.value,
+        tipo,
+        importo,
+        voce_runts_id: document.getElementById('voce_runts_id').value,
+        evento_id: eventoId,
+        natura_fiscale: document.getElementById('natura_fiscale').value,
+        conto_id: document.getElementById('conto_id').value,
+        socio_anticipatore_id: socioId,
+        stato_rimborso: socioId ? 'da_rimborsare' : 'non_applicabile',
+        descrizione: document.getElementById('descrizione').value.trim(),
+        allegato_url: allegatoPath,
+        stato: 'da_verificare',
+        inserito_da: user.id
+      }).select('id').single();
       if (insErr) return showMsg(msgEl, 'Errore salvataggio: ' + insErr.message, false);
+
+      let stockLoaded = false;
       if (!isEntrata) {
-        const ingNome = document.getElementById('ing_nome').value.trim(); const ingQta = Number(document.getElementById('ing_qta').value);
-        if (ingNome && ingQta > 0) await supabase.from('dettagli_acquisto_ingredienti').insert({ movimento_id: mov.id, ingrediente: ingNome, quantita: ingQta, unita_misura: document.getElementById('ing_um').value.trim() || 'kg', costo_totale: importo });
+        const artId = ingArtSelect.value || null;
+        const art = artId ? articoliMap.get(artId) : null;
+        const ingNome = (document.getElementById('ing_nome').value.trim() || (art ? art.nome : ''));
+        const ingQta = Number(document.getElementById('ing_qta').value);
+        const ingUm = document.getElementById('ing_um').value.trim() || (art ? art.unita_misura : 'kg');
+        if (ingNome && ingQta > 0) {
+          await supabase.from('dettagli_acquisto_ingredienti').insert({
+            movimento_id: mov.id,
+            articolo_id: artId,
+            ingrediente: ingNome,
+            quantita: ingQta,
+            unita_misura: ingUm,
+            costo_totale: importo
+          });
+          if (artId) {
+            const { error: stkErr } = await supabase.from('movimenti_magazzino').insert({
+              articolo_id: artId,
+              movimento_id: mov.id,
+              evento_id: eventoId,
+              data_movimento: dataInput.value,
+              tipo: 'carico',
+              quantita: ingQta,
+              unita_misura: ingUm,
+              costo_unitario: importo / ingQta,
+              costo_totale: importo,
+              note: `Carico da spesa: ${document.getElementById('descrizione').value.trim()}`,
+              inserito_da: user.id
+            });
+            if (!stkErr) stockLoaded = true;
+          }
+        }
       }
+
       e.target.reset(); tipoSelect.value = tipo; dataInput.value = new Date().toISOString().slice(0, 10); syncTipoUI();
-      showMsg(msgEl, isEntrata ? 'Entrata salvata e in attesa di verifica del tesoriere.' : 'Spesa salvata e in attesa di verifica del tesoriere.');
-      await loadAllData();
+      showMsg(msgEl, isEntrata
+        ? 'Entrata salvata e in attesa di verifica del tesoriere.'
+        : (stockLoaded
+          ? 'Spesa salvata e articolo caricato automaticamente in magazzino.'
+          : 'Spesa salvata e in attesa di verifica del tesoriere.'));
+      await Promise.all([loadAllData(), loadStockData()]);
     });
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
