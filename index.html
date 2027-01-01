@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=13">
-  <link rel="apple-touch-icon" href="icon.png?v=13">
-  <link rel="manifest" href="manifest.json?v=13">
+  <link rel="icon" type="image/png" href="icon.png?v=14">
+  <link rel="apple-touch-icon" href="icon.png?v=14">
+  <link rel="manifest" href="manifest.json?v=14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -49,9 +49,9 @@
     /* Login curato */
     .login-shell {
       max-width: 760px;
-      margin: 32px auto 16px;
+      margin: 40px auto 16px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1fr 1fr;
       border-radius: 24px;
       overflow: hidden;
       background: var(--card);
@@ -64,33 +64,26 @@
     .login-aside {
       background: linear-gradient(155deg, var(--green-dark) 0%, var(--green) 100%);
       color: #fff;
-      padding: 28px 24px;
+      padding: 36px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
     }
-    .login-brand { display: flex; align-items: center; gap: 12px; }
-    .login-brand .kicker {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.78);
-      font-weight: 700;
+    .login-logo {
+      width: 132px;
+      height: 132px;
+      border-radius: 28px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
     }
-    .login-brand .name { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; }
-    .login-copy { font-size: 0.9rem; line-height: 1.5; color: rgba(255,255,255,0.9); margin: 0; }
-    .login-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .login-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.24);
-      color: #fff;
-    }
-    .login-form-pane { padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; }
+    .login-brand-name { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    .login-form-pane { padding: 32px 26px; display: flex; flex-direction: column; justify-content: center; }
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-wrap input { padding-right: 78px; }
     .pw-toggle {
@@ -158,7 +151,7 @@
       box-shadow: var(--shadow-sm);
     }
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    h1 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+    h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
     h2 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px; }
 
     label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-top: 12px; }
@@ -351,27 +344,12 @@
   <div class="wrap">
     <div class="login-shell" id="loginCard">
       <aside class="login-aside">
-        <div>
-          <div class="login-brand">
-            <img src="icon.png?v=13" alt="Logo Rio Gnocco" class="hero-logo" style="width:46px;height:46px;" />
-            <div>
-              <div class="kicker">APS Rio Gnocco</div>
-              <div class="name">ERP Tesoreria</div>
-            </div>
-          </div>
-          <p class="login-copy" style="margin-top:16px;">
-            Gestione operativa di cassa, eventi, scontrini e rendicontazione RUNTS con permessi protetti da ruoli.
-          </p>
-        </div>
-        <div class="login-pills">
-          <span class="login-pill">Export RUNTS</span>
-          <span class="login-pill">Rimborsi soci</span>
-          <span class="login-pill">RLS attiva</span>
-        </div>
+        <img src="icon.png?v=14" alt="Logo Rio Gnocco" class="login-logo" />
+        <div class="login-brand-name">Rio Gnocco ERP</div>
       </aside>
       <div class="login-form-pane">
         <h1>Bentornato</h1>
-        <div class="muted">Inserisci le credenziali del tuo account Supabase.</div>
+        <div class="muted">Inserisci email e password per accedere.</div>
         <form id="loginForm">
           <label for="email">Email</label>
           <input id="email" type="email" autocomplete="username" placeholder="nome@esempio.it" required />
@@ -383,20 +361,20 @@
           <button id="btnLogin" type="submit">Entra</button>
         </form>
         <div id="loginMsg"></div>
-        <div class="login-foot">Accesso riservato · Se hai problemi con il ruolo chiedi all'admin.</div>
+        <div class="login-foot">Accesso riservato · Per permessi o ruoli chiedi all'amministratore.</div>
       </div>
     </div>
 
     <div id="appBox" class="hidden">
       <header class="hero-bar">
         <div class="hero-brand">
-          <img src="icon.png?v=13" alt="Logo Rio Gnocco" class="hero-logo" />
+          <img src="icon.png?v=14" alt="Logo Rio Gnocco" class="hero-logo" />
           <div>
             <div class="hero-title">
               <span>Rio Gnocco ERP</span>
               <span class="role-pill" id="roleBadge">utente</span>
             </div>
-            <div class="hero-sub" id="syncStatus">Sincronizzato con Supabase</div>
+            <div class="hero-sub" id="syncStatus">Aggiornato ora</div>
           </div>
         </div>
         <div class="chips">
