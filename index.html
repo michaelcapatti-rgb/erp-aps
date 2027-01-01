@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=9">
-  <link rel="apple-touch-icon" href="icon.png?v=9">
-  <link rel="manifest" href="manifest.json?v=9">
+  <link rel="icon" type="image/png" href="icon.png?v=10">
+  <link rel="apple-touch-icon" href="icon.png?v=10">
+  <link rel="manifest" href="manifest.json?v=10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -77,6 +77,43 @@
     }
     button.outline.active { background: var(--green); color: #fff; border-color: var(--green); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .home-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .hub-btn {
+      margin: 0;
+      padding: 16px;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform .08s ease, border-color .12s ease;
+    }
+    .hub-btn:hover { border-color: var(--green); }
+    .hub-btn:active { transform: scale(.99); }
+    .hub-btn .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .hub-btn .hub-title { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .hub-btn .hub-desc { font-size: .82rem; font-weight: 400; color: var(--muted); }
+    .hub-btn.primary {
+      background: var(--green-bg);
+      border-color: #bbf7d0;
+    }
+    .hub-btn.primary .hub-title { color: var(--green); }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 560px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; }
@@ -173,13 +210,59 @@
           <div class="muted" id="syncStatus">Sincronizzato con Supabase</div>
         </div>
         <div class="chips">
+          <button id="btnBackHome" class="outline hidden" type="button">← Home</button>
           <button id="btnRefresh" class="outline" type="button">Aggiorna</button>
           <button id="btnLogout" class="secondary" type="button" style="width:auto;margin:0;padding:6px 12px;font-size:.84rem;">Esci</button>
         </div>
       </div>
 
+      <!-- TAB 0: HOME PAGE (MENU PRINCIPALE) -->
+      <section id="view-home" class="view">
+        <div class="card">
+          <h2>Cosa vuoi fare?</h2>
+          <div class="muted" style="margin-bottom:12px;">Seleziona una sezione per entrare nel modulo corrispondente.</div>
+          <div class="home-grid">
+            <button type="button" class="hub-btn primary" data-go="inserisci">
+              <div class="hub-top">
+                <span class="hub-title">Nuovo movimento</span>
+              </div>
+              <span class="hub-desc">Registra una spesa, un incasso, un anticipo socio o uno scontrino.</span>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="dashboard">
+              <div class="hub-top">
+                <span class="hub-title">Tesoreria &amp; KPI</span>
+              </div>
+              <span class="hub-desc">Saldi per conto, riepilogo eventi, natura fiscale ed export CSV/RUNTS.</span>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="movimenti">
+              <div class="hub-top">
+                <span class="hub-title">Registro movimenti</span>
+              </div>
+              <span class="hub-desc">Cerca, filtra, modifica o elimina le registrazioni contabili.</span>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="tesoriere">
+              <div class="hub-top">
+                <span class="hub-title">Area Tesoriere</span>
+                <span class="badge" id="badgeTesoriereHome">0</span>
+              </div>
+              <span class="hub-desc">Coda di verifica, approvazione/rifiuto e rimborsi soci.</span>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="anagrafiche">
+              <div class="hub-top">
+                <span class="hub-title">Anagrafiche</span>
+              </div>
+              <span class="hub-desc">Gestisci Eventi / centri di costo, Soci e Conti finanziari.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- TAB 1: DASHBOARD TESORERIA -->
-      <section id="view-dashboard" class="view">
+      <section id="view-dashboard" class="view hidden">
         <div class="card">
           <div class="top-bar" style="margin-bottom:8px;">
             <h2 style="margin:0;">Tesoreria e KPI</h2>
@@ -555,13 +638,13 @@
   </div>
 
   <nav class="bottom-nav hidden" id="bottomNav" aria-label="Navigazione ERP">
-    <button type="button" class="nav-btn active" data-view="dashboard">Tesoreria</button>
+    <button type="button" class="nav-btn active" data-view="home">Home</button>
     <button type="button" class="nav-btn" data-view="inserisci">Inserisci</button>
+    <button type="button" class="nav-btn" data-view="dashboard">Tesoreria</button>
     <button type="button" class="nav-btn" data-view="movimenti">Movimenti</button>
     <button type="button" class="nav-btn" data-view="tesoriere">
       Tesoriere <span class="badge" id="badgeTesoriere">0</span>
     </button>
-    <button type="button" class="nav-btn" data-view="anagrafiche">Anagrafiche</button>
   </nav>
 
   <script type="module">
@@ -574,6 +657,7 @@
     const loginCard = document.getElementById('loginCard');
     const appBox = document.getElementById('appBox');
     const bottomNav = document.getElementById('bottomNav');
+    const btnBackHome = document.getElementById('btnBackHome');
     const dataInput = document.getElementById('data_pagamento');
     const tipoSelect = document.getElementById('tipo');
     const uscitaOnlyBox = document.getElementById('uscitaOnlyBox');
@@ -747,11 +831,19 @@
     function switchView(viewName) {
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== `view-${viewName}`));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+      btnBackHome.classList.toggle('hidden', viewName === 'home');
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
+
+    document.querySelectorAll('[data-go]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.go));
+    });
+
+    btnBackHome.addEventListener('click', () => switchView('home'));
 
     function renderVociRunts() {
       const tipo = tipoSelect.value;
@@ -1025,6 +1117,7 @@
         await loadCurrentRole(session.user.id);
         await loadLookups();
         await loadAllData();
+        switchView('home');
       } else {
         currentRole = 'utente';
         isStaff = false;
@@ -1221,7 +1314,9 @@
       const rimborsi = movimentiCache.filter(m => m.stato_rimborso === 'da_rimborsare');
 
       const pendingCount = movimentiCache.filter(m => m.stato === 'da_verificare').length;
-      document.getElementById('badgeTesoriere').textContent = String(pendingCount + rimborsi.length);
+      const totalBadge = String(pendingCount + rimborsi.length);
+      document.getElementById('badgeTesoriere').textContent = totalBadge;
+      document.getElementById('badgeTesoriereHome').textContent = totalBadge;
 
       const codaBox = document.getElementById('codaVerifica');
       if (!coda.length) {
