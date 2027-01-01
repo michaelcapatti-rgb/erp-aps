@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ERP APS Gnocco</title>
-  <link rel="icon" type="image/png" href="icon.png?v=15">
-  <link rel="apple-touch-icon" href="icon.png?v=15">
-  <link rel="manifest" href="manifest.json?v=15">
+  <link rel="icon" type="image/png" href="icon.png?v=16">
+  <link rel="apple-touch-icon" href="icon.png?v=16">
+  <link rel="manifest" href="manifest.json?v=16">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rio Gnocco">
@@ -344,7 +344,7 @@
   <div class="wrap">
     <div class="login-shell" id="loginCard">
       <aside class="login-aside">
-        <img src="icon.png?v=15" alt="Logo Rio Gnocco" class="login-logo" />
+        <img src="icon.png?v=16" alt="Logo Rio Gnocco" class="login-logo" />
         <div class="login-brand-name">Rio Gnocco ERP</div>
       </aside>
       <div class="login-form-pane">
@@ -368,7 +368,7 @@
     <div id="appBox" class="hidden">
       <header class="hero-bar">
         <div class="hero-brand">
-          <img src="icon.png?v=15" alt="Logo Rio Gnocco" class="hero-logo" />
+          <img src="icon.png?v=16" alt="Logo Rio Gnocco" class="hero-logo" />
           <div>
             <div class="hero-title">
               <span>Rio Gnocco ERP</span>
@@ -378,7 +378,7 @@
           </div>
         </div>
         <div class="chips">
-          <button id="btnBackHome" class="outline hidden" type="button">← Home</button>
+          <button id="btnBack" class="outline hidden" type="button">← Home</button>
           <button id="btnRefresh" class="outline" type="button">Aggiorna</button>
           <button id="btnLogout" class="secondary" type="button" style="width:auto;margin:0;padding:7px 12px;font-size:.82rem;border-radius:9px;">Esci</button>
         </div>
@@ -458,11 +458,184 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
               <div class="hub-body">
-                <div class="hub-top"><span class="hub-title">Anagrafiche &amp; Articoli</span></div>
-                <div class="hub-desc">Articoli, eventi, soci e conti finanziari.</div>
+                <div class="hub-top"><span class="hub-title">Anagrafiche</span></div>
+                <div class="hub-desc">Apri il menu per scegliere Articoli, Eventi, Soci o Conti.</div>
               </div>
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- HUB ANAGRAFICHE (SELEZIONE SOTTO-PAGINA) -->
+      <section id="view-anagrafiche" class="view hidden">
+        <div class="card">
+          <h2>Anagrafiche</h2>
+          <div class="muted" style="margin-bottom:14px;">Scegli quale anagrafica vuoi consultare o gestire.</div>
+          <div class="home-grid">
+            <button type="button" class="hub-btn" data-go="ana-articoli">
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <span class="hub-title">Articoli</span>
+                  <span class="badge" id="hubCountArt">0</span>
+                </div>
+                <div class="hub-desc">Ingredienti, bevande, materiali, IVA e scorte minime.</div>
+              </div>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="ana-eventi">
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <span class="hub-title">Eventi</span>
+                  <span class="badge" id="hubCountEv">0</span>
+                </div>
+                <div class="hub-desc">Centri di costo, date e budget di spesa.</div>
+              </div>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="ana-soci">
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <span class="hub-title">Soci</span>
+                  <span class="badge" id="hubCountSoci">0</span>
+                </div>
+                <div class="hub-desc">Elenco soci attivi e disattivi per anticipi e rimborsi.</div>
+              </div>
+            </button>
+
+            <button type="button" class="hub-btn" data-go="ana-conti">
+              <div class="hub-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <span class="hub-title">Conti finanziari</span>
+                  <span class="badge" id="hubCountConti">0</span>
+                </div>
+                <div class="hub-desc">Cassa, banca, POS e saldo iniziale.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOTTO-PAGINA: ARTICOLI -->
+      <section id="view-ana-articoli" class="view hidden">
+        <div class="card">
+          <div class="top-bar">
+            <h2 style="margin:0;">Anagrafica articoli</h2>
+            <span class="muted" id="countArticoli">0 articoli</span>
+          </div>
+          <div id="artMsg"></div>
+          <form id="articoloForm" class="staff-only">
+            <div class="row">
+              <div><label>Codice (opzionale)</label><input id="art_codice" type="text" placeholder="Es. FAR-001" /></div>
+              <div><label>Nome articolo</label><input id="art_nome" type="text" placeholder="Es. Farina 00 Tipo 0" required /></div>
+            </div>
+            <div class="row-3">
+              <div>
+                <label>Categoria</label>
+                <select id="art_categoria">
+                  <option value="ingrediente">Ingrediente</option>
+                  <option value="bevanda">Bevanda</option>
+                  <option value="materiale">Materiale consumo</option>
+                  <option value="attrezzatura">Attrezzatura</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </div>
+              <div>
+                <label>Unità misura</label>
+                <select id="art_um">
+                  <option value="kg">kg</option>
+                  <option value="g">g</option>
+                  <option value="l">l</option>
+                  <option value="ml">ml</option>
+                  <option value="pz">pz</option>
+                  <option value="conf">conf</option>
+                </select>
+              </div>
+              <div><label>IVA (%)</label><input id="art_iva" type="number" step="0.01" min="0" max="100" value="10.00" /></div>
+            </div>
+            <div class="row">
+              <div><label>Prezzo rif. (€)</label><input id="art_prezzo" type="number" step="0.01" min="0" value="0.00" /></div>
+              <div><label>Scorta minima</label><input id="art_scorta" type="number" step="0.001" min="0" value="0" /></div>
+            </div>
+            <label>Note (opzionale)</label>
+            <input id="art_note" type="text" placeholder="Es. Sacchi da 25 kg per banco gnocco" />
+            <button type="submit">Aggiungi articolo</button>
+          </form>
+          <input id="searchArt" type="search" placeholder="Cerca articolo per codice, nome o categoria..." style="margin-top:12px;" />
+          <div id="listaArticoliAna" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- SOTTO-PAGINA: EVENTI -->
+      <section id="view-ana-eventi" class="view hidden">
+        <div class="card">
+          <h2>Eventi / Centri di costo</h2>
+          <div id="evMsg"></div>
+          <form id="eventoForm" class="staff-only">
+            <label>Nome evento</label>
+            <input id="ev_nome" type="text" placeholder="Es. Sagra d'Autunno 2027" required />
+            <div class="row">
+              <div><label>Data inizio</label><input id="ev_inizio" type="date" required /></div>
+              <div><label>Data fine (opzionale)</label><input id="ev_fine" type="date" /></div>
+            </div>
+            <label>Budget spesa € (opzionale)</label>
+            <input id="ev_budget" type="number" step="0.01" min="0" placeholder="1500.00" />
+            <button type="submit">Aggiungi evento</button>
+          </form>
+          <div id="listaEventiAna" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- SOTTO-PAGINA: SOCI -->
+      <section id="view-ana-soci" class="view hidden">
+        <div class="card">
+          <h2>Soci</h2>
+          <div id="socMsg"></div>
+          <form id="socioForm" class="staff-only">
+            <div class="row">
+              <div><label>Nome</label><input id="soc_nome" type="text" required /></div>
+              <div><label>Cognome</label><input id="soc_cognome" type="text" required /></div>
+            </div>
+            <button type="submit">Aggiungi socio</button>
+          </form>
+          <div id="listaSociAna" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- SOTTO-PAGINA: CONTI FINANZIARI -->
+      <section id="view-ana-conti" class="view hidden">
+        <div class="card">
+          <h2>Conti finanziari</h2>
+          <div id="cntMsg"></div>
+          <form id="contoForm" class="staff-only">
+            <label>Nome conto</label>
+            <input id="cnt_nome" type="text" placeholder="Es. Cassa Contanti Banco" required />
+            <div class="row">
+              <div>
+                <label>Tipo conto</label>
+                <select id="cnt_tipo" required>
+                  <option value="cassa">Cassa</option>
+                  <option value="banca">Banca</option>
+                  <option value="pos">POS / SumUp</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </div>
+              <div><label>Saldo iniziale (€)</label><input id="cnt_saldo" type="number" step="0.01" value="0.00" /></div>
+            </div>
+            <button type="submit">Aggiungi conto</button>
+          </form>
+          <div id="listaContiAna" style="margin-top:12px;"></div>
         </div>
       </section>
 
@@ -646,107 +819,6 @@
           <div id="listaRimborsi"></div>
         </div>
       </section>
-
-      <!-- TAB 5: ANAGRAFICHE & ARTICOLI -->
-      <section id="view-anagrafiche" class="view hidden">
-        <div id="anagMsg"></div>
-
-        <div class="card">
-          <div class="top-bar">
-            <h2 style="margin:0;">Anagrafica articoli</h2>
-            <span class="muted" id="countArticoli">0 articoli</span>
-          </div>
-          <form id="articoloForm" class="staff-only">
-            <div class="row">
-              <div><label>Codice (opzionale)</label><input id="art_codice" type="text" placeholder="Es. FAR-001" /></div>
-              <div><label>Nome articolo</label><input id="art_nome" type="text" placeholder="Es. Farina 00 Tipo 0" required /></div>
-            </div>
-            <div class="row-3">
-              <div>
-                <label>Categoria</label>
-                <select id="art_categoria">
-                  <option value="ingrediente">Ingrediente</option>
-                  <option value="bevanda">Bevanda</option>
-                  <option value="materiale">Materiale consumo</option>
-                  <option value="attrezzatura">Attrezzatura</option>
-                  <option value="altro">Altro</option>
-                </select>
-              </div>
-              <div>
-                <label>Unità misura</label>
-                <select id="art_um">
-                  <option value="kg">kg</option>
-                  <option value="g">g</option>
-                  <option value="l">l</option>
-                  <option value="ml">ml</option>
-                  <option value="pz">pz</option>
-                  <option value="conf">conf</option>
-                </select>
-              </div>
-              <div><label>IVA (%)</label><input id="art_iva" type="number" step="0.01" min="0" max="100" value="10.00" /></div>
-            </div>
-            <div class="row">
-              <div><label>Prezzo rif. (€)</label><input id="art_prezzo" type="number" step="0.01" min="0" value="0.00" /></div>
-              <div><label>Scorta minima</label><input id="art_scorta" type="number" step="0.001" min="0" value="0" /></div>
-            </div>
-            <label>Note (opzionale)</label>
-            <input id="art_note" type="text" placeholder="Es. Sacchi da 25 kg per banco gnocco" />
-            <button type="submit">Aggiungi articolo</button>
-          </form>
-          <input id="searchArt" type="search" placeholder="Cerca articolo per codice, nome o categoria..." style="margin-top:12px;" />
-          <div id="listaArticoliAna" style="margin-top:12px;"></div>
-        </div>
-
-        <div class="card">
-          <h2>Eventi / Centri di costo</h2>
-          <form id="eventoForm" class="staff-only">
-            <label>Nome evento</label>
-            <input id="ev_nome" type="text" placeholder="Es. Sagra d'Autunno 2027" required />
-            <div class="row">
-              <div><label>Data inizio</label><input id="ev_inizio" type="date" required /></div>
-              <div><label>Data fine (opzionale)</label><input id="ev_fine" type="date" /></div>
-            </div>
-            <label>Budget spesa € (opzionale)</label>
-            <input id="ev_budget" type="number" step="0.01" min="0" placeholder="1500.00" />
-            <button type="submit">Aggiungi evento</button>
-          </form>
-          <div id="listaEventiAna" style="margin-top:12px;"></div>
-        </div>
-
-        <div class="card">
-          <h2>Soci</h2>
-          <form id="socioForm" class="staff-only">
-            <div class="row">
-              <div><label>Nome</label><input id="soc_nome" type="text" required /></div>
-              <div><label>Cognome</label><input id="soc_cognome" type="text" required /></div>
-            </div>
-            <button type="submit">Aggiungi socio</button>
-          </form>
-          <div id="listaSociAna" style="margin-top:12px;"></div>
-        </div>
-
-        <div class="card">
-          <h2>Conti finanziari</h2>
-          <form id="contoForm" class="staff-only">
-            <label>Nome conto</label>
-            <input id="cnt_nome" type="text" placeholder="Es. Cassa Contanti Banco" required />
-            <div class="row">
-              <div>
-                <label>Tipo conto</label>
-                <select id="cnt_tipo" required>
-                  <option value="cassa">Cassa</option>
-                  <option value="banca">Banca</option>
-                  <option value="pos">POS / SumUp</option>
-                  <option value="altro">Altro</option>
-                </select>
-              </div>
-              <div><label>Saldo iniziale (€)</label><input id="cnt_saldo" type="number" step="0.01" value="0.00" /></div>
-            </div>
-            <button type="submit">Aggiungi conto</button>
-          </form>
-          <div id="listaContiAna" style="margin-top:12px;"></div>
-        </div>
-      </section>
     </div>
   </div>
 
@@ -859,7 +931,7 @@
     const btnTogglePw = document.getElementById('btnTogglePw');
     const appBox = document.getElementById('appBox');
     const bottomNav = document.getElementById('bottomNav');
-    const btnBackHome = document.getElementById('btnBackHome');
+    const btnBack = document.getElementById('btnBack');
     const dataInput = document.getElementById('data_pagamento');
     const tipoSelect = document.getElementById('tipo');
     const uscitaOnlyBox = document.getElementById('uscitaOnlyBox');
@@ -883,6 +955,7 @@
       btnTogglePw.textContent = hidden ? 'Nascondi' : 'Mostra';
     });
 
+    let currentView = 'home';
     let currentRole = 'utente';
     let isStaff = false;
     let vociCache = { uscita: [], entrata: [], tutte: [] };
@@ -990,14 +1063,20 @@
     });
 
     function switchView(viewName) {
+      currentView = viewName;
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== `view-${viewName}`));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
-      btnBackHome.classList.toggle('hidden', viewName === 'home');
+      const isSubAna = viewName.startsWith('ana-');
+      btnBack.classList.toggle('hidden', viewName === 'home');
+      btnBack.textContent = isSubAna ? '← Anagrafiche' : '← Home';
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
     document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.go)));
-    btnBackHome.addEventListener('click', () => switchView('home'));
+    btnBack.addEventListener('click', () => {
+      if (currentView.startsWith('ana-')) switchView('anagrafiche');
+      else switchView('home');
+    });
 
     function renderVociRunts() {
       const tipo = tipoSelect.value;
@@ -1061,7 +1140,7 @@
       const { error } = await supabase.from('articoli').update(payload).eq('id', document.getElementById('edit_art_id').value);
       if (error) return showMsg(document.getElementById('editArtMsg'), 'Errore salvataggio articolo: ' + error.message, false);
       closeEditArtModal();
-      showMsg(document.getElementById('anagMsg'), 'Articolo aggiornato.');
+      showMsg(document.getElementById('artMsg'), 'Articolo aggiornato.');
       await loadLookups();
     });
 
@@ -1165,6 +1244,11 @@
     }
 
     function renderAnagrafiche() {
+      document.getElementById('hubCountArt').textContent = String(articoliList.length);
+      document.getElementById('hubCountEv').textContent = String(eventiList.length);
+      document.getElementById('hubCountSoci').textContent = String(sociList.length);
+      document.getElementById('hubCountConti').textContent = String(contiList.length);
+
       renderArticoli();
       document.getElementById('listaEventiAna').innerHTML = eventiList.length
         ? eventiList.map(ev => `<div class="item top-bar" style="margin:0;"><div><strong>${escapeHtml(ev.nome)}</strong><div class="muted">Dal ${escapeHtml(ev.data_inizio || 'N/D')}${ev.data_fine ? ` al ${escapeHtml(ev.data_fine)}` : ''}${ev.budget_spesa != null ? ` · Budget ${fmtEur(ev.budget_spesa)}` : ''}</div></div>${isStaff ? `<button type="button" class="small danger" data-del-evento="${ev.id}">Elimina</button>` : ''}</div>`).join('')
@@ -1193,12 +1277,12 @@
         attivo: true
       };
       const { error } = await supabase.from('articoli').insert(payload);
-      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione articolo: ' + error.message, false);
+      if (error) return showMsg(document.getElementById('artMsg'), 'Errore creazione articolo: ' + error.message, false);
       e.target.reset();
       document.getElementById('art_iva').value = '10.00';
       document.getElementById('art_prezzo').value = '0.00';
       document.getElementById('art_scorta').value = '0';
-      showMsg(document.getElementById('anagMsg'), 'Articolo aggiunto.');
+      showMsg(document.getElementById('artMsg'), 'Articolo aggiunto.');
       await loadLookups();
     });
 
@@ -1207,33 +1291,36 @@
       if (!isStaff) return;
       const budgetRaw = document.getElementById('ev_budget').value;
       const { error } = await supabase.from('eventi').insert({ nome: document.getElementById('ev_nome').value.trim(), data_inizio: document.getElementById('ev_inizio').value, data_fine: document.getElementById('ev_fine').value || null, budget_spesa: budgetRaw === '' ? null : Number(budgetRaw) });
-      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione evento: ' + error.message, false);
+      if (error) return showMsg(document.getElementById('evMsg'), 'Errore creazione evento: ' + error.message, false);
       e.target.reset(); document.getElementById('ev_inizio').value = new Date().toISOString().slice(0, 10);
-      showMsg(document.getElementById('anagMsg'), 'Evento aggiunto.');
+      showMsg(document.getElementById('evMsg'), 'Evento aggiunto.');
       await loadLookups(); await loadAllData();
     });
+
     document.getElementById('socioForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
       const { error } = await supabase.from('soci').insert({ nome: document.getElementById('soc_nome').value.trim(), cognome: document.getElementById('soc_cognome').value.trim(), attivo: true });
-      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione socio: ' + error.message, false);
-      e.target.reset(); showMsg(document.getElementById('anagMsg'), 'Socio aggiunto.');
+      if (error) return showMsg(document.getElementById('socMsg'), 'Errore creazione socio: ' + error.message, false);
+      e.target.reset(); showMsg(document.getElementById('socMsg'), 'Socio aggiunto.');
       await loadLookups(); await loadAllData();
     });
+
     document.getElementById('contoForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isStaff) return;
       const saldoRaw = document.getElementById('cnt_saldo').value;
       const { error } = await supabase.from('conti_finanziari').insert({ nome: document.getElementById('cnt_nome').value.trim(), tipo: document.getElementById('cnt_tipo').value, saldo_iniziale: saldoRaw === '' ? 0 : Number(saldoRaw), attivo: true });
-      if (error) return showMsg(document.getElementById('anagMsg'), 'Errore creazione conto: ' + error.message, false);
+      if (error) return showMsg(document.getElementById('cntMsg'), 'Errore creazione conto: ' + error.message, false);
       e.target.reset(); document.getElementById('cnt_saldo').value = '0.00';
-      showMsg(document.getElementById('anagMsg'), 'Conto finanziario aggiunto.');
+      showMsg(document.getElementById('cntMsg'), 'Conto finanziario aggiunto.');
       await loadLookups(); await loadAllData();
     });
-    document.getElementById('view-anagrafiche').addEventListener('click', async (e) => {
+
+    document.getElementById('view-ana-articoli').addEventListener('click', async (e) => {
       if (!isStaff) return;
       const btn = e.target.closest('button'); if (!btn) return;
-      const msgEl = document.getElementById('anagMsg');
+      const msgEl = document.getElementById('artMsg');
       if (btn.dataset.editArt) {
         const art = articoliList.find(a => a.id === btn.dataset.editArt);
         if (art) openEditArtModal(art);
@@ -1244,18 +1331,36 @@
         if (error) return showMsg(msgEl, 'Errore aggiornamento articolo: ' + error.message, false);
         showMsg(msgEl, nuovoStato ? 'Articolo attivato.' : 'Articolo disattivato.'); await loadLookups();
       }
+    });
+
+    document.getElementById('view-ana-eventi').addEventListener('click', async (e) => {
+      if (!isStaff) return;
+      const btn = e.target.closest('button'); if (!btn) return;
+      const msgEl = document.getElementById('evMsg');
       if (btn.dataset.delEvento) {
         if (!window.confirm('Eliminare questo evento?')) return;
         const { error } = await supabase.from('eventi').delete().eq('id', btn.dataset.delEvento);
         if (error) return showMsg(msgEl, 'Errore eliminazione evento: ' + error.message, false);
         showMsg(msgEl, 'Evento eliminato.'); await loadLookups(); await loadAllData();
       }
+    });
+
+    document.getElementById('view-ana-soci').addEventListener('click', async (e) => {
+      if (!isStaff) return;
+      const btn = e.target.closest('button'); if (!btn) return;
+      const msgEl = document.getElementById('socMsg');
       if (btn.dataset.toggleSocio) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('soci').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleSocio);
         if (error) return showMsg(msgEl, 'Errore aggiornamento socio: ' + error.message, false);
         showMsg(msgEl, nuovoStato ? 'Socio attivato.' : 'Socio disattivato.'); await loadLookups(); await loadAllData();
       }
+    });
+
+    document.getElementById('view-ana-conti').addEventListener('click', async (e) => {
+      if (!isStaff) return;
+      const btn = e.target.closest('button'); if (!btn) return;
+      const msgEl = document.getElementById('cntMsg');
       if (btn.dataset.toggleConto) {
         const nuovoStato = btn.dataset.attivo !== '1';
         const { error } = await supabase.from('conti_finanziari').update({ attivo: nuovoStato }).eq('id', btn.dataset.toggleConto);
